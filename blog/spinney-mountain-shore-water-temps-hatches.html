@@ -37,7 +37,7 @@
     "publisher": {
       "@type": "Organization",
       "name": "Trout Tricks",
-      "url": "https://www.trouttricks.com"
+      "url": "https://trouttricks.com"
     },
     "datePublished": "2026-05-30",
     "dateModified": "2026-05-30",
@@ -51,8 +51,8 @@
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.trouttricks.com/" },
-    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.trouttricks.com/blog.html" },
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://trouttricks.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://trouttricks.com/blog.html" },
     { "@type": "ListItem", "position": 3, "name": "Spinney Mountain Is On From Shore — Watch Water Temps & the Hatches", "item": "https://trouttricks.com/blog/spinney-mountain-shore-water-temps-hatches.html" }
   ]
 }
@@ -1952,7 +1952,7 @@ function ttShareTo(net){
 <p class="cart-empty">Your cart is empty.</p>
 </div>
 <div class="cart-footer">
-<div class="shipping-note" id="shippingNote">Add flies to see shipping cost</div>
+<div class="shipping-note" id="shippingNote">📦 $7 USPS tracked shipping · 📍 Free local pickup</div>
 <div class="cart-total">
 <span>Total</span>
 <span class="amt" id="cartTotal">$0.00</span>
@@ -2417,7 +2417,7 @@ function removeFromCart(uid) {
 }
 
 function calcShipping() {
-  if (cart.length === 0) return { cost: 0, label: "Add flies to see shipping cost" };
+  if (cart.length === 0) return { cost: 0, label: "📦 $7 USPS tracked shipping · 📍 Free local pickup" };
   if (orderFulfillment === 'pickup') return { cost: 0, label: "📍 Local Pickup — No shipping charge" };
   return { cost: 7, label: `📦 USPS Tracked Shipping · $7` };
 }

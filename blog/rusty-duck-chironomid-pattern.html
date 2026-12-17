@@ -15,12 +15,12 @@
 <meta content="Trout Tricks" property="og:site_name"/>
 <meta content="The Rusty Duck Chironomid: A Stillwater Fly That Just Plain Works" property="og:title"/>
 <meta content="The Rusty Duck is a rusty-copper chironomid pupa pattern that quietly out-fishes flashier flies on Colorado stillwater. Why it works, how to fish it, how it relates to Travis Hanson's Dirty Duck, and where to buy hand-tied Rusty Ducks." property="og:description"/>
-<meta content="https://www.trouttricks.com/blog/rusty-duck-chironomid-pattern.html" property="og:url"/>
-<meta content="https://www.trouttricks.com/images/rusty-duck.jpg" property="og:image"/>
+<meta content="https://trouttricks.com/blog/rusty-duck-chironomid-pattern.html" property="og:url"/>
+<meta content="https://trouttricks.com/images/rusty-duck.jpg" property="og:image"/>
 <!-- Twitter Card -->
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="https://www.trouttricks.com/images/rusty-duck.jpg" name="twitter:image"/>
-<link href="https://www.trouttricks.com/blog/rusty-duck-chironomid-pattern.html" rel="canonical"/>
+<meta content="https://trouttricks.com/images/rusty-duck.jpg" name="twitter:image"/>
+<link href="https://trouttricks.com/blog/rusty-duck-chironomid-pattern.html" rel="canonical"/>
 <!-- Schema Markup: Article -->
 <script type="application/ld+json">
   {
@@ -35,12 +35,12 @@
     "publisher": {
       "@type": "Organization",
       "name": "Trout Tricks",
-      "url": "https://www.trouttricks.com"
+      "url": "https://trouttricks.com"
     },
     "datePublished": "2026-05-27",
     "dateModified": "2026-05-27",
-    "mainEntityOfPage": "https://www.trouttricks.com/blog/rusty-duck-chironomid-pattern.html",
-    "image": "https://www.trouttricks.com/images/rusty-duck.jpg"
+    "mainEntityOfPage": "https://trouttricks.com/blog/rusty-duck-chironomid-pattern.html",
+    "image": "https://trouttricks.com/images/rusty-duck.jpg"
   }
   </script>
 <!-- Schema Markup: FAQ -->
@@ -1908,7 +1908,7 @@ function ttShareTo(net){
 <p class="cart-empty">Your cart is empty.</p>
 </div>
 <div class="cart-footer">
-<div class="shipping-note" id="shippingNote">Add flies to see shipping cost</div>
+<div class="shipping-note" id="shippingNote">📦 $7 USPS tracked shipping · 📍 Free local pickup</div>
 <div class="cart-total">
 <span>Total</span>
 <span class="amt" id="cartTotal">$0.00</span>
@@ -2373,7 +2373,7 @@ function removeFromCart(uid) {
 }
 
 function calcShipping() {
-  if (cart.length === 0) return { cost: 0, label: "Add flies to see shipping cost" };
+  if (cart.length === 0) return { cost: 0, label: "📦 $7 USPS tracked shipping · 📍 Free local pickup" };
   if (orderFulfillment === 'pickup') return { cost: 0, label: "📍 Local Pickup — No shipping charge" };
   return { cost: 7, label: `📦 USPS Tracked Shipping · $7` };
 }

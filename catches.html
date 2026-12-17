@@ -64,10 +64,10 @@
     "@graph": [
       {
         "@type": "LocalBusiness",
-        "@id": "https://www.trouttricks.com#localbusiness",
+        "@id": "https://trouttricks.com#localbusiness",
         "name": "Trout Tricks",
         "description": "Hand-tied chironomid fly patterns and guided stillwater fly fishing trips in Colorado. Specializing in Spinney Mountain, 11 Mile Canyon, and Delaney Buttes.",
-        "url": "https://www.trouttricks.com",
+        "url": "https://trouttricks.com",
         "telephone": "+13039178278",
         "email": "thomas@trouttricks.com",
         "address": {
@@ -97,12 +97,12 @@
       },
       {
         "@type": "ContactPage",
-        "@id": "https://www.trouttricks.com/contact.html#contactpage",
+        "@id": "https://trouttricks.com/contact.html#contactpage",
         "name": "Contact Trout Tricks",
-        "url": "https://www.trouttricks.com/contact.html",
+        "url": "https://trouttricks.com/contact.html",
         "description": "Get in touch with Thomas Frank. Questions about flies, guided trips, or stillwater tactics.",
         "mainEntity": {
-          "@id": "https://www.trouttricks.com#localbusiness"
+          "@id": "https://trouttricks.com#localbusiness"
         }
       }
     ]
@@ -2094,7 +2094,7 @@
     <p class="cart-empty">Your cart is empty.</p>
   </div>
   <div class="cart-footer">
-    <div class="shipping-note" id="shippingNote">Add flies to see shipping cost</div>
+    <div class="shipping-note" id="shippingNote">📦 $7 USPS tracked shipping · 📍 Free local pickup</div>
     <div class="cart-total">
       <span>Total</span>
       <span class="amt" id="cartTotal">$0.00</span>
@@ -2489,7 +2489,7 @@ function removeFromCart(uid) {
 }
 
 function calcShipping() {
-  if (cart.length === 0) return { cost: 0, label: "Add flies to see shipping cost" };
+  if (cart.length === 0) return { cost: 0, label: "📦 $7 USPS tracked shipping · 📍 Free local pickup" };
   if (orderFulfillment === 'pickup') return { cost: 0, label: "📍 Local Pickup — No shipping charge" };
   return { cost: 7, label: `📦 USPS Tracked Shipping · $7` };
 }
