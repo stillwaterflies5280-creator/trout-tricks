@@ -15,14 +15,14 @@
 <meta content="Trout Tricks" property="og:site_name"/>
 <meta content="After Antero: where the serious CO stillwater anglers are pooling intel" property="og:title"/>
 <meta content="Antero is closed. The lakes pivot is figured out — Spinney, 11 Mile, Delaney, Lake John. What most anglers miss: you lost more than a fishery. You lost the intel network. Here's where the working group is rebuilding it." property="og:description"/>
-<meta content="https://www.trouttricks.com/blog/after-antero-stillwater-intel-network.html" property="og:url"/>
-<meta content="https://www.trouttricks.com/og-image.jpg" property="og:image"/>
+<meta content="https://trouttricks.com/blog/after-antero-stillwater-intel-network.html" property="og:url"/>
+<meta content="https://trouttricks.com/og-image.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <!-- Twitter Card -->
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="https://www.trouttricks.com/og-image.jpg" name="twitter:image"/>
-<link href="https://www.trouttricks.com/blog/after-antero-stillwater-intel-network.html" rel="canonical"/>
+<meta content="https://trouttricks.com/og-image.jpg" name="twitter:image"/>
+<link href="https://trouttricks.com/blog/after-antero-stillwater-intel-network.html" rel="canonical"/>
 <!-- Schema Markup: Article -->
 <script type="application/ld+json">
   {
@@ -37,11 +37,11 @@
     "publisher": {
       "@type": "Organization",
       "name": "Trout Tricks",
-      "url": "https://www.trouttricks.com"
+      "url": "https://trouttricks.com"
     },
     "datePublished": "2026-05-13",
-    "mainEntityOfPage": "https://www.trouttricks.com/blog/after-antero-stillwater-intel-network.html",
-    "image": "https://www.trouttricks.com/og-image.jpg"
+    "mainEntityOfPage": "https://trouttricks.com/blog/after-antero-stillwater-intel-network.html",
+    "image": "https://trouttricks.com/og-image.jpg"
   }
   </script>
 <!-- Favicon -->
@@ -1876,7 +1876,7 @@ function ttShareTo(net){
 <p class="cart-empty">Your cart is empty.</p>
 </div>
 <div class="cart-footer">
-<div class="shipping-note" id="shippingNote">Add flies to see shipping cost</div>
+<div class="shipping-note" id="shippingNote">📦 $7 USPS tracked shipping · 📍 Free local pickup</div>
 <div class="cart-total">
 <span>Total</span>
 <span class="amt" id="cartTotal">$0.00</span>
@@ -2341,7 +2341,7 @@ function removeFromCart(uid) {
 }
 
 function calcShipping() {
-  if (cart.length === 0) return { cost: 0, label: "Add flies to see shipping cost" };
+  if (cart.length === 0) return { cost: 0, label: "📦 $7 USPS tracked shipping · 📍 Free local pickup" };
   if (orderFulfillment === 'pickup') return { cost: 0, label: "📍 Local Pickup — No shipping charge" };
   return { cost: 7, label: `📦 USPS Tracked Shipping · $7` };
 }

@@ -16,16 +16,16 @@
   <meta property="og:site_name" content="Trout Tricks">
   <meta property="og:title" content="Gear We Trust | Trout Tricks">
   <meta property="og:description" content="Products Thomas Frank uses daily on the water and at the vise. Personally tested and endorsed.">
-  <meta property="og:url" content="https://www.trouttricks.com/affiliates.html">
-  <meta property="og:image" content="https://www.trouttricks.com/og-image.jpg">
+  <meta property="og:url" content="https://trouttricks.com/affiliates.html">
+  <meta property="og:image" content="https://trouttricks.com/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://www.trouttricks.com/og-image.jpg">
+  <meta name="twitter:image" content="https://trouttricks.com/og-image.jpg">
 
-  <link rel="canonical" href="https://www.trouttricks.com/affiliates.html">
+  <link rel="canonical" href="https://trouttricks.com/affiliates.html">
 
   <!-- Schema Markup: WebPage with ItemList of partner-recommended products -->
   <script type="application/ld+json">
@@ -34,18 +34,18 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://www.trouttricks.com/affiliates.html#webpage",
-        "url": "https://www.trouttricks.com/affiliates.html",
+        "@id": "https://trouttricks.com/affiliates.html#webpage",
+        "url": "https://trouttricks.com/affiliates.html",
         "name": "Affiliates — Gear We Use",
         "description": "Products Thomas Frank uses daily on the water and at the vise. Personally tested and endorsed.",
-        "publisher": { "@id": "https://www.trouttricks.com/#localbusiness" },
-        "mainEntity": { "@id": "https://www.trouttricks.com/affiliates.html#item-list" }
+        "publisher": { "@id": "https://trouttricks.com/#localbusiness" },
+        "mainEntity": { "@id": "https://trouttricks.com/affiliates.html#item-list" }
       },
       {
         "@type": "LocalBusiness",
-        "@id": "https://www.trouttricks.com/#localbusiness",
+        "@id": "https://trouttricks.com/#localbusiness",
         "name": "Trout Tricks",
-        "url": "https://www.trouttricks.com",
+        "url": "https://trouttricks.com",
         "telephone": "+13039178278",
         "email": "thomas@trouttricks.com",
         "address": {
@@ -62,7 +62,7 @@
       },
       {
         "@type": "ItemList",
-        "@id": "https://www.trouttricks.com/affiliates.html#item-list",
+        "@id": "https://trouttricks.com/affiliates.html#item-list",
         "name": "Stillwater Fly Fishing Gear Recommendations",
         "description": "Hand-picked fly tying and stillwater fly fishing gear used and endorsed by Thomas Frank. Affiliate links — purchases help support Trout Tricks.",
         "numberOfItems": 4,
@@ -77,7 +77,7 @@
               "description": "The best hard plastic trout beads on the market — premium egg imitations for serious trout anglers.",
               "brand": { "@type": "Brand", "name": "Bloop Beads" },
               "url": "https://www.bloopbeadco.com/referral/rPsFB0Ch9L48?utm_source=referral_program",
-              "image": "https://www.trouttricks.com/bloop-beads.png",
+              "image": "https://trouttricks.com/bloop-beads.png",
               "category": "Trout Beads"
             }
           },
@@ -89,7 +89,7 @@
               "name": "Trout Throat Pump",
               "description": "Stomach pump for stillwater anglers — verify what trout are eating at depth.",
               "url": "https://amzn.to/3QsBqe2",
-              "image": "https://www.trouttricks.com/pump.jpg",
+              "image": "https://trouttricks.com/pump.jpg",
               "category": "Fly Fishing Tool"
             }
           },
@@ -102,7 +102,7 @@
               "description": "Cautery tool for finishing flies — burns loose fibers and cleans hook eyes.",
               "brand": { "@type": "Brand", "name": "Gutta Cutta" },
               "url": "https://amzn.to/3RfAgTL",
-              "image": "https://www.trouttricks.com/tool.jpg",
+              "image": "https://trouttricks.com/tool.jpg",
               "category": "Fly Tying Tool"
             }
           },
@@ -115,7 +115,7 @@
               "description": "Overweighted weight-forward floating line designed for stillwater indicator fishing with heavy chironomid rigs.",
               "brand": { "@type": "Brand", "name": "Scientific Anglers" },
               "url": "https://amzn.to/4e8Xjcl",
-              "image": "https://www.trouttricks.com/sa.jpg",
+              "image": "https://trouttricks.com/sa.jpg",
               "category": "Fly Fishing Line"
             }
           }
@@ -1914,7 +1914,7 @@
     <p class="cart-empty">Your cart is empty.</p>
   </div>
   <div class="cart-footer">
-    <div class="shipping-note" id="shippingNote">Add flies to see shipping cost</div>
+    <div class="shipping-note" id="shippingNote">📦 $7 USPS tracked shipping · 📍 Free local pickup</div>
     <div class="cart-total">
       <span>Total</span>
       <span class="amt" id="cartTotal">$0.00</span>
@@ -2309,7 +2309,7 @@ function removeFromCart(uid) {
 }
 
 function calcShipping() {
-  if (cart.length === 0) return { cost: 0, label: "Add flies to see shipping cost" };
+  if (cart.length === 0) return { cost: 0, label: "📦 $7 USPS tracked shipping · 📍 Free local pickup" };
   if (orderFulfillment === 'pickup') return { cost: 0, label: "📍 Local Pickup — No shipping charge" };
   return { cost: 7, label: `📦 USPS Tracked Shipping · $7` };
 }

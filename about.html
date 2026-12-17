@@ -16,8 +16,8 @@
   <meta property="og:site_name" content="Trout Tricks">
   <meta property="og:title" content="About Thomas Frank | Trout Tricks">
   <meta property="og:description" content="Stillwater specialist and chironomid guide. South Park, North Park, and Wyoming's best trophy trout waters.">
-  <meta property="og:url" content="https://www.trouttricks.com/about.html">
-  <meta property="og:image" content="https://www.trouttricks.com/og-image.jpg">
+  <meta property="og:url" content="https://trouttricks.com/about.html">
+  <meta property="og:image" content="https://trouttricks.com/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
@@ -25,9 +25,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About Thomas Frank | Trout Tricks">
   <meta name="twitter:description" content="Colorado stillwater fly tier and chironomid guide. South Park, North Park, and Wyoming's trophy trout waters.">
-  <meta name="twitter:image" content="https://www.trouttricks.com/og-image.jpg">
+  <meta name="twitter:image" content="https://trouttricks.com/og-image.jpg">
 
-  <link rel="canonical" href="https://www.trouttricks.com/about.html">
+  <link rel="canonical" href="https://trouttricks.com/about.html">
 
   <!-- Schema Markup: Local Business + Product -->
   <script type="application/ld+json">
@@ -36,10 +36,10 @@
     "@graph": [
       {
         "@type": "LocalBusiness",
-        "@id": "https://www.trouttricks.com#localbusiness",
+        "@id": "https://trouttricks.com#localbusiness",
         "name": "Trout Tricks",
         "description": "Hand-tied chironomid fly patterns and guided stillwater fly fishing trips in Colorado. Specializing in Spinney Mountain, 11 Mile Canyon, and Delaney Buttes.",
-        "url": "https://www.trouttricks.com",
+        "url": "https://trouttricks.com",
         "telephone": "+13039178278",
         "email": "thomas@trouttricks.com",
         "address": {
@@ -69,17 +69,17 @@
       },
       {
         "@type": "AboutPage",
-        "@id": "https://www.trouttricks.com/about.html#aboutpage",
+        "@id": "https://trouttricks.com/about.html#aboutpage",
         "name": "About Thomas Frank | Trout Tricks",
-        "url": "https://www.trouttricks.com/about.html",
+        "url": "https://trouttricks.com/about.html",
         "description": "Stillwater specialist and chironomid guide. South Park, North Park, and Wyoming's best trophy trout waters.",
         "mainEntity": {
           "@type": "Person",
-          "@id": "https://www.trouttricks.com/about.html#thomas-frank",
+          "@id": "https://trouttricks.com/about.html#thomas-frank",
           "name": "Thomas Frank",
           "jobTitle": "Stillwater Fly Fishing Guide",
           "worksFor": {
-            "@id": "https://www.trouttricks.com#localbusiness"
+            "@id": "https://trouttricks.com#localbusiness"
           }
         }
       }
@@ -2015,10 +2015,10 @@
       <div class="order-map-title">WHERE THE FLIES ARE HEADED</div>
       <div class="order-map-sub">Every pin is hand-tied flies or stickers shipped out the door — from the bench in Fairmount, CO to anglers across the map.</div>
       <div class="order-stats" id="orderStats" aria-label="Shipping reach">
-        <div class="stat"><div class="stat-num" id="statCities">—</div><div class="stat-label">Cities</div></div>
-        <div class="stat"><div class="stat-num" id="statStates">—</div><div class="stat-label">States</div></div>
-        <div class="stat"><div class="stat-num" id="statProvinces">—</div><div class="stat-label">Provinces</div></div>
-        <div class="stat"><div class="stat-num" id="statCountries">—</div><div class="stat-label">Countries</div></div>
+        <div class="stat"><div class="stat-num" id="statCities">17</div><div class="stat-label">Cities</div></div>
+        <div class="stat"><div class="stat-num" id="statStates">3</div><div class="stat-label">States</div></div>
+        <div class="stat"><div class="stat-num" id="statProvinces">1</div><div class="stat-label">Provinces</div></div>
+        <div class="stat"><div class="stat-num" id="statCountries">2</div><div class="stat-label">Countries</div></div>
       </div>
       <div id="orderMap" class="order-map"></div>
       <div class="order-map-legend">
@@ -2087,7 +2087,7 @@
     <p class="cart-empty">Your cart is empty.</p>
   </div>
   <div class="cart-footer">
-    <div class="shipping-note" id="shippingNote">Add flies to see shipping cost</div>
+    <div class="shipping-note" id="shippingNote">📦 $7 USPS tracked shipping · 📍 Free local pickup</div>
     <div class="cart-total">
       <span>Total</span>
       <span class="amt" id="cartTotal">$0.00</span>
@@ -2480,7 +2480,7 @@ function removeFromCart(uid) {
 }
 
 function calcShipping() {
-  if (cart.length === 0) return { cost: 0, label: "Add flies to see shipping cost" };
+  if (cart.length === 0) return { cost: 0, label: "📦 $7 USPS tracked shipping · 📍 Free local pickup" };
   if (orderFulfillment === 'pickup') return { cost: 0, label: "📍 Local Pickup — No shipping charge" };
   return { cost: 7, label: `📦 USPS Tracked Shipping · $7` };
 }
