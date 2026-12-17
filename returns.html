@@ -16,16 +16,16 @@
   <meta property="og:site_name" content="Trout Tricks">
   <meta property="og:title" content="Return &amp; Exchange Policy | Trout Tricks">
   <meta property="og:description" content="All Trout Tricks flies and stickers are made to order and final sale — no returns or exchanges.">
-  <meta property="og:url" content="https://www.trouttricks.com/returns.html">
-  <meta property="og:image" content="https://www.trouttricks.com/og-image.jpg">
+  <meta property="og:url" content="https://trouttricks.com/returns.html">
+  <meta property="og:image" content="https://trouttricks.com/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://www.trouttricks.com/og-image.jpg">
+  <meta name="twitter:image" content="https://trouttricks.com/og-image.jpg">
 
-  <link rel="canonical" href="https://www.trouttricks.com/returns.html">
+  <link rel="canonical" href="https://trouttricks.com/returns.html">
 
   <!-- Schema Markup: Local Business + Product -->
   <script type="application/ld+json">
@@ -34,10 +34,10 @@
     "@graph": [
       {
         "@type": "LocalBusiness",
-        "@id": "https://www.trouttricks.com#localbusiness",
+        "@id": "https://trouttricks.com#localbusiness",
         "name": "Trout Tricks",
         "description": "Hand-tied chironomid fly patterns and guided stillwater fly fishing trips in Colorado. Specializing in Spinney Mountain, 11 Mile Canyon, and Delaney Buttes.",
-        "url": "https://www.trouttricks.com",
+        "url": "https://trouttricks.com",
         "telephone": "+13039178278",
         "email": "thomas@trouttricks.com",
         "address": {
@@ -67,18 +67,18 @@
       },
       {
         "@type": "WebPage",
-        "@id": "https://www.trouttricks.com/returns.html#webpage",
+        "@id": "https://trouttricks.com/returns.html#webpage",
         "name": "Return & Exchange Policy | Trout Tricks",
-        "url": "https://www.trouttricks.com/returns.html",
+        "url": "https://trouttricks.com/returns.html",
         "description": "Return and exchange policy for Trout Tricks. All hand-tied flies and stickers are made to order and final sale; no returns or exchanges.",
         "isPartOf": {
-          "@id": "https://www.trouttricks.com#localbusiness"
+          "@id": "https://trouttricks.com#localbusiness"
         },
         "mainEntity": {
           "@type": "MerchantReturnPolicy",
           "name": "Trout Tricks Return Policy",
           "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
-          "merchantReturnLink": "https://www.trouttricks.com/returns.html",
+          "merchantReturnLink": "https://trouttricks.com/returns.html",
           "applicableCountry": "US"
         }
       }
@@ -1829,7 +1829,7 @@
     <p class="cart-empty">Your cart is empty.</p>
   </div>
   <div class="cart-footer">
-    <div class="shipping-note" id="shippingNote">Add flies to see shipping cost</div>
+    <div class="shipping-note" id="shippingNote">📦 $7 USPS tracked shipping · 📍 Free local pickup</div>
     <div class="cart-total">
       <span>Total</span>
       <span class="amt" id="cartTotal">$0.00</span>
@@ -2224,7 +2224,7 @@ function removeFromCart(uid) {
 }
 
 function calcShipping() {
-  if (cart.length === 0) return { cost: 0, label: "Add flies to see shipping cost" };
+  if (cart.length === 0) return { cost: 0, label: "📦 $7 USPS tracked shipping · 📍 Free local pickup" };
   if (orderFulfillment === 'pickup') return { cost: 0, label: "📍 Local Pickup — No shipping charge" };
   return { cost: 7, label: `📦 USPS Tracked Shipping · $7` };
 }
