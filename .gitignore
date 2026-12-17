@@ -9,3 +9,11 @@
 *.nef
 *.arw
 *.dng
+# Internal docs — keep out of public Pages repo (2026-12-16)
+TASKS.md
+SESSION_HANDOFF.md
+docs/
+assets/*.md
+assets/email-templates/
+apps-script/
+workers/
