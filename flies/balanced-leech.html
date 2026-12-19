@@ -545,19 +545,19 @@ footer a { color: var(--red); text-decoration: none; }
 
 <!-- TT FLY VIEWER START -->
 <style>
-.tt-fly-lab{margin:24px 0;padding:0 clamp(12px,3.7vw,22px);border:1px solid #52685f;border-radius:12px;background:#17231f;color:#eaf4ee}.tt-fly-lab summary{min-height:48px;padding:14px 0;cursor:pointer;font-weight:700;color:#f2f9f4}.tt-fly-lab :focus-visible{outline:2px solid #f5ca9c;outline-offset:2px}.tt-fly-lab canvas{display:block;width:100%;height:auto;max-width:760px;aspect-ratio:400/218;border-radius:10px;background:#152421;touch-action:none;cursor:grab}.tt-fly-lab canvas:active{cursor:grabbing}.tt-fly-lab p{margin:10px 0;color:#cee0d7;font-size:.95rem}.tt-fly-actions{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 12px}.tt-fly-actions button{min-height:44px;padding:5px 11px;font:inherit;border-radius:7px;border:1px solid #779586;background:#253a32;color:#fff;cursor:pointer}.tt-fly-actions button[aria-pressed=true]{background:#b9d9c9;color:#13251d;border-color:#b9d9c9;font-weight:700}.tt-fly-lab > :last-child{margin-bottom:12px}
+.tt-fly-lab{margin:24px 0;padding:clamp(12px,3.7vw,22px);border:1px solid #52685f;border-radius:12px;background:#17231f;color:#eaf4ee}.tt-fly-lab h2{margin:0 0 12px;color:#f2f9f4;border:0;padding:0}.tt-fly-lab [hidden]{display:none!important}.tt-fly-lab :focus-visible{outline:2px solid #f5ca9c;outline-offset:2px}.tt-fly-lab canvas{display:block;width:100%;height:auto;max-width:760px;aspect-ratio:400/218;border-radius:10px;background:#152421;touch-action:none;cursor:grab}.tt-fly-lab canvas:active{cursor:grabbing}.tt-fly-lab p{margin:10px 0;color:#cee0d7;font-size:.95rem}.tt-fly-actions{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 12px}.tt-fly-actions button{min-height:44px;padding:5px 11px;font:inherit;border-radius:7px;border:1px solid #779586;background:#253a32;color:#fff;cursor:pointer}.tt-fly-actions button[aria-pressed=true]{background:#b9d9c9;color:#13251d;border-color:#b9d9c9;font-weight:700}.tt-fly-lab > :last-child{margin-bottom:12px}
 </style>
-<details class="tt-fly-lab" id="balanced-leech-3d" hidden>
-<summary>Rotate the Balanced Leech in 3D</summary>
+<section class="tt-fly-lab" id="balanced-leech-3d" aria-labelledby="tt-fly-lab-heading" hidden>
+<h2 id="tt-fly-lab-heading">Rotate the Balanced Leech in 3D</h2>
 <canvas width="800" height="436" role="img" aria-label="Illustrative rotatable 3D model of a balanced leech. Not to scale.">Illustrative model of a Balanced Leech.</canvas>
 <p>Drag the model or use the buttons. This is an illustration, not a scan or a preview of a specific order.</p>
 <div class="tt-fly-actions" role="group" aria-label="Rotation"><button type="button" data-turn="-35">Turn left</button><button type="button" data-turn="35">Turn right</button><button type="button" data-reset>Reset view</button></div>
 <div class="tt-fly-actions" role="group" aria-label="Bead color"><button type="button" data-bead="orange" aria-pressed="true">Orange</button><button type="button" data-bead="chartreuse" aria-pressed="false">Chartreuse</button><button type="button" data-bead="black" aria-pressed="false">Black</button></div>
-</details>
+</section>
 <script>
 (()=>{const box=document.getElementById('balanced-leech-3d'), canvas=box.querySelector('canvas');let draw;
 box.hidden=false;
-box.addEventListener('toggle',()=>{if(!box.open||draw)return;const ctx=canvas.getContext('2d');if(!ctx){canvas.hidden=true;box.querySelector('p').textContent='3D preview isn’t available on this device. See the product photo above.';box.querySelectorAll('.tt-fly-actions').forEach(el=>el.hidden=true);return;}
+function init(){if(draw)return;const ctx=canvas.getContext('2d');if(!ctx){canvas.hidden=true;box.querySelector('p').textContent='3D preview isn’t available on this device. See the product photo above.';box.querySelectorAll('.tt-fly-actions').forEach(el=>el.hidden=true);return;}
 
 
 const pi = Math.PI;
@@ -609,14 +609,15 @@ const beads={orange:[247,127,53],chartreuse:[192,218,74],black:[58,61,66]}      
 
 let yaw=-15,pitch=17,bead='orange',last=null,raf=0;
 const bg=ctx.createRadialGradient(182,107,4,200,110,250);bg.addColorStop(0,'#365249');bg.addColorStop(1,'#101d1c');
-function redraw(){raf=0;if(!box.open)return;ctx.setTransform(2,0,0,2,0,0);ctx.fillStyle=bg;ctx.fillRect(0,0,400,218);ctx.strokeStyle='rgba(170,204,186,.13)';ctx.lineWidth=.7;ctx.beginPath();for(let i=20;i<400;i+=20){ctx.moveTo(i,0);ctx.lineTo(i,218);}for(let i=20;i<218;i+=20){ctx.moveTo(0,i);ctx.lineTo(400,i);}ctx.stroke();ctx.strokeStyle='#8ea99b';ctx.beginPath();ctx.moveTo(16,34);ctx.lineTo(16,16);ctx.lineTo(34,16);ctx.moveTo(366,16);ctx.lineTo(384,16);ctx.lineTo(384,34);ctx.moveTo(16,184);ctx.lineTo(16,202);ctx.lineTo(34,202);ctx.moveTo(366,202);ctx.lineTo(384,202);ctx.lineTo(384,184);ctx.stroke();ctx.fillStyle='#e3eee7';ctx.font='bold 10px monospace';ctx.fillText('01 / THE BALANCED LEECH',28,41);ctx.font='8px monospace';ctx.fillText('ILLUSTRATIVE MODEL · NOT TO SCALE',28,189);
+function redraw(){raf=0;ctx.setTransform(2,0,0,2,0,0);ctx.fillStyle=bg;ctx.fillRect(0,0,400,218);ctx.strokeStyle='rgba(170,204,186,.13)';ctx.lineWidth=.7;ctx.beginPath();for(let i=20;i<400;i+=20){ctx.moveTo(i,0);ctx.lineTo(i,218);}for(let i=20;i<218;i+=20){ctx.moveTo(0,i);ctx.lineTo(400,i);}ctx.stroke();ctx.strokeStyle='#8ea99b';ctx.beginPath();ctx.moveTo(16,34);ctx.lineTo(16,16);ctx.lineTo(34,16);ctx.moveTo(366,16);ctx.lineTo(384,16);ctx.lineTo(384,34);ctx.moveTo(16,184);ctx.lineTo(16,202);ctx.lineTo(34,202);ctx.moveTo(366,202);ctx.lineTo(384,202);ctx.lineTo(384,184);ctx.stroke();ctx.fillStyle='#e3eee7';ctx.font='bold 10px monospace';ctx.fillText('01 / THE BALANCED LEECH',28,41);ctx.font='8px monospace';ctx.fillText('ILLUSTRATIVE MODEL · NOT TO SCALE',28,189);
 const yr=yaw*pi/180,pr=pitch*pi/180,cy=Math.cos(yr),sy=Math.sin(yr),cp=Math.cos(pr),sp=Math.sin(pr);
 const oriented=([x,y,z])=>{const axis=-x*sy+z*cy;return [x*cy+z*sy,y*cp-axis*sp,y*sp+axis*cp];};
 const painted=faces.map((f,i)=>{const p=f.p.map(oriented),a=p[1].map((v,j)=>v-p[0][j]),b=p[3].map((v,j)=>v-p[0][j]),n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],l=Math.abs((-.34*n[0]-.53*n[1]+.77*n[2])/(Math.hypot(...n)||1)),s=.62+l*.56,c=(i>=beadStarts?beads[bead]:f.rgb).map(v=>Math.max(0,Math.min(255,Math.round(v*s+Math.max(0,l-.73)*115))));return {p,z:(p[0][2]+p[1][2]+p[2][2]+p[3][2])*.25,color:`rgb(${c.join(',')})`};}).sort((a,b)=>a.z-b.z);
 for(const f of painted){const p=f.p.map(project);ctx.beginPath();ctx.moveTo(...p[0]);for(let i=1;i<p.length;i++)ctx.lineTo(...p[i]);ctx.closePath();ctx.fillStyle=f.color;ctx.fill();ctx.strokeStyle=f.color;ctx.lineWidth=.26;ctx.stroke();}}
 draw=()=>{if(!raf)raf=requestAnimationFrame(redraw);};const spinBy=d=>{yaw=((yaw+d+540)%360)-180;draw();};
 canvas.addEventListener('pointerdown',e=>{if(e.button!==0||last)return;canvas.setPointerCapture(e.pointerId);last={id:e.pointerId,x:e.clientX,y:e.clientY};});canvas.addEventListener('pointermove',e=>{if(!last||last.id!==e.pointerId)return;pitch=Math.max(-80,Math.min(80,pitch+(e.clientY-last.y)*.75));spinBy((e.clientX-last.x)*.9);last={id:e.pointerId,x:e.clientX,y:e.clientY};});for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(last?.id===e.pointerId)last=null;});
-box.querySelectorAll('[data-turn]').forEach(el=>el.addEventListener('click',()=>spinBy(Number(el.dataset.turn))));box.querySelector('[data-reset]').addEventListener('click',()=>{yaw=-15;pitch=17;draw();});box.querySelectorAll('[data-bead]').forEach(el=>el.addEventListener('click',()=>{bead=el.dataset.bead;box.querySelectorAll('[data-bead]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));draw();}));box.addEventListener('toggle',()=>{if(box.open)draw();});draw();});})();
+box.querySelectorAll('[data-turn]').forEach(el=>el.addEventListener('click',()=>spinBy(Number(el.dataset.turn))));box.querySelector('[data-reset]').addEventListener('click',()=>{yaw=-15;pitch=17;draw();});box.querySelectorAll('[data-bead]').forEach(el=>el.addEventListener('click',()=>{bead=el.dataset.bead;box.querySelectorAll('[data-bead]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));draw();}));draw();}
+if('IntersectionObserver' in window){const viewerObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){viewerObserver.disconnect();init();}},{rootMargin:'350px 0px'});viewerObserver.observe(canvas);}else{init();}})();
 </script>
 <!-- TT FLY VIEWER END -->
   <section>
