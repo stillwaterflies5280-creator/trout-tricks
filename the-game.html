@@ -23,11 +23,41 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 @media(max-width:749px){.ss-game{grid-template-columns:minmax(0,1fr);gap:9px}.ss-logo-wall{order:-1;padding:7px 8px}.ss-logo-wall h2{font-size:1.03rem;letter-spacing:.1em;margin-bottom:5px}.ss-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.ss-logo-tile{padding:3px 4px;min-height:53px}.ss-logo-tile img{max-height:49px}.ss-logo-alpine img,.ss-logo-coastal img{max-height:45px}.ss-logo-cooler img{max-height:34px}.ss-logo-wall p{font-size:.69rem;margin-top:5px}.ss-game .ss-score{margin:7px 0}.ss-game .ss-status{margin:7px 0}}
 
 .ss-logo-tile{flex-direction:column;justify-content:space-between;gap:3px;color:#f7dc9e;text-decoration:none;transition:background-color .15s,border-color .15s}.ss-logo-tile>span{display:block;color:inherit;text-decoration:underline;text-underline-offset:.12em;text-align:center;font-size:.89rem;line-height:1.05}.ss-logo-tile img{margin-block:auto}.ss-logo-tile:hover,.ss-logo-tile:focus-visible{background:#26302a;border-color:#e6c378;color:#fff1d2}.ss-logo-tile:focus-visible{outline-offset:1px}.ss-logo-coastal{background:#0c1722}.ss-logo-coastal:hover,.ss-logo-coastal:focus-visible{background:#233443}@media (prefers-reduced-motion:reduce){.ss-logo-tile{transition:none}}@media(max-width:749px){.ss-logo-tile>span{font-size:.77rem}.ss-logo-tile{min-height:65px}.ss-logo-wall p{line-height:1.1}}
+
+.ss-boards{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin:22px auto 0;max-width:1040px}
+.ss-board-card,.ss-entry{min-width:0;border:1px solid #456357;background:#101815;padding:clamp(12px,2vw,17px);border-radius:11px}
+.ss-board-card h2{margin:0;color:#f0d89c;font-size:1.55rem}
+.ss-board-card p{margin:5px 0 9px}
+.ss-personal,.ss-board-note,.ss-board-rules{color:#d0ded1}
+.ss-tabs,.ss-entry-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ss-boards button,.ss-entry button,.ss-challenge button{min-height:44px}
+.ss-boards button,.ss-entry button,.ss-challenge button{background:#22372d;color:#fff2cc;border:1px solid #60786a;border-radius:6px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer}
+.ss-tabs [aria-pressed="true"]{background:#64512c;border-color:#f0d89c}
+.ss-board-card input,.ss-entry input,.ss-board-card textarea{display:block;min-height:44px;width:100%;background:#0b110f;color:#fff;border:1px solid #74897d;border-radius:5px;font:inherit;padding:6px 8px;margin:4px 0 8px}
+.ss-entry{margin-top:9px}
+.ss-entry-row{align-items:center}
+.ss-entry-row input{width:auto;flex:1 0 140px;margin:0;min-width:0}
+.ss-post-list{list-style:none;margin:3px 0 12px;padding:0}
+.ss-post-list>li,.ss-rank-list>li{overflow-wrap:anywhere;border-bottom:1px solid #43564c;padding:8px 0}
+.ss-post-list p{white-space:pre-wrap}
+.ss-post-list button{font-size:.9rem}
+.ss-board-rules summary{cursor:pointer;min-height:44px;align-content:center}
+.ss-challenge{position:fixed;z-index:4;inset:0;background:#000b;display:grid;place-items:center;padding:14px}
+.ss-challenge>div{max-width:390px;width:100%;padding:14px;background:#14271d;color:#fff;border-radius:9px}
+.ss-challenge h2{margin:0}
+.ss-boards [hidden],.ss-challenge[hidden],.ss-entry[hidden],.ss-actions [hidden]{display:none!important}
+.ss-boards[hidden],#ss-mode-note[hidden]{display:none!important}
+.ss-board-rules{overflow-wrap:anywhere}
+.ss-post-list time{display:block;color:#b2c2b6;font-size:.9em}
+.ss-challenge>div{max-height:calc(100dvh - 28px);overflow:auto}
+@media(max-width:700px){.ss-boards{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.ss-total{margin:.65rem 0 0;color:#c3d6c9;font-size:.88rem}.ss-total strong{color:#fff}.ss-total span{margin-inline-start:.2em}.ss-total[hidden]{display:none}</style>
 <script src="/js/nav.js" defer></script>
 <script src="/js/stillwater-sdk.js?v=2" defer></script>
-<script src="/js/stillwater-boards.js?v=2" defer></script>
+<meta name="stillwater-api" content="https://stillwater-score-stage.trout-tricks-game-boards.workers.dev">
+<meta name="stillwater-turnstile" content="0x4AAAAAAG3UPCFyHw6xFCbk">
+<script src="/js/stillwater-boards-v3.js" defer></script>
 <meta name="stillwater-counter" content="https://stillwater-round-counter.trout-tricks-game-boards.workers.dev/v1/finished-rounds">
 </head>
 <body>
@@ -53,7 +83,8 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 </svg>
 <div class="ss-score"><span><strong id="ss-casts">0</strong> casts</span><span><strong id="ss-catches">0</strong> landed</span><span>Fastest set: <strong id="ss-best">none yet</strong></span></div>
 <p class="ss-status" id="ss-status" aria-live="polite" aria-atomic="true"><span id="ss-note">Wait for the indicator to vanish.</span> <strong class="ss-round-best" id="ss-round-best" hidden></strong></p>
-<div class="ss-actions"><button type="button" id="ss-play" disabled>Cast</button><button type="button" id="ss-finish" hidden>Finish</button><button type="button" id="ss-reset" hidden>Reset game</button></div>
+<div class="ss-actions"><button type="button" id="ss-play" disabled>Cast</button><button type="button" id="ss-finish" hidden>Finish</button><button type="button" id="ss-reset" hidden>Reset game</button><button type="button" id="ss-ranked" hidden>Start a ranked outing</button></div>
+<div class="ss-entry" id="ss-entry" hidden><label for="ss-score-name">Nickname or handle</label><div class="ss-entry-row"><input id="ss-score-name" autocomplete="off" maxlength="24"><button type="button" id="ss-log">Log score</button></div><p id="ss-outing-note">Handle and score will appear on the public board if submitted.</p></div><p id="ss-mode-note" hidden class="ss-hint">Play unranked. No internet connection is needed after loading the page.</p>
 <noscript><p>Turn on JavaScript to play Stillwater Strike.</p></noscript>
 <p class="ss-hint">Tap the button or focus it and use Space or Enter. A ripple is a decoy.</p>
 <p class="ss-total" id="ss-total" hidden>Games played: <strong id="ss-total-count"></strong> <span>(approx. site-wide since counting began)</span></p>
@@ -64,6 +95,28 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <p id="ss-logo-links-note">Parodies by Trout Tricks. No affiliation. Links open in a new tab.</p>
 </aside>
 </section>
+<section class="ss-boards" id="ss-board-panel" hidden aria-label="Stillwater Strike boards">
+  <section class="ss-board-card" aria-labelledby="ss-ladder-title"><h2 id="ss-ladder-title">High scores</h2>
+    <p id="ss-ladder-state" aria-live="polite">Shared rankings are currently closed. You can still play.</p>
+    <p class="ss-personal">Personal best: <strong id="ss-personal-best">No catch yet</strong> · Most in an outing: <strong id="ss-personal-count">0</strong></p>
+    <div class="ss-tabs" hidden id="ss-board-tabs"><button type="button" id="ss-by-time" aria-pressed="true">Quickest hook set</button><button type="button" id="ss-by-count" aria-pressed="false">Most catches</button></div><ol class="ss-rank-list" id="ss-board-scores"></ol>
+    <p id="ss-rank-description" class="ss-board-note" hidden>Weekly rankings reset Monday at 00:00 UTC. Ranked timing runs on the server; connection speed can affect it.</p>
+  </section>
+  <section class="ss-board-card" aria-labelledby="ss-talk-title"><h2 id="ss-talk-title">Dock Talk</h2>
+    <p id="ss-dock-state">New posts are currently closed.</p><button type="button" id="ss-compose" hidden>Leave some trash talk</button>
+    <div id="ss-compose-fields" hidden><label for="ss-dock-name">Nickname or handle</label><input id="ss-dock-name" maxlength="24" autocomplete="off"><label for="ss-dock-message">Message</label><textarea id="ss-dock-message" maxlength="240" rows="3"></textarea><button type="button" id="ss-dock-send">Send for review</button></div>
+    <p id="ss-dock-status" role="status"></p><ul class="ss-post-list" id="ss-dock-posts"></ul>
+    <details class="ss-board-rules"><summary>Stillwater Strike: Posting rules and privacy</summary>
+<p>Roast the fishing, not the angler. No threats, slurs, harassment, spam, links, or personal information. Recognized swear words are bleeped in public. We review Dock Talk posts before they appear. You can report a post, but review is not instant. New posts pause after 24 hours without a completed moderation check.</p>
+<p>Use a nickname, not your real name. Ranked scores can appear without Dock Talk review. The weekly boards show your handle, a short player tag, quickest hook set, and catch total. Approved posts show your handle, tag, public message, and posting time. The original message stays private for moderation.</p>
+<p>You don't need a player account or email. Your browser creates a random player credential and sends it with board submissions. We store a hash of that credential, your handle, timing and scores for ranked outings, submitted messages, reports, review status, and timestamps. Unranked scores stay in your browser. The site-wide game counter counts completed rounds, not player scores. Cloudflare Turnstile checks for bots and can process your IP address, browser information, and other connection and site signals. See Cloudflare's Turnstile Privacy Policy: <a href="https://www.cloudflare.com/turnstile-privacy-policy/">https://www.cloudflare.com/turnstile-privacy-policy/</a>.</p>
+<p>We don't save raw Turnstile tokens. To prevent repeat submissions, we briefly save a hash of a verified token. It expires after 10 minutes. Expired hashes are removed when a later verified submission runs or during daily cleanup.</p>
+<p>Finished outings and approved posts are kept for about 90 days. Other posts and reports are kept for about 30 days. Post age is counted from submission. Unfinished outings and cast records are kept for about a day. Cleanup runs daily, and backups can keep deleted records for up to seven more days. Hiding a score or removing a post from the board doesn't delete the underlying record right away.</p>
+<p>To request removal from display, use the email link on the Trout Tricks contact page: <a href="https://trouttricks.com/contact.html">https://trouttricks.com/contact.html</a>. Include your public handle or short player tag and a rough date or description. Never send your browser credential.</p>
+</details>
+  </section>
+</section>
+<div id="ss-challenge" class="ss-challenge" hidden role="dialog" aria-modal="true" aria-labelledby="ss-challenge-title"><div><h2 id="ss-challenge-title">One quick check</h2><p>This check helps keep spam off the boards.</p><div id="ss-turnstile"></div><button type="button" id="ss-challenge-cancel">Cancel</button></div></div>
 <section class="ss-takeaway" aria-labelledby="ss-tip"><h2 id="ss-tip">Read the indicator, not the water around it</h2><p>On the lake, watch for an indicator that dips, hangs, or moves differently from the chop. This is a timing game, not a rule about how quickly you need to react on the water.</p></section>
 <section class="ss-house" id="ss-house" aria-labelledby="ss-house-title">
   <div class="ss-house-head"><h2 id="ss-house-title">A word from our only sponsor</h2><span>Trout Tricks house ads</span></div>
@@ -121,12 +174,16 @@ const after=(fn,ms)=>timers.push(window.setTimeout(fn,ms));
 function clear(){timers.forEach(window.clearTimeout);timers=[];}
 function show(id,on){el(id).toggleAttribute('hidden',!on);}
 function put(id,text){const node=el(id);if(node.textContent!==String(text))node.textContent=text;}
-function render(){const dip=phase==='dip',done=phase==='finished';show('indicator',!dip&&!hit);show('ripple',ripple);show('dip',dip);show('fish',hit);el('ring').setAttribute('rx',dip||hit?'38':'25');put('lake-title',dip?'The indicator is under water':hit?'A trout broke the surface':ripple?'A ripple crossed the water; the indicator is still visible':'An orange fly fishing indicator floats on a mountain lake');put('casts',casts);put('catches',catches);put('best',best===null?'none yet':`${best} ms`);status.dataset.cue=String(dip);status.dataset.finished=String(done);put('note',note);put('round-best',done&&best!==null?`Fastest set: ${best} ms`:'');show('round-best',done&&best!==null);put('play',phase==='start'?'Cast':phase==='wait'||dip?'Set the hook':'Next cast');show('play',!done);show('finish',casts>0&&!done);show('reset',phase!=='start');put('reset',done?'Play again':'Reset game');}
+function render(){const dip=phase==='dip',done=phase==='finished';show('indicator',!dip&&!hit);show('ripple',ripple);show('dip',dip);show('fish',hit);el('ring').setAttribute('rx',dip||hit?'38':'25');put('lake-title',dip?'The indicator is under water':hit?'A trout broke the surface':ripple?'A ripple crossed the water; the indicator is still visible':'An orange fly fishing indicator floats on a mountain lake');put('casts',casts);put('catches',catches);put('best',best===null?'none yet':`${best} ms`);status.dataset.cue=String(dip);status.dataset.finished=String(done);put('note',note);put('round-best',done&&best!==null?`Fastest set: ${best} ms`:'');show('round-best',done&&best!==null);put('play',phase==='start'?'Cast':phase==='wait'||dip?'Set the hook':'Next cast');show('play',!done);show('finish',casts>0&&!done);show('reset',phase!=='start');put('reset',done?'Play again':'Reset game');document.dispatchEvent(new Event('stillwater:unranked-state'));}
 function end(which){clear();ripple=false;hit=which==='hit';phase='result';if(hit){const ms=Math.max(0,Math.round(performance.now()-tick));catches++;best=best===null?ms:Math.min(ms,best);note=`${wins[(casts-1)%wins.length]} ${ms} ms.`;}else{note=which==='early'?'Too early. The indicator was still up.':'Too slow. The indicator came back up.';}render();}
 function cast(){clear();hit=false;ripple=false;casts++;note='Watch the orange indicator.';phase='wait';render();after(()=>{ripple=true;note=decoys[(casts-1)%decoys.length];render();},500+Math.random()*400);after(()=>{ripple=false;note='Watch the orange indicator.';render();},1275);after(()=>{ripple=false;phase='dip';note='DIP! Set the hook.';tick=performance.now();render();after(()=>end('miss'),1400);},1700+Math.random()*2300);}
-play.addEventListener('click',()=>{if(phase==='finished')return;if(phase==='wait')end('early');else if(phase==='dip')end(performance.now()-tick<=1400?'hit':'miss');else cast();});
-finish.addEventListener('click',()=>{if(!casts||phase==='finished')return;clear();phase='finished';hit=false;ripple=false;note=`Round finished: ${catches} landed in ${casts} ${casts===1?'cast':'casts'}.`;render();reset.focus();void updateTotal('POST');});
-reset.addEventListener('click',()=>{clear();phase='start';casts=0;catches=0;best=null;hit=false;ripple=false;note='Wait for the indicator to vanish.';render();play.focus();});
+function delegateRanked(action){if(document.documentElement.dataset.stillwaterRanked!=='on')return false;document.dispatchEvent(new CustomEvent('stillwater:ranked-control',{detail:action}));return true;}
+play.addEventListener('click',()=>{if(delegateRanked('play'))return;if(phase==='finished')return;if(phase==='wait')end('early');else if(phase==='dip')end(performance.now()-tick<=1400?'hit':'miss');else cast();});
+finish.addEventListener('click',()=>{if(delegateRanked('finish'))return;if(!casts||phase==='finished')return;clear();phase='finished';hit=false;ripple=false;note=`Round finished: ${catches} landed in ${casts} ${casts===1?'cast':'casts'}.`;render();reset.focus();void updateTotal('POST');document.dispatchEvent(new Event('stillwater:unranked-finished'));});
+function resetUnranked(){clear();phase='start';casts=0;catches=0;best=null;hit=false;ripple=false;note='Wait for the indicator to vanish.';render();play.focus();}
+reset.addEventListener('click',()=>{if(!delegateRanked('reset'))resetUnranked();});
+document.addEventListener('stillwater:unranked-reset',resetUnranked);
+document.addEventListener('stillwater:ranked-finished',()=>void updateTotal('POST'));
 play.disabled=false;render();void updateTotal('GET');})();
 </script>
 <script>
