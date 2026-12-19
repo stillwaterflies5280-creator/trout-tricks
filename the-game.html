@@ -12,6 +12,18 @@
 <meta property="og:description" content="Unlimited casts. Ignore the ripples and set the hook when your indicator goes under.">
 <meta property="og:url" content="https://trouttricks.com/the-game.html">
 <link rel="icon" href="/favicon.ico">
+<link rel="manifest" href="/stillwater-strike.webmanifest">
+<link rel="apple-touch-icon" href="/stillwater-strike-180.png">
+<meta name="theme-color" content="#132820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stillwater Strike">
+<script src="/stillwater-app-install.js" defer></script>
+<style>
+#ss-app-install{margin:2rem auto .5rem;padding:1rem;border:1px solid #40584c;border-radius:.85rem;background:#182821;color:#eee9d7;line-height:1.5}
+#ss-app-install .ss-app-version{color:#b6c8b8;font-size:.82rem;letter-spacing:.035em}
+#ss-app-install summary{cursor:pointer;color:#f6cf92;font-weight:700;padding:.35rem 0}
+#ss-app-install p,#ss-app-install ol{margin:.55rem 0}#ss-app-install ol{padding-inline-start:1.45rem}#ss-app-install a{color:#f6cf92;text-underline-offset:3px}#ss-app-install button{font:inherit;color:#17261e;background:#f6cf92;border:0;border-radius:.55rem;padding:.55rem .85rem;cursor:pointer;min-height:44px}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
@@ -111,6 +123,24 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <p id="ss-logo-links-note">Parodies by Trout Tricks. No affiliation. Links open in a new tab.</p>
 </aside>
 </section>
+<details id="ss-app-install">
+  <summary>Add Stillwater Strike to your phone</summary>
+  <div data-app-instructions>
+    <div data-app-ios>
+      <p><strong>iPhone</strong></p>
+      <ol>
+        <li>Open this page in Safari.</li>
+        <li>Tap Share, then Add to Home Screen.</li>
+        <li>Turn on Open as Web App if it appears, then tap Add.</li>
+      </ol>
+    </div>
+    <p data-app-android><strong>Android:</strong> In Chrome, open the menu and tap Install app or Add to Home screen.</p>
+    <button type="button" data-app-button hidden>Install Stillwater Strike</button>
+  </div>
+  <p data-app-state>Open the new home screen icon once while online. After that, you can practice without a signal.</p>
+  <p><a href="/the-game.html?practice=1" data-app-practice hidden>Start offline practice</a></p>
+  <small class="ss-app-version">v 100.02</small>
+</details>
 <section class="ss-boards" id="ss-board-panel" hidden aria-label="Stillwater Strike boards">
   <section class="ss-board-card" aria-labelledby="ss-ladder-title"><h2 id="ss-ladder-title">High scores</h2>
     <p id="ss-ladder-state" aria-live="polite">Shared rankings are currently closed. You can still play.</p>
