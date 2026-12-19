@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c0c0c;color:#f3f3f3;font:18px/1.5 'Barlow Condensed',system-ui,sans-serif}a{color:#f4cc80}a:focus-visible,button:focus-visible{outline:2px solid #ffcf83;outline-offset:3px}header{min-height:62px;background:#080808;border-bottom:1px solid #292929;display:flex;align-items:center;justify-content:space-between;padding:10px clamp(10px,3vw,28px);gap:8px}.logo{color:#fff;text-decoration:none;font:clamp(1.06rem,5.2vw,1.55rem) 'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;flex:none;white-space:nowrap}.logo span{color:#e74c3c}.ss-shop{padding:7px 10px;border:1px solid #c2382b;border-radius:4px;text-decoration:none;color:#fff;font-weight:700;white-space:nowrap}main{max-width:870px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(12px,4vw,30px)}.ss-kicker{margin:0 0 5px;color:#edb956;text-transform:uppercase;font-weight:700;font-size:.88rem;letter-spacing:.16em}h1,h2{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.045em;line-height:1.07;margin:0}h1{font-size:clamp(2.65rem,9vw,5rem)}h2{font-size:clamp(1.55rem,5vw,2.1rem)}.ss-intro{margin:6px 0 20px;color:#ddd}.ss-game{background:#151d1a;border:1px solid #384d43;border-radius:14px;padding:clamp(10px,3vw,19px)}.ss-lake{display:block;width:100%;height:auto;max-height:410px;border-radius:9px;aspect-ratio:540/294;background:#193938}.ss-lake [hidden]{display:none}.ss-score{display:flex;flex-wrap:wrap;gap:5px 18px;margin:12px 0;color:#cee0d7;font-size:.98rem}.ss-score strong{color:#fff}.ss-status{margin:10px 0;min-height:2.8em;font-weight:700;line-height:1.35}.ss-status[data-cue=true]{color:#ffcf83}.ss-actions{display:flex;gap:8px;flex-wrap:wrap}.ss-actions button{min-height:44px;min-width:96px;padding:7px 16px;border-radius:5px;border:1px solid #5a6c63;font:700 1.06rem 'Barlow Condensed',system-ui,sans-serif;color:#fff;background:#23332c;cursor:pointer}.ss-actions #ss-play{border-color:#db5a4b;background:#a73227}.ss-actions #ss-play:hover{background:#be3b2d}.ss-hint{margin:12px 0 0;font-size:.91rem;color:#cee0d7}.ss-takeaway{border-top:1px solid #333;margin-top:28px;padding-top:18px}.ss-takeaway p{margin:8px 0 0;color:#ddd}footer{border-top:1px solid #292929;color:#bbb;padding:17px clamp(14px,4vw,30px);font-size:.92rem;text-align:center}footer a{color:#f4cc80}
+.ss-house,.ss-more{margin-top:34px}.ss-house{border:1px solid #3d3b35;border-radius:14px;background:#171713;padding:clamp(12px,3vw,19px)}.ss-house-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;margin-bottom:12px}.ss-house-head h2{font-size:clamp(1.4rem,4.7vw,1.85rem)}.ss-house-head>span{color:#c9b990;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700}.ss-ad-stack{display:grid}.ss-ad{grid-area:1/1;display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,3fr);align-items:center;gap:clamp(14px,3vw,28px);padding:clamp(14px,3vw,23px);border-radius:9px;border:1px solid var(--rim);background:linear-gradient(120deg,var(--tint),#161b1a 72%);color:#f3f3f3}.ss-ad[hidden]{display:grid;visibility:hidden;pointer-events:none}.ss-ad-depth{--ink:#f6cf84;--rim:#69573b;--tint:#392f23}.ss-ad-leech{--ink:#d6e38d;--rim:#546044;--tint:#2b3829}.ss-ad-tiny{--ink:#f6ae9b;--rim:#6a4e47;--tint:#3c2a2a}.ss-ad-stamp{color:var(--ink);border:1px solid currentColor;border-radius:12px;text-align:center;padding:10px 7px;min-width:0}.ss-ad-leech .ss-ad-stamp{border-style:dashed}.ss-ad-tiny .ss-ad-stamp{border-radius:2px 12px 2px 12px}.ss-ad-stamp svg{display:block;width:48px;height:40px;margin:0 auto 4px;fill:none;stroke:currentColor;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}.ss-ad-stamp b,.ss-ad-stamp small{display:block}.ss-ad-stamp b,.ss-ad-copy h3,.ss-more h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;line-height:1.09;letter-spacing:.045em;margin:0}.ss-ad-stamp b{font-size:1.4rem}.ss-ad-stamp small{font-size:.77rem;text-transform:uppercase;letter-spacing:.11em}.ss-ad-copy h3{font-size:clamp(1.6rem,4vw,2.25rem)}.ss-ad-copy p{margin:4px 0 9px;color:#e2e5dd;line-height:1.32}.ss-ad-copy a{color:var(--ink);font-weight:700;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;gap:7px}.ss-ad-controls{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:9px}.ss-ad-controls[hidden]{display:none}.ss-ad-controls button{cursor:pointer;min-width:44px;min-height:44px;border:1px solid #55554b;border-radius:5px;color:#f3f3f3;background:#24241e;font:700 1rem 'Barlow Condensed',system-ui,sans-serif}.ss-ad-controls button:hover{background:#3c3b31}.ss-ad-controls #ss-ad-toggle{min-width:62px}.ss-ad-controls span{font-variant-numeric:tabular-nums;font-size:.9rem;color:#d8d0be}.ss-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ss-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.ss-more-card{padding:16px;border:1px solid #384d43;border-radius:9px;background:#151d1a}.ss-more h3{color:#d5e4d8;font-size:1.3rem}.ss-more ul{margin:0;padding:0;list-style:none}.ss-more li{margin-top:9px}.ss-more a{font-weight:700;text-underline-offset:4px}.ss-more li p{margin:1px 0 0;color:#d3d8d2;line-height:1.28;font-size:.98rem}.ss-more li+li{border-top:1px solid #37463e;padding-top:8px}@media(max-width:510px){.ss-ad{grid-template-columns:1fr;gap:11px}.ss-ad-stamp{display:grid;width:max-content;max-width:100%;grid-template-columns:auto 1fr;gap:0 8px;align-items:center;text-align:left;padding:7px 10px}.ss-ad-stamp svg{grid-row:span 2;margin:0;width:29px;height:29px}.ss-ad-stamp b{font-size:1.14rem}.ss-ad-stamp small{font-size:.69rem}.ss-more-grid{grid-template-columns:1fr}}
 </style>
 <script src="/js/nav.js" defer></script>
 </head>
@@ -47,6 +48,39 @@
 <p class="ss-hint">Tap the button or focus it and use Space or Enter. A ripple is a decoy.</p>
 </section>
 <section class="ss-takeaway" aria-labelledby="ss-tip"><h2 id="ss-tip">Read the indicator, not the water around it</h2><p>On the lake, watch for an indicator that dips, hangs, or moves differently from the chop. This is a timing game, not a rule about how quickly you need to react on the water.</p></section>
+<section class="ss-house" id="ss-house" aria-labelledby="ss-house-title">
+  <div class="ss-house-head"><h2 id="ss-house-title">A word from our only sponsor</h2><span>Trout Tricks house ads</span></div>
+  <div class="ss-ad-stack" id="ss-ad-stack">
+    <article class="ss-ad ss-ad-depth" data-ss-ad>
+      <div class="ss-ad-stamp" aria-hidden="true"><svg viewBox="0 0 60 48"><path d="M5 18c6-5 11-5 17 0s11 5 17 0 11-5 16 0M5 31c6-5 11-5 17 0s11 5 17 0 11-5 16 0M30 5v39m-6-7 6 7 6-7"/></svg><b>Trout Tricks</b><small>Bureau of Down</small></div>
+      <div class="ss-ad-copy"><h3>Suspect your fly is in the wrong ZIP code?</h3><p>File a depth adjustment with the Bureau of Down.</p><a href="/blog/chironomid-depth-control-stillwater.html">Find your depth <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="ss-ad ss-ad-leech" data-ss-ad hidden>
+      <div class="ss-ad-stamp" aria-hidden="true"><svg viewBox="0 0 60 48"><path d="M9 22h43M26 22v8a9 9 0 0 0 18 0l-4 3M17 17l31-4m-31 9 35 5"/><circle cx="9" cy="22" r="4"/></svg><b>Trout Tricks</b><small>Leech Division</small></div>
+      <div class="ss-ad-copy"><h3>Small leech. Large feelings.</h3><p>For staring at an indicator with a level of focus you never brought to a meeting.</p><a href="/flies/balanced-leech.html">Shop the Balanced Leech <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="ss-ad ss-ad-tiny" data-ss-ad hidden>
+      <div class="ss-ad-stamp" aria-hidden="true"><svg viewBox="0 0 60 48"><path d="M20 8h20M23 8v14L11 39c-2 3 0 5 3 5h32c3 0 5-2 3-5L37 22V8M16 34h28m-18 5h1m7-10h1"/></svg><b>Trout Tricks</b><small>Tiny Bug Lab</small></div>
+      <div class="ss-ad-copy"><h3>Our entire lab fits in a fly box.</h3><p>The trout declined to comment. We’re taking that as peer review.</p><a href="/flies/franks-red-hot-ronnie-2-0.html">Shop the Red Hot Ronnie <span aria-hidden="true">↗</span></a></div>
+    </article>
+  </div>
+  <div class="ss-ad-controls" id="ss-ad-controls" hidden>
+    <button type="button" id="ss-ad-prev" aria-label="Previous ad">‹</button><span id="ss-ad-position" aria-hidden="true">1 / 3</span><button type="button" id="ss-ad-next" aria-label="Next ad">›</button><button type="button" id="ss-ad-toggle" aria-label="Pause ad rotation">Pause</button><span class="ss-vh" id="ss-ad-status" role="status"></span>
+  </div>
+</section>
+<section class="ss-more" aria-labelledby="ss-more-title">
+  <p class="ss-kicker">Off the screen</p><h2 id="ss-more-title">Take it to the lake</h2>
+  <div class="ss-more-grid">
+    <div class="ss-more-card"><h3>Read the water</h3><ul>
+      <li><a href="/blog/indicator-fishing-setup-colorado-lakes.html">Set up an indicator rig <span aria-hidden="true">↗</span></a><p>Leader length, tippet and fly selection for Colorado lakes.</p></li>
+      <li><a href="/blog/chironomid-depth-control-stillwater.html">Dial in chironomid depth <span aria-hidden="true">↗</span></a><p>Use the depth calculator to pick a starting point.</p></li>
+    </ul></div>
+    <div class="ss-more-card"><h3>Stock the fly box</h3><ul>
+      <li><a href="/flies/balanced-leech.html">Balanced Leech 5-pack <span aria-hidden="true">↗</span></a><p>Spin the fly in 3D and compare bead colors.</p></li>
+      <li><a href="/flies/franks-red-hot-ronnie-2-0.html">Frank’s Red Hot Ronnie 2.0 5-pack <span aria-hidden="true">↗</span></a><p>Shop a chironomid pattern for your indicator rig.</p></li>
+    </ul></div>
+  </div>
+</section>
 </main>
 <footer>Trout Tricks · <a href="/">Shop hand-tied stillwater flies</a></footer>
 <script>
@@ -63,6 +97,21 @@ function cast(){clear();hit=false;ripple=false;casts++;note='Watch the orange in
 play.addEventListener('click',()=>{if(phase==='wait')end('early');else if(phase==='dip')end(performance.now()-tick<=1400?'hit':'miss');else{if(phase==='result'&&casts===max){casts=0;catches=0;best=null;}cast();}});
 reset.addEventListener('click',()=>{clear();phase='start';casts=0;catches=0;best=null;hit=false;ripple=false;note='Five casts. Wait for the indicator to vanish.';render();play.focus();});
 play.disabled=false;render();})();
+</script>
+<script>
+(()=>{'use strict';
+const house=document.getElementById('ss-house'), cards=[...house.querySelectorAll('[data-ss-ad]')], control=document.getElementById('ss-ad-controls'), position=document.getElementById('ss-ad-position'), toggle=document.getElementById('ss-ad-toggle'), status=document.getElementById('ss-ad-status');
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+let current=0, paused=reduce.matches, visible=false, hover=false, focus=false, timer;
+function show(index,announce){current=(index+cards.length)%cards.length;cards.forEach((card,i)=>{card.hidden=i!==current;});position.textContent=`${current+1} / ${cards.length}`;if(announce)status.textContent=`Ad ${current+1} of ${cards.length}: ${cards[current].querySelector('h3').textContent}`;}
+function queue(){window.clearTimeout(timer);if(visible&&!document.hidden&&!paused&&!hover&&!focus)timer=window.setTimeout(()=>{show(current+1,false);queue();},8500);}
+function setPause(value){paused=value;toggle.textContent=paused?'Play':'Pause';toggle.setAttribute('aria-label',paused?'Play ad rotation':'Pause ad rotation');queue();}
+function step(delta){show(current+delta,true);queue();}
+document.getElementById('ss-ad-prev').addEventListener('click',()=>step(-1));document.getElementById('ss-ad-next').addEventListener('click',()=>step(1));toggle.addEventListener('click',()=>setPause(!paused));
+house.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;queue();}});house.addEventListener('pointerleave',()=>{hover=false;queue();});house.addEventListener('focusin',()=>{focus=true;queue();});house.addEventListener('focusout',e=>{focus=house.contains(e.relatedTarget);queue();});document.addEventListener('visibilitychange',queue);reduce.addEventListener('change',e=>setPause(e.matches));
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;queue();},{threshold:.25}).observe(document.getElementById('ss-ad-stack'));
+control.hidden=false;setPause(paused);
+})();
 </script>
 </body>
 </html>
