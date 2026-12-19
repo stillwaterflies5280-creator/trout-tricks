@@ -24,7 +24,9 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 
 .ss-logo-tile{flex-direction:column;justify-content:space-between;gap:3px;color:#f7dc9e;text-decoration:none;transition:background-color .15s,border-color .15s}.ss-logo-tile>span{display:block;color:inherit;text-decoration:underline;text-underline-offset:.12em;text-align:center;font-size:.89rem;line-height:1.05}.ss-logo-tile img{margin-block:auto}.ss-logo-tile:hover,.ss-logo-tile:focus-visible{background:#26302a;border-color:#e6c378;color:#fff1d2}.ss-logo-tile:focus-visible{outline-offset:1px}.ss-logo-coastal{background:#0c1722}.ss-logo-coastal:hover,.ss-logo-coastal:focus-visible{background:#233443}@media (prefers-reduced-motion:reduce){.ss-logo-tile{transition:none}}@media(max-width:749px){.ss-logo-tile>span{font-size:.77rem}.ss-logo-tile{min-height:65px}.ss-logo-wall p{line-height:1.1}}
 </style>
+<style>.ss-total{margin:.65rem 0 0;color:#c3d6c9;font-size:.88rem}.ss-total strong{color:#fff}.ss-total span{margin-inline-start:.2em}.ss-total[hidden]{display:none}</style>
 <script src="/js/nav.js" defer></script>
+<meta name="stillwater-counter" content="https://stillwater-round-counter.trout-tricks-game-boards.workers.dev/v1/finished-rounds">
 </head>
 <body>
 <header><a class="logo" href="/">TROUT <span>TRICKS</span></a><a class="ss-shop" href="/#shop-browse">Shop</a></header>
@@ -52,6 +54,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <div class="ss-actions"><button type="button" id="ss-play" disabled>Cast</button><button type="button" id="ss-finish" hidden>Finish</button><button type="button" id="ss-reset" hidden>Reset game</button></div>
 <noscript><p>Turn on JavaScript to play Stillwater Strike.</p></noscript>
 <p class="ss-hint">Tap the button or focus it and use Space or Enter. A ripple is a decoy.</p>
+<p class="ss-total" id="ss-total" hidden>Games played: <strong id="ss-total-count"></strong> <span>(approx. site-wide since counting began)</span></p>
 </div>
 <aside class="ss-logo-wall" aria-labelledby="ss-logo-heading">
 <h2 id="ss-logo-heading">The usual suspects</h2>
@@ -99,6 +102,19 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 (()=>{'use strict';const el=id=>document.getElementById('ss-'+id), play=el('play'),finish=el('finish'),reset=el('reset'),status=el('status');
 const decoys=['A little chop. Hold.','Just a ripple. Hold.','The indicator is still up.'], wins=['Fish on. Nice set.','Clean set. That one stuck.','Right on the dip.'];
 let phase='start',casts=0,catches=0,best=null,tick=0, timers=[],ripple=false,hit=false,note='Wait for the indicator to vanish.';
+const totalMeta=document.querySelector('meta[name="stillwater-counter"]');
+const totalUrl=(()=>{try{const x=new URL(totalMeta?.content);return x.protocol==='https:'&&x.pathname==='/v1/finished-rounds'&&!x.username&&!x.password&&!x.search&&!x.hash?x.href:null;}catch{return null;}})();
+let shownTotal=-1;
+async function updateTotal(method){
+ if(!totalUrl)return;
+ try{
+  const res=await fetch(totalUrl,{method,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',keepalive:method==='POST',redirect:'error'});
+  if(!res.ok)return;
+  const {total}=await res.json();
+  if(!Number.isSafeInteger(total)||total<0||total<shownTotal)return;
+  shownTotal=total;put('total-count',total.toLocaleString());show('total',true);
+ }catch{/* An unavailable counter never changes or blocks the game. Do not retry a write. */}
+}
 const after=(fn,ms)=>timers.push(window.setTimeout(fn,ms));
 function clear(){timers.forEach(window.clearTimeout);timers=[];}
 function show(id,on){el(id).toggleAttribute('hidden',!on);}
@@ -107,9 +123,9 @@ function render(){const dip=phase==='dip',done=phase==='finished';show('indicato
 function end(which){clear();ripple=false;hit=which==='hit';phase='result';if(hit){const ms=Math.max(0,Math.round(performance.now()-tick));catches++;best=best===null?ms:Math.min(ms,best);note=`${wins[(casts-1)%wins.length]} ${ms} ms.`;}else{note=which==='early'?'Too early. The indicator was still up.':'Too slow. The indicator came back up.';}render();}
 function cast(){clear();hit=false;ripple=false;casts++;note='Watch the orange indicator.';phase='wait';render();after(()=>{ripple=true;note=decoys[(casts-1)%decoys.length];render();},500+Math.random()*400);after(()=>{ripple=false;note='Watch the orange indicator.';render();},1275);after(()=>{ripple=false;phase='dip';note='DIP! Set the hook.';tick=performance.now();render();after(()=>end('miss'),1400);},1700+Math.random()*2300);}
 play.addEventListener('click',()=>{if(phase==='finished')return;if(phase==='wait')end('early');else if(phase==='dip')end(performance.now()-tick<=1400?'hit':'miss');else cast();});
-finish.addEventListener('click',()=>{if(!casts||phase==='finished')return;clear();phase='finished';hit=false;ripple=false;note=`Round finished: ${catches} landed in ${casts} ${casts===1?'cast':'casts'}.`;render();reset.focus();});
+finish.addEventListener('click',()=>{if(!casts||phase==='finished')return;clear();phase='finished';hit=false;ripple=false;note=`Round finished: ${catches} landed in ${casts} ${casts===1?'cast':'casts'}.`;render();reset.focus();void updateTotal('POST');});
 reset.addEventListener('click',()=>{clear();phase='start';casts=0;catches=0;best=null;hit=false;ripple=false;note='Wait for the indicator to vanish.';render();play.focus();});
-play.disabled=false;render();})();
+play.disabled=false;render();void updateTotal('GET');})();
 </script>
 <script>
 (()=>{'use strict';
