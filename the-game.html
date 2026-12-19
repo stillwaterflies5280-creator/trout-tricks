@@ -39,6 +39,14 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 .ss-entry-row input{width:auto;flex:1 0 140px;margin:0;min-width:0}
 .ss-post-list{list-style:none;margin:3px 0 12px;padding:0}
 .ss-post-list>li,.ss-rank-list>li{overflow-wrap:anywhere;border-bottom:1px solid #43564c;padding:8px 0}
+/* Keep leaderboard statistics readable even when a long nickname wraps on a phone. */
+.ss-rank-list{padding-inline-start:2rem}
+.ss-rank-list>li::marker{color:#f0d89c;font-weight:600}
+.ss-rank-name{display:block;font-weight:600;color:#f6f4e9}
+.ss-rank-tag{font-weight:400;color:#c3d2c6;white-space:nowrap}
+.ss-rank-stats{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:.95rem;color:#d0ded1}
+.ss-rank-stat{white-space:nowrap}
+.ss-rank-stat strong{color:#fff0c0}
 .ss-post-list p{white-space:pre-wrap}
 .ss-post-list button{font-size:.9rem}
 .ss-board-rules summary{cursor:pointer;min-height:44px;align-content:center}
@@ -65,7 +73,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <script src="/js/stillwater-sdk.js?v=2" defer></script>
 <meta name="stillwater-api" content="https://stillwater-score-stage.trout-tricks-game-boards.workers.dev">
 <meta name="stillwater-turnstile" content="0x4AAAAAAG3UPCFyHw6xFCbk">
-<script src="/js/stillwater-boards-v4.js" defer></script>
+<script src="/js/stillwater-boards-v5.js" defer></script>
 <meta name="stillwater-counter" content="https://stillwater-round-counter.trout-tricks-game-boards.workers.dev/v1/finished-rounds">
 </head>
 <body>
@@ -107,7 +115,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
   <section class="ss-board-card" aria-labelledby="ss-ladder-title"><h2 id="ss-ladder-title">High scores</h2>
     <p id="ss-ladder-state" aria-live="polite">Shared rankings are currently closed. You can still play.</p>
     <p class="ss-personal" id="ss-personal-fallback" hidden>Personal best: <strong id="ss-personal-best">No catch yet</strong> · Most in an outing: <strong id="ss-personal-count">0</strong></p>
-    <div class="ss-tabs" hidden id="ss-board-tabs"><button type="button" id="ss-by-time" aria-pressed="true">Quickest hook set</button><button type="button" id="ss-by-count" aria-pressed="false">Most catches</button></div><ol class="ss-rank-list" id="ss-board-scores"></ol>
+    <div class="ss-tabs" hidden id="ss-board-tabs"><button type="button" id="ss-by-time" aria-pressed="true">Best hook set time</button><button type="button" id="ss-by-count" aria-pressed="false">Most catches</button></div><ol class="ss-rank-list" id="ss-board-scores"></ol>
     <p id="ss-rank-description" class="ss-board-note" hidden>Weekly rankings reset Monday at 00:00 UTC. Ranked timing runs on the server; connection speed can affect it.</p>
   </section>
   <section class="ss-board-card" aria-labelledby="ss-talk-title"><h2 id="ss-talk-title">Dock Talk</h2>
