@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0yQ3pa7fLmg3gZ/zM62R7v+HEWadj32unck+XZO0mog=' https://challenges.cloudflare.com; connect-src https://stillwater-score-stage.trout-tricks-game-boards.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Private review</title><style>html{font:18px/1.5 system-ui,sans-serif;background:#faf9f4;color:#17231f}main{max-width:33rem;margin:48px auto;padding:0 18px}input,button{font:inherit;display:block;max-width:100%;padding:8px;margin:8px 0;min-height:45px}input{box-sizing:border-box;width:100%;max-width:24rem}button{padding-inline:15px}#widget{max-width:100%}#status{min-height:3em}button[hidden]{display:none}</style>
+<main><h1>Private review</h1><form><label for="review-code">Reviewer code</label><input id="review-code" type="password" autocomplete="off" spellcheck="false" maxlength="44" required><button type="submit">Open test</button></form>
+<p role="status" id="status"> </p><section id="test" hidden><h2>Stillwater Strike bot check</h2><p>Only the three bot checks run here. No game scores or posts are sent.</p><ol><li>play: waiting</li><li>post: waiting</li><li>report: waiting</li></ol><button id="check" type="button" disabled>Check play</button><div id="widget"></div></section></main>
+<script>(()=>{'use strict';
+const endpoint='https://stillwater-score-stage.trout-tricks-game-boards.workers.dev/__review/turnstile';
+const sitekey="0x4AAAAAAG3UPCFyHw6xFCbk";
+const form=document.querySelector('form'), field=document.getElementById('review-code'), check=document.getElementById('check'), wrap=document.getElementById('test'), status=document.getElementById('status'), marks=document.querySelectorAll('li');
+const expected=['play','post','report'];let credential='',step=0,widget=null,pending=false,stopped=false,sdk;
+const tell=t=>{status.textContent=t;};
+async function rpc(type,extra={}){
+ const out=await fetch(endpoint,{method:'POST',cache:'no-store',credentials:'omit',headers:{'Content-Type':'application/json','Authorization':`Bearer ${credential}`},body:JSON.stringify({type,...extra})});
+ if(!out.ok)return false;
+ const data=await out.json();return data.ok===true;
+}
+function resetCode(){credential='';field.value='';}
+window.addEventListener('pagehide',resetCode);window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+function getSdk(){
+ if(window.turnstile)return Promise.resolve();
+ if(!sdk)sdk=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.onload=()=>window.turnstile?resolve():reject();s.onerror=reject;document.head.append(s);});
+ return sdk;
+}
+function stop(){if(stopped)return;stopped=true;resetCode();check.disabled=true;if(widget!==null){window.turnstile?.remove(widget);widget=null;}tell(`The ${expected[step]} step didn’t pass. Stop here and tell us which step failed. Don’t send any codes.`);}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(pending)return;const candidate=field.value.trim();field.value='';if(!/^[A-Za-z0-9]{44}$/.test(candidate)){tell('Enter the private reviewer code.');return;}
+ pending=true;credential=candidate;
+ try{if(!await rpc('open')){resetCode();tell('Access is unavailable. The reviewer code or review window may have expired.');return;}form.hidden=true;wrap.hidden=false;check.disabled=false;check.focus();tell('Ready. Start the play check.');}
+ catch{resetCode();tell('Access is unavailable. The review window may have expired.');}finally{pending=false;}
+});
+check.addEventListener('click',async()=>{
+ if(pending||stopped||step>=expected.length||!credential)return;
+ pending=true;check.disabled=true;tell('Complete the Cloudflare check if it appears.');
+ try{
+  await getSdk();const action=expected[step];
+  widget=window.turnstile.render('#widget',{sitekey,action,appearance:'always',callback:async token=>{
+   try{if(stopped)return;const ok=await rpc('verify',{action,token});if(!ok){stop();return;}marks[step].textContent=`${action}: passed`;step++;
+    if(widget!==null){window.turnstile.remove(widget);widget=null;}
+    if(step===expected.length){resetCode();check.hidden=true;tell('All three checks passed. You can close this page and tell us it passed. No player data was submitted.');return;}
+    tell(`Ready. Start the ${expected[step]} check.`);check.textContent=`Check ${expected[step]}`;check.disabled=false;check.focus();
+   }catch{stop();}finally{pending=false;}
+  },'error-callback':stop,'expired-callback':stop,'timeout-callback':stop});
+ }catch{pending=false;stop();}
+});
+})();
+</script></html>
