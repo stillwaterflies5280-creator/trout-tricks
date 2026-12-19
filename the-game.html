@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Game: Stillwater Strike | Trout Tricks</title>
-<meta name="description" content="Play Stillwater Strike by Trout Tricks. Five casts. Ignore the ripples and set the hook when your indicator goes under.">
+<meta name="description" content="Play Stillwater Strike by Trout Tricks. Unlimited casts. Ignore the ripples and set the hook when your indicator goes under.">
 <link rel="canonical" href="https://trouttricks.com/the-game.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trout Tricks">
 <meta property="og:title" content="The Game: Stillwater Strike | Trout Tricks">
-<meta property="og:description" content="Five casts. Ignore the ripples and set the hook when your indicator goes under.">
+<meta property="og:description" content="Unlimited casts. Ignore the ripples and set the hook when your indicator goes under.">
 <meta property="og:url" content="https://trouttricks.com/the-game.html">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,8 +31,8 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <main>
 <p class="ss-kicker">The Game</p>
 <h1>Stillwater Strike</h1>
-<p class="ss-intro">Five casts. Ignore the ripples. Set the hook when the orange indicator goes under.</p>
-<section class="ss-game" aria-label="Five-cast fishing game">
+<p class="ss-intro">Cast as many times as you like. Ignore the ripples. Set the hook when the orange indicator goes under. Hit Finish when you’re done.</p>
+<section class="ss-game" aria-label="Stillwater Strike fishing game">
 <div class="ss-playfield">
 <svg class="ss-lake" viewBox="0 0 540 294" role="img" aria-labelledby="ss-lake-title">
 <title id="ss-lake-title">An orange fly fishing indicator floats on a mountain lake</title>
@@ -47,9 +47,9 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <g id="ss-fish" transform="translate(270 155) rotate(-30)" hidden><path d="M-46 0-66-14l4 14-4 14 20-14c20-18 50-20 74-2-18 18-51 18-74 2z" fill="#aec48c" stroke="#274d40" stroke-width="2"/><path d="M-45 1Q-7 6 24-1" stroke="#d57b76" stroke-width="4" fill="none"/><circle cx="19" cy="-4" r="2.3" fill="#142a2b"/><path d="m-27-9 5 1m4-3 4 2m6-3 3 2m-5 3 5 1m6-6 4 2" stroke="#405647" stroke-width="2" fill="none" stroke-linecap="round"/></g>
 <path d="M0 294v-37l15 10-2-27 16 41 13-16-2 29zm540 0v-45l-16 24 1-21-17 31-8-12 3 23z" fill="#203d33"/>
 </svg>
-<div class="ss-score"><span><strong id="ss-casts">0/5</strong> casts</span><span><strong id="ss-catches">0</strong> landed</span><span>Fastest set: <strong id="ss-best">none yet</strong></span></div>
-<p class="ss-status" id="ss-status" aria-live="polite" aria-atomic="true">Five casts. Wait for the indicator to vanish.</p>
-<div class="ss-actions"><button type="button" id="ss-play" disabled>Cast</button><button type="button" id="ss-reset" hidden>Reset game</button></div>
+<div class="ss-score"><span><strong id="ss-casts">0</strong> casts</span><span><strong id="ss-catches">0</strong> landed</span><span>Fastest set: <strong id="ss-best">none yet</strong></span></div>
+<p class="ss-status" id="ss-status" aria-live="polite" aria-atomic="true">Wait for the indicator to vanish.</p>
+<div class="ss-actions"><button type="button" id="ss-play" disabled>Cast</button><button type="button" id="ss-finish" hidden>Finish</button><button type="button" id="ss-reset" hidden>Reset game</button></div>
 <noscript><p>Turn on JavaScript to play Stillwater Strike.</p></noscript>
 <p class="ss-hint">Tap the button or focus it and use Space or Enter. A ripple is a decoy.</p>
 </div>
@@ -96,18 +96,19 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 </main>
 <footer>Trout Tricks · <a href="/">Shop hand-tied stillwater flies</a></footer>
 <script>
-(()=>{'use strict';const el=id=>document.getElementById('ss-'+id), play=el('play'),reset=el('reset'), status=el('status');
-const max=5, decoys=['A little chop. Hold.','Just a ripple. Hold.','The indicator is still up.'], wins=['Fish on. Nice set.','Clean set. That one stuck.','Right on the dip.'];
-let phase='start',casts=0,catches=0,best=null,tick=0, timers=[],ripple=false,hit=false,note='Five casts. Wait for the indicator to vanish.';
+(()=>{'use strict';const el=id=>document.getElementById('ss-'+id), play=el('play'),finish=el('finish'),reset=el('reset'),status=el('status');
+const decoys=['A little chop. Hold.','Just a ripple. Hold.','The indicator is still up.'], wins=['Fish on. Nice set.','Clean set. That one stuck.','Right on the dip.'];
+let phase='start',casts=0,catches=0,best=null,tick=0, timers=[],ripple=false,hit=false,note='Wait for the indicator to vanish.';
 const after=(fn,ms)=>timers.push(window.setTimeout(fn,ms));
 function clear(){timers.forEach(window.clearTimeout);timers=[];}
 function show(id,on){el(id).toggleAttribute('hidden',!on);}
 function put(id,text){const node=el(id);if(node.textContent!==String(text))node.textContent=text;}
-function render(){const dip=phase==='dip',done=phase==='result'&&casts===max;show('indicator',!dip&&!hit);show('ripple',ripple);show('dip',dip);show('fish',hit);el('ring').setAttribute('rx',dip||hit?'38':'25');put('lake-title',dip?'The indicator is under water':hit?'A trout broke the surface':ripple?'A ripple crossed the water; the indicator is still visible':'An orange fly fishing indicator floats on a mountain lake');put('casts',`${casts}/${max}`);put('catches',catches);put('best',best===null?'none yet':`${best} ms`);status.dataset.cue=String(dip);put('status',note+(done?` Round finished: ${catches} of ${max} landed.`:''));put('play',phase==='start'?'Cast':phase==='wait'||dip?'Set the hook':done?'Play again':'Next cast');show('reset',phase!=='start');}
+function render(){const dip=phase==='dip',done=phase==='finished';show('indicator',!dip&&!hit);show('ripple',ripple);show('dip',dip);show('fish',hit);el('ring').setAttribute('rx',dip||hit?'38':'25');put('lake-title',dip?'The indicator is under water':hit?'A trout broke the surface':ripple?'A ripple crossed the water; the indicator is still visible':'An orange fly fishing indicator floats on a mountain lake');put('casts',casts);put('catches',catches);put('best',best===null?'none yet':`${best} ms`);status.dataset.cue=String(dip);put('status',note);put('play',phase==='start'?'Cast':phase==='wait'||dip?'Set the hook':'Next cast');show('play',!done);show('finish',casts>0&&!done);show('reset',phase!=='start');put('reset',done?'Play again':'Reset game');}
 function end(which){clear();ripple=false;hit=which==='hit';phase='result';if(hit){const ms=Math.max(0,Math.round(performance.now()-tick));catches++;best=best===null?ms:Math.min(ms,best);note=`${wins[(casts-1)%wins.length]} ${ms} ms.`;}else{note=which==='early'?'Too early. The indicator was still up.':'Too slow. The indicator came back up.';}render();}
 function cast(){clear();hit=false;ripple=false;casts++;note='Watch the orange indicator.';phase='wait';render();after(()=>{ripple=true;note=decoys[(casts-1)%decoys.length];render();},500+Math.random()*400);after(()=>{ripple=false;note='Watch the orange indicator.';render();},1275);after(()=>{ripple=false;phase='dip';note='DIP! Set the hook.';tick=performance.now();render();after(()=>end('miss'),1400);},1700+Math.random()*2300);}
-play.addEventListener('click',()=>{if(phase==='wait')end('early');else if(phase==='dip')end(performance.now()-tick<=1400?'hit':'miss');else{if(phase==='result'&&casts===max){casts=0;catches=0;best=null;}cast();}});
-reset.addEventListener('click',()=>{clear();phase='start';casts=0;catches=0;best=null;hit=false;ripple=false;note='Five casts. Wait for the indicator to vanish.';render();play.focus();});
+play.addEventListener('click',()=>{if(phase==='finished')return;if(phase==='wait')end('early');else if(phase==='dip')end(performance.now()-tick<=1400?'hit':'miss');else cast();});
+finish.addEventListener('click',()=>{if(!casts||phase==='finished')return;clear();phase='finished';hit=false;ripple=false;note=`Round finished: ${catches} landed in ${casts} ${casts===1?'cast':'casts'}.`;render();reset.focus();});
+reset.addEventListener('click',()=>{clear();phase='start';casts=0;catches=0;best=null;hit=false;ripple=false;note='Wait for the indicator to vanish.';render();play.focus();});
 play.disabled=false;render();})();
 </script>
 <script>
