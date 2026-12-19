@@ -59,6 +59,11 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 .ss-rank-stats{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:.95rem;color:#d0ded1}
 .ss-rank-stat{white-space:nowrap}
 .ss-rank-stat strong{color:#fff0c0}
+.ss-archive{margin-top:12px;border-top:1px solid #43564c;padding-top:8px}
+.ss-archive summary{cursor:pointer;min-height:44px;align-content:center;font-weight:600}
+.ss-archive label{display:block;color:#d0ded1}
+.ss-archive select{margin:4px 0 10px;min-height:44px;width:100%;color:#fff0c0;background:#22372d;border:1px solid #60786a;border-radius:6px;padding:6px 8px;font:inherit}
+.ss-archive h3{margin:10px 0 0;font-size:1.08rem;color:#f0d89c}
 .ss-post-list p{white-space:pre-wrap}
 .ss-post-list button{font-size:.9rem}
 .ss-board-rules summary{cursor:pointer;min-height:44px;align-content:center}
@@ -85,7 +90,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <script src="/js/stillwater-sdk.js?v=2" defer></script>
 <meta name="stillwater-api" content="https://stillwater-score-stage.trout-tricks-game-boards.workers.dev">
 <meta name="stillwater-turnstile" content="0x4AAAAAAG3UPCFyHw6xFCbk">
-<script src="/js/stillwater-boards-v5.js" defer></script>
+<script src="/js/stillwater-boards-v6.js" defer></script>
 <meta name="stillwater-counter" content="https://stillwater-round-counter.trout-tricks-game-boards.workers.dev/v1/finished-rounds">
 </head>
 <body>
@@ -112,7 +117,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <div class="ss-score"><span><strong id="ss-casts">0</strong> casts</span><span><strong id="ss-catches">0</strong> landed</span><span>Fastest set: <strong id="ss-best">none yet</strong></span></div>
 <p class="ss-status" id="ss-status" aria-live="polite" aria-atomic="true"><span id="ss-note">Getting the game ready.</span> <strong class="ss-round-best" id="ss-round-best" hidden></strong></p>
 <div class="ss-actions"><button type="button" id="ss-play" disabled>Cast</button><button type="button" id="ss-finish" hidden>Finish</button><button type="button" id="ss-reset" hidden>Reset game</button></div>
-<div class="ss-entry" id="ss-entry" hidden><label for="ss-score-name">Nickname or handle</label><div class="ss-entry-row"><input id="ss-score-name" autocomplete="off" maxlength="24"><button type="button" id="ss-log">Log score</button></div><p id="ss-outing-note">Handle and score will appear on the public board if submitted.</p></div><p id="ss-mode-note" hidden class="ss-hint">Play unranked. No internet connection is needed after loading the page.</p>
+<div class="ss-entry" id="ss-entry" hidden><label for="ss-score-name">Nickname or handle</label><div class="ss-entry-row"><input id="ss-score-name" autocomplete="off" maxlength="24" aria-describedby="ss-outing-note"><button type="button" id="ss-log">Log score</button></div><p id="ss-outing-note">If this score makes a final monthly top 10, your nickname, short player tag and score can stay in Past months unless you ask us to remove it.</p></div><p id="ss-mode-note" hidden class="ss-hint">Play unranked. No internet connection is needed after loading the page.</p>
 <noscript><p>Turn on JavaScript to play Stillwater Strike.</p></noscript>
 <p class="ss-hint">Tap the button or focus it and use Space or Enter. A ripple is a decoy.</p>
 <p class="ss-total" id="ss-total" hidden>Games played: <strong id="ss-total-count"></strong> <span>(approx. site-wide since counting began)</span></p>
@@ -146,7 +151,16 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
     <p id="ss-ladder-state" aria-live="polite">Shared rankings are currently closed. You can still play.</p>
     <p class="ss-personal" id="ss-personal-fallback" hidden>Personal best: <strong id="ss-personal-best">No catch yet</strong> · Most in an outing: <strong id="ss-personal-count">0</strong></p>
     <div class="ss-tabs" hidden id="ss-board-tabs"><button type="button" id="ss-by-time" aria-pressed="true">Best hook set time</button><button type="button" id="ss-by-count" aria-pressed="false">Most catches</button></div><ol class="ss-rank-list" id="ss-board-scores"></ol>
-    <p id="ss-rank-description" class="ss-board-note" hidden>Weekly rankings reset Monday at 00:00 UTC. Ranked timing runs on the server; connection speed can affect it.</p>
+    <p id="ss-rank-description" class="ss-board-note" hidden>Rankings reset at midnight Denver time on the first day of each month. Each view shows up to three outings per player. Ranked timing runs on the server; connection speed can affect it.</p>
+    <details id="ss-archive" class="ss-archive">
+      <summary>Past months</summary>
+      <p id="ss-archive-status" class="ss-board-note" aria-live="polite"></p>
+      <div id="ss-archive-controls" hidden><label for="ss-archive-month">Month</label><select id="ss-archive-month"></select></div>
+      <div id="ss-archive-results" hidden>
+        <h3>Best hook set time</h3><ol id="ss-archive-fastest" class="ss-rank-list" aria-label="Archived best hook set times"></ol>
+        <h3>Most catches</h3><ol id="ss-archive-most" class="ss-rank-list" aria-label="Archived most catches"></ol>
+      </div>
+    </details>
   </section>
   <section class="ss-board-card" aria-labelledby="ss-talk-title"><h2 id="ss-talk-title">Dock Talk</h2>
     <p id="ss-dock-state">New posts are currently closed.</p><button type="button" id="ss-compose" hidden>Leave some trash talk</button>
@@ -154,11 +168,11 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
     <p id="ss-dock-status" role="status"></p><ul class="ss-post-list" id="ss-dock-posts"></ul>
     <details class="ss-board-rules"><summary>Stillwater Strike: Posting rules and privacy</summary>
 <p>Roast the fishing, not the angler. No threats, slurs, harassment, spam, links, or personal information. Recognized swear words are bleeped in public. We review Dock Talk posts before they appear. You can report a post, but review is not instant. New posts pause after 24 hours without a completed moderation check.</p>
-<p>Use a nickname, not your real name. Ranked scores can appear without Dock Talk review. The weekly boards show your handle, a short player tag, quickest hook set, and catch total. Approved posts show your handle, tag, public message, and posting time. The original message stays private for moderation.</p>
+<p>Use a nickname, not your real name. Ranked scores can appear without Dock Talk review. The monthly boards show each qualifying outing’s handle, a short player tag, fastest hook set, and fish caught. Rankings reset at midnight Denver time on the first day of each month. Approved posts show your handle, tag, public message, and posting time. The original message stays private for moderation.</p>
 <p>You don't need a player account or email. Your browser creates a random player credential and sends it with board submissions. We store a hash of that credential, your handle, timing and scores for ranked outings, submitted messages, reports, review status, and timestamps. Unranked scores stay in your browser. The site-wide game counter counts completed rounds, not player scores. Cloudflare Turnstile checks for bots and can process your IP address, browser information, and other connection and site signals. See Cloudflare's Turnstile Privacy Policy: <a href="https://www.cloudflare.com/turnstile-privacy-policy/">https://www.cloudflare.com/turnstile-privacy-policy/</a>.</p>
 <p>We don't save raw Turnstile tokens. To prevent repeat submissions, we briefly save a hash of a verified token. It expires after 10 minutes. Expired hashes are removed when a later verified submission runs or during daily cleanup.</p>
-<p>Finished outings and approved posts are kept for about 90 days. Other posts and reports are kept for about 30 days. Post age is counted from submission. Unfinished outings and cast records are kept for about a day. Cleanup runs daily, and backups can keep deleted records for up to seven more days. Hiding a score or removing a post from the board doesn't delete the underlying record right away.</p>
-<p>To request removal from display, use the email link on the Trout Tricks contact page: <a href="https://trouttricks.com/contact.html">https://trouttricks.com/contact.html</a>. Include your public handle or short player tag and a rough date or description. Never send your browser credential.</p>
+<p>Finished outing records and approved posts are kept for about 90 days. Final monthly rankings are kept in Past months. Those rankings can keep your nickname, short player tag, fastest hook set and fish count indefinitely if you logged the score after seeing the archive notice or separately agreed. Older scores can stay in the archive without the nickname or tag once their original retention period ends. Other posts and reports are kept for about 30 days. Post age is counted from submission. Unfinished outings and cast records are kept for about a day. Cleanup runs daily, and backups can keep deleted records for up to seven more days. Hiding a score or removing a post from the board doesn't delete the underlying record right away.</p>
+<p>To request removal from display, use the email link on the Trout Tricks contact page: <a href="https://trouttricks.com/contact.html">https://trouttricks.com/contact.html</a>. Include your public handle or short player tag and a rough date or description. For an entry in Past months, include the month and placement if you know them. Never send your browser credential.</p>
 </details>
   </section>
 </section>
