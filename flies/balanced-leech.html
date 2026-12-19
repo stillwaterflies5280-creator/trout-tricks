@@ -543,6 +543,82 @@ footer a { color: var(--red); text-decoration: none; }
     </div>
   </div>
 
+<!-- TT FLY VIEWER START -->
+<style>
+.tt-fly-lab{margin:24px 0;padding:0 clamp(12px,3.7vw,22px);border:1px solid #52685f;border-radius:12px;background:#17231f;color:#eaf4ee}.tt-fly-lab summary{min-height:48px;padding:14px 0;cursor:pointer;font-weight:700;color:#f2f9f4}.tt-fly-lab :focus-visible{outline:2px solid #f5ca9c;outline-offset:2px}.tt-fly-lab canvas{display:block;width:100%;height:auto;max-width:760px;aspect-ratio:400/218;border-radius:10px;background:#152421;touch-action:none;cursor:grab}.tt-fly-lab canvas:active{cursor:grabbing}.tt-fly-lab p{margin:10px 0;color:#cee0d7;font-size:.95rem}.tt-fly-actions{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 12px}.tt-fly-actions button{min-height:44px;padding:5px 11px;font:inherit;border-radius:7px;border:1px solid #779586;background:#253a32;color:#fff;cursor:pointer}.tt-fly-actions button[aria-pressed=true]{background:#b9d9c9;color:#13251d;border-color:#b9d9c9;font-weight:700}.tt-fly-lab > :last-child{margin-bottom:12px}
+</style>
+<details class="tt-fly-lab" id="balanced-leech-3d" hidden>
+<summary>Rotate the Balanced Leech in 3D</summary>
+<canvas width="800" height="436" role="img" aria-label="Illustrative rotatable 3D model of a balanced leech. Not to scale.">Illustrative model of a Balanced Leech.</canvas>
+<p>Drag the model or use the buttons. This is an illustration, not a scan or a preview of a specific order.</p>
+<div class="tt-fly-actions" role="group" aria-label="Rotation"><button type="button" data-turn="-35">Turn left</button><button type="button" data-turn="35">Turn right</button><button type="button" data-reset>Reset view</button></div>
+<div class="tt-fly-actions" role="group" aria-label="Bead color"><button type="button" data-bead="orange" aria-pressed="true">Orange</button><button type="button" data-bead="chartreuse" aria-pressed="false">Chartreuse</button><button type="button" data-bead="black" aria-pressed="false">Black</button></div>
+</details>
+<script>
+(()=>{const box=document.getElementById('balanced-leech-3d'), canvas=box.querySelector('canvas');let draw;
+box.hidden=false;
+box.addEventListener('toggle',()=>{if(!box.open||draw)return;const ctx=canvas.getContext('2d');if(!ctx){canvas.hidden=true;box.querySelector('p').textContent='3D preview isn’t available on this device. See the product photo above.';box.querySelectorAll('.tt-fly-actions').forEach(el=>el.hidden=true);return;}
+
+
+const pi = Math.PI;
+const faces         = [];
+function shell(rings       , color   , variation=0) {
+    for (let i=1;i<rings.length;i++) for (let j=0;j<rings[i].length;j++) {
+        const a=rings[i-1],b=rings[i], k=(j+1)%a.length;
+        const v=1+variation*Math.sin(19*i+4*j);
+        faces.push({p:[a[j],a[k],b[k],b[j]],rgb:color.map(n=>n*v)     });
+    }
+}
+function spin(x       ,r       ,cy=0,cz=0)      {
+    return Array.from({length:16},(_,i)=>[x,cy+r*Math.cos(i*pi/8),cz+r*Math.sin(i*pi/8)]);
+}
+function tube(path     ,radius        , color   , taper=0) {
+    const rings=path.map((v,i)=>{
+        const a=path[Math.max(0,i-1)], b=path[Math.min(path.length-1,i+1)], th=Math.atan2(b[1]-a[1],b[0]-a[0]);
+        const r=radius*(1-taper*(i/(path.length-1))**4);
+        return Array.from({length:8},(_,j)=>[v[0]-Math.sin(th)*r*Math.cos(j*pi/4),v[1]+Math.cos(th)*r*Math.cos(j*pi/4),v[2]+r*Math.sin(j*pi/4)]     );
+    });
+    shell(rings,color,.08);
+}
+function spline(p     ) {
+    const out    =[];
+    for(let i=0;i<p.length-1;i++) for(let k=0;k<4;k++){
+        const a=p[Math.max(i-1,0)],b=p[i],c=p[i+1],d=p[Math.min(p.length-1,i+2)],t=k/4;
+        out.push(a.map((x,j)=>.5*((2*b[j])+(-x+c[j])*t+(2*x-5*b[j]+4*c[j]-d[j])*t*t+(-x+3*b[j]-3*c[j]+d[j])*t*t*t))     );
+    }
+    return [...out,p[p.length-1]];
+}
+const steel   =[128,140,139];
+tube(spline([[-63,0,0],[-30,0,0],[6,0,0],[32,1,0],[46,9,0],[49,25,0],[39,39,0],[24,39,0],[11,32,0],[5,23,0]]),3.3,steel,.91);
+tube([[17,35,0],[16,29,0],[13,26,0]],1.7,steel,.8);
+tube(spline([[-35,0,0],[-30,-17,0],[-35,-24,0],[-42,-22,0],[-43,-17,0],[-38,-13,0],[-31,-16,0]]),2.7,steel);
+shell([[-47,3],[-38,8],[-26,9],[-15,10],[-3,10],[9,8],[25,5],[38,2]].map(([x,r])=>spin(x,r)),[42,57,45],.31);
+for(let i=0;i<72;i++){
+    const rnd=(n       )=>(Math.sin(n*142.351+5.411)*47912.51)%1;
+    const th=i*2.39996, l=32+Math.abs(rnd(i))*66, spread=4+Math.abs(rnd(i+76))*18, col= i%11===0 ? [123,147,97]      : i%3===0 ? [65,79,58]      : [34,47,39]     ;
+    const pos=(x       ,a       )  =>[x,Math.cos(th)*a+0.6*Math.sin(i+x/15),Math.sin(th)*a];
+    tube([pos(5+(i%12),6),pos(25,spread*.9),pos(37+l*.41,spread),pos(39+l*.72,spread*.69),pos(30+l,spread*.35)],.38+Math.abs(rnd(i+22))*.51,col, .96);
+}
+const beadStarts=faces.length;
+shell(Array.from({length:12},(_,i)=>spin(-59-12*Math.cos(pi*i/11),Math.max(.14,12*Math.sin(pi*i/11)))),[226,111,50],.035);
+
+function project([x,y,z]  ) {
+    const f=305/(305-z); return [183+x*f,111+y*f];
+}
+const beads={orange:[247,127,53],chartreuse:[192,218,74],black:[58,61,66]}         ;
+
+let yaw=-15,pitch=17,bead='orange',last=null,raf=0;
+const bg=ctx.createRadialGradient(182,107,4,200,110,250);bg.addColorStop(0,'#365249');bg.addColorStop(1,'#101d1c');
+function redraw(){raf=0;if(!box.open)return;ctx.setTransform(2,0,0,2,0,0);ctx.fillStyle=bg;ctx.fillRect(0,0,400,218);ctx.strokeStyle='rgba(170,204,186,.13)';ctx.lineWidth=.7;ctx.beginPath();for(let i=20;i<400;i+=20){ctx.moveTo(i,0);ctx.lineTo(i,218);}for(let i=20;i<218;i+=20){ctx.moveTo(0,i);ctx.lineTo(400,i);}ctx.stroke();ctx.strokeStyle='#8ea99b';ctx.beginPath();ctx.moveTo(16,34);ctx.lineTo(16,16);ctx.lineTo(34,16);ctx.moveTo(366,16);ctx.lineTo(384,16);ctx.lineTo(384,34);ctx.moveTo(16,184);ctx.lineTo(16,202);ctx.lineTo(34,202);ctx.moveTo(366,202);ctx.lineTo(384,202);ctx.lineTo(384,184);ctx.stroke();ctx.fillStyle='#e3eee7';ctx.font='bold 10px monospace';ctx.fillText('01 / THE BALANCED LEECH',28,41);ctx.font='8px monospace';ctx.fillText('ILLUSTRATIVE MODEL · NOT TO SCALE',28,189);
+const yr=yaw*pi/180,pr=pitch*pi/180,cy=Math.cos(yr),sy=Math.sin(yr),cp=Math.cos(pr),sp=Math.sin(pr);
+const oriented=([x,y,z])=>{const axis=-x*sy+z*cy;return [x*cy+z*sy,y*cp-axis*sp,y*sp+axis*cp];};
+const painted=faces.map((f,i)=>{const p=f.p.map(oriented),a=p[1].map((v,j)=>v-p[0][j]),b=p[3].map((v,j)=>v-p[0][j]),n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],l=Math.abs((-.34*n[0]-.53*n[1]+.77*n[2])/(Math.hypot(...n)||1)),s=.62+l*.56,c=(i>=beadStarts?beads[bead]:f.rgb).map(v=>Math.max(0,Math.min(255,Math.round(v*s+Math.max(0,l-.73)*115))));return {p,z:(p[0][2]+p[1][2]+p[2][2]+p[3][2])*.25,color:`rgb(${c.join(',')})`};}).sort((a,b)=>a.z-b.z);
+for(const f of painted){const p=f.p.map(project);ctx.beginPath();ctx.moveTo(...p[0]);for(let i=1;i<p.length;i++)ctx.lineTo(...p[i]);ctx.closePath();ctx.fillStyle=f.color;ctx.fill();ctx.strokeStyle=f.color;ctx.lineWidth=.26;ctx.stroke();}}
+draw=()=>{if(!raf)raf=requestAnimationFrame(redraw);};const spinBy=d=>{yaw=((yaw+d+540)%360)-180;draw();};
+canvas.addEventListener('pointerdown',e=>{if(e.button!==0||last)return;canvas.setPointerCapture(e.pointerId);last={id:e.pointerId,x:e.clientX,y:e.clientY};});canvas.addEventListener('pointermove',e=>{if(!last||last.id!==e.pointerId)return;pitch=Math.max(-80,Math.min(80,pitch+(e.clientY-last.y)*.75));spinBy((e.clientX-last.x)*.9);last={id:e.pointerId,x:e.clientX,y:e.clientY};});for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(last?.id===e.pointerId)last=null;});
+box.querySelectorAll('[data-turn]').forEach(el=>el.addEventListener('click',()=>spinBy(Number(el.dataset.turn))));box.querySelector('[data-reset]').addEventListener('click',()=>{yaw=-15;pitch=17;draw();});box.querySelectorAll('[data-bead]').forEach(el=>el.addEventListener('click',()=>{bead=el.dataset.bead;box.querySelectorAll('[data-bead]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));draw();}));box.addEventListener('toggle',()=>{if(box.open)draw();});draw();});})();
+</script>
+<!-- TT FLY VIEWER END -->
   <section>
     <h2>Specs</h2>
     <div class="specs-grid">
