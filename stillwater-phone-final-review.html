@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PAd9wElp5Rh4b49AWr78DQMQngLKrhqBMYARfkGlCV8=' https://trouttricks.com/js/stillwater-sdk.js https://challenges.cloudflare.com; connect-src https://stillwater-score-stage.trout-tricks-game-boards.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Private review</title><style>html{font:18px/1.5 system-ui,sans-serif;background:#faf9f4;color:#17231f}main{max-width:33rem;margin:48px auto;padding:0 18px}input,button{font:inherit;display:block;max-width:100%;padding:8px;margin:8px 0;min-height:45px}input{box-sizing:border-box;width:100%;max-width:24rem}button{padding-inline:15px}#widget{max-width:100%}#status{min-height:3em}button[hidden]{display:none}</style>
+<main><h1>Private review</h1><form><label for="review-code">Reviewer code</label><input id="review-code" type="password" autocomplete="off" spellcheck="false" maxlength="44" required><button type="submit">Open test</button></form>
+<p role="status" id="status"> </p><section id="test" hidden><h2>Stillwater Strike bot check</h2><p>Only the three bot checks run here. No game scores or posts are sent.</p><ol><li>play: waiting</li><li>post: waiting</li><li>report: waiting</li></ol><button id="check" type="button" disabled>Check play</button><div id="widget"></div></section></main>
+<script src="https://trouttricks.com/js/stillwater-sdk.js?v=2" integrity="sha384-oVSh61DGTxGx3i5Cza6F7kJSD0LFt2yBWSfY3O8tnKHRZ74c9Xu3HzfMSPPpg+Jm"></script>
+<script>(()=>{'use strict';
+const endpoint='https://stillwater-score-stage.trout-tricks-game-boards.workers.dev/__review/phone-diagnostic-v2';
+const sitekey="0x4AAAAAAG3UPCFyHw6xFCbk";
+const form=document.querySelector('form'),field=document.getElementById('review-code'),check=document.getElementById('check'),wrap=document.getElementById('test'),status=document.getElementById('status'),marks=document.querySelectorAll('li');
+const expected=['play','post','report'];
+const workerCodes=new Map([['review-unavailable',503],['review-input',400],['siteverify-http-400',503],['siteverify-http-429',503],['siteverify-http-503',503],['siteverify-http-other',503],['siteverify-redirect',503],['siteverify-json',503],['siteverify-transport',503],['siteverify-rejected',403],['siteverify-scope',403]]);
+const providerCodes=new Set(['missing-input-secret','invalid-input-secret','missing-input-response','invalid-input-response','bad-request','timeout-or-duplicate','internal-error','other']);
+let credential='',step=0,widget=null,busy=false,stopped=false,attempt=0;
+const tell=t=>{status.textContent=t;};
+function resetCode(){credential='';field.value='';}
+function clearWidget(){if(widget===null)return;const id=widget;widget=null;try{window.turnstile?.remove(id);}catch{/* Never obscure the first result. */}}
+function stop(stage){if(stopped)return;stopped=true;attempt++;resetCode();check.disabled=true;clearWidget();tell(`${expected[step]} did not pass (${stage}). Stop here and share only that label. Don't send codes.`);}
+window.addEventListener('pagehide',()=>{stopped=true;attempt++;resetCode();clearWidget();});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+async function rpc(type,extra={}){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),8000);
+ try{
+  const out=await fetch(endpoint,{method:'POST',cache:'no-store',credentials:'omit',signal:ctrl.signal,headers:{'Content-Type':'application/json','Authorization':`Bearer ${credential}`},body:JSON.stringify({type,...extra})});
+  let data;try{data=await out.json();}catch{return 'verifier-response';}
+  if(out.ok&&data?.ok===true)return 'ok';
+  if(data?.ok!==false||workerCodes.get(data.stage)!==out.status)return 'verifier-response';
+  if(!/^siteverify-http-(?:400|429|503|other)$/.test(data.stage))return data.stage;
+  const s=data.upstreamStatus,f=data.bodyFormat;
+  if(!Number.isInteger(s)||s<400||s>599||!['json','non-json','unavailable'].includes(f))return 'verifier-response';
+  const expected=[400,429,503].includes(s)?String(s):'other';
+  if(data.stage!==`siteverify-http-${expected}`)return 'verifier-response';
+  const base=`${data.stage}; upstream ${s}; ${f}`;
+  if(f!=='json')return base;
+  const c=typeof data.providerCode==='string'&&providerCodes.has(data.providerCode)?data.providerCode:'other';
+  return `${base}; ${c}`;
+ }catch{return 'browser-verifier-transport';}finally{clearTimeout(timer);}
+}
+const getSdk=createStillwaterSdkLoader();
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(busy||stopped)return;const candidate=field.value.trim();field.value='';if(!/^[A-Za-z0-9]{44}$/.test(candidate)){tell('Enter the private reviewer code.');return;}
+ busy=true;credential=candidate;
+ const result=await rpc('open');busy=false;
+ if(stopped)return;
+ if(result!=='ok'){resetCode();tell('Access is unavailable. The reviewer code or review window may have expired.');return;}
+ form.hidden=true;wrap.hidden=false;check.disabled=false;check.focus();tell('Ready. Start the play check.');
+});
+check.addEventListener('click',async()=>{
+ if(busy||stopped||step>=expected.length||!credential)return;
+ const id=++attempt,action=expected[step];let phase='widget';
+ const valid=()=>!stopped&&id===attempt;
+ const widgetStop=label=>{if(valid()&&phase==='widget')stop(label);};
+ busy=true;check.disabled=true;tell('Complete the Cloudflare check if it appears.');
+ let sdk;try{sdk=await getSdk();}catch(error){if(valid())stop(error.stage||'sdk-init-error');return;}
+ if(!valid())return;
+ try{
+  const current=sdk.render('#widget',{sitekey,action,appearance:'always',retry:'never','refresh-expired':'never','refresh-timeout':'never','response-field':false,
+   callback:async token=>{
+    if(!valid()||phase!=='widget')return;phase='verify';
+    tell(`Checking ${action} with the verifier.`);
+    const result=await rpc('verify',{action,token});
+    if(!valid())return;
+    if(result!=='ok'){stop(result);return;}
+    attempt++;clearWidget();marks[step].textContent=`${action}: passed`;step++;busy=false;
+    if(step===expected.length){resetCode();check.hidden=true;tell('All three checks passed. No player data was submitted.');return;}
+    tell(`Ready. Start the ${expected[step]} check.`);check.textContent=`Check ${expected[step]}`;check.disabled=false;check.focus();
+   },'error-callback':()=>{widgetStop('widget-error');return true;},'expired-callback':()=>widgetStop('widget-expired'),'timeout-callback':()=>widgetStop('widget-timeout')});
+  if(valid())widget=current;else if(current!=null){try{sdk.remove(current);}catch{}}
+ }catch{widgetStop('widget-render');}
+});
+})();
+</script></html>
