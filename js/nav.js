@@ -58,6 +58,7 @@
     {
       label: 'Explore',
       items: [
+        { label: 'The Game',      href: '/the-game.html' },
         { label: 'The Drop',      href: '/the-drop.html' },
         { label: 'The Blog',      href: '/blog.html' },
         { label: 'The Community', href: '/community.html' }
