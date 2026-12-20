@@ -64,3 +64,24 @@ if (typeof self !== 'undefined' && self.registration && typeof self.skipWaiting 
     event.respondWith(online.then(response=>response.status >= 500 ? cachedPractice() : response).catch(cachedPractice));
   });
 }
+
+// Web Push is off until this installed app receives an explicit subscription.
+if(typeof self!=='undefined'&&self.registration&&typeof self.registration.showNotification==='function') {
+  self.addEventListener('push', event => {
+    // Keep public notification text generic. Never show a reply, handle or tag on a lock screen.
+    event.waitUntil(self.registration.showNotification('Stillwater Strike', {
+      body:'There’s new activity on one of your Dock Talk posts.',
+      tag:'stillwater-dock-activity', icon:'/tt-home-192-v2.png', data:{path:'/the-game.html#ss-talk-title'}
+    }));
+  });
+  self.addEventListener('notificationclick', event => {
+    event.notification.close();
+    event.waitUntil((async () => {
+      const url=new URL('/the-game.html#ss-talk-title',self.location.origin).href;
+      const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+      const target=windows.find(client=>new URL(client.url).origin===self.location.origin&&new URL(client.url).pathname==='/the-game.html');
+      if(target){if('navigate' in target)try{await target.navigate(url);}catch{}return target.focus();}
+      return self.clients.openWindow(url);
+    })());
+  });
+}

@@ -18,6 +18,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Stillwater Strike">
 <script src="/stillwater-app-install.js" defer></script>
+<script src="/stillwater-dock-notifications.js" defer></script>
 <style>
 #ss-app-install{margin:2rem auto .5rem;padding:1rem;border:1px solid #40584c;border-radius:.85rem;background:#182821;color:#eee9d7;line-height:1.5}
 #ss-app-install .ss-app-version{color:#b6c8b8;font-size:.82rem;letter-spacing:.035em}
@@ -99,7 +100,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <script src="/js/stillwater-sdk.js?v=2" defer></script>
 <meta name="stillwater-api" content="https://stillwater-score-stage.trout-tricks-game-boards.workers.dev">
 <meta name="stillwater-turnstile" content="0x4AAAAAAG3UPCFyHw6xFCbk">
-<script src="/js/stillwater-boards-v7.js" defer></script>
+<script src="/js/stillwater-boards-v8.js" defer></script>
 <meta name="stillwater-counter" content="https://stillwater-round-counter.trout-tricks-game-boards.workers.dev/v1/finished-rounds">
 </head>
 <body>
@@ -172,15 +173,25 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
     </details>
   </section>
   <section class="ss-board-card" aria-labelledby="ss-talk-title"><h2 id="ss-talk-title">Dock Talk</h2>
-    <p id="ss-dock-state">New posts are currently closed.</p><button type="button" id="ss-compose" hidden>Leave some trash talk</button>
+    <p id="ss-dock-state">New posts are currently closed.</p>
+    <div id="ss-dock-terms" class="ss-reply-ed" hidden><p>Before posting or replying, read the Dock Talk rules and accept them.</p><div class="ss-dock-actions"><button id="ss-read-dock-rules" type="button">Read rules</button><button id="ss-accept-dock-rules" type="button" disabled>I agree to the rules</button></div></div>
+    <button type="button" id="ss-compose" hidden>Leave some trash talk</button>
     <div id="ss-compose-fields" hidden><label for="ss-dock-name">Nickname or handle</label><input id="ss-dock-name" maxlength="24" autocomplete="off"><label for="ss-dock-message">Message</label><textarea id="ss-dock-message" maxlength="240" rows="3"></textarea><button type="button" id="ss-dock-send">Send for review</button></div>
     <p id="ss-dock-status" role="status"></p><ul class="ss-post-list" id="ss-dock-posts"></ul>
-    <details class="ss-board-rules"><summary>Stillwater Strike: Posting rules and privacy</summary>
-<p>Roast the fishing, not the angler. No threats, slurs, harassment, spam, links, or personal information. Recognized swear words are bleeped in public. We review Dock Talk posts and replies before they appear. You can report a post, but review is not instant. New posts pause after 24 hours without a completed moderation check.</p>
+    <details class="ss-archive" id="ss-dock-notifications" data-push-api="https://stillwater-dock-push.trout-tricks-game-boards.workers.dev">
+      <summary>App notifications</summary>
+      <p class="ss-board-note">Get an alert for reactions and replies to posts you make from this app. No email required.</p>
+      <p id="ss-notify-status" role="status">Checking app notification support…</p>
+      <button id="ss-notify-enable" type="button" hidden>Turn on app notifications</button>
+      <button id="ss-notify-disable" type="button" hidden>Turn off app notifications</button>
+    </details>
+    <details class="ss-archive" id="ss-dock-blocks" hidden><summary>Blocked players</summary><p class="ss-board-note" id="ss-blocks-status" role="status"></p><ul id="ss-block-list" class="ss-post-list"></ul></details>
+    <details class="ss-board-rules" id="ss-dock-rules"><summary>Stillwater Strike: Posting rules and privacy</summary>
+<p>Roast the fishing, not the angler. No threats, slurs, harassment, spam, links, or personal information. Recognized swear words are bleeped in public. Dock Talk posts and replies appear after a bot check. Report a post or a player if they break these rules. Moderators can remove posts and replies. Block a player to hide their Dock Talk activity in this browser, and use Blocked players to undo it. You can report a post, but review is not instant. New posts pause after 24 hours without a completed moderation check.</p>
 <p>Use a nickname, not your real name. Ranked scores can appear without Dock Talk review. The monthly boards show each qualifying outing’s handle, a short player tag, fastest hook set, and fish caught. Rankings reset at midnight Denver time on the first day of each month. Approved posts show your handle, tag, public message, and posting time. The original message stays private for moderation.</p>
-<p>You don't need a player account or email. Your browser creates a random player credential and sends it with board submissions. We store a hash of that credential, your handle, timing and scores for ranked outings, submitted messages and replies, reactions, reports, review status, and timestamps. Reaction counts are public; who reacted is not. You can choose one reaction per browser for each post. Unranked scores stay in your browser. The site-wide game counter counts completed rounds, not player scores. Cloudflare Turnstile checks for bots and can process your IP address, browser information, and other connection and site signals. See Cloudflare's Turnstile Privacy Policy: <a href="https://www.cloudflare.com/turnstile-privacy-policy/">https://www.cloudflare.com/turnstile-privacy-policy/</a>.</p>
+<p>You don't need a player account or email. Your browser creates a random player credential and sends it with board submissions. We store a hash of that credential, your handle, timing and scores for ranked outings, submitted messages and replies, reactions, reports, review status, and timestamps. Reaction counts are public; who reacted is not. Your rules acceptance and blocked-player choices are stored privately for this browser. You can choose one reaction per browser for each post. Unranked scores stay in your browser. The site-wide game counter counts completed rounds, not player scores. Cloudflare Turnstile checks for bots and can process your IP address, browser information, and other connection and site signals. See Cloudflare's Turnstile Privacy Policy: <a href="https://www.cloudflare.com/turnstile-privacy-policy/">https://www.cloudflare.com/turnstile-privacy-policy/</a>.</p>
 <p>We don't save raw Turnstile tokens. To prevent repeat submissions, we briefly save a hash of a verified token. It expires after 10 minutes. Expired hashes are removed when a later verified submission runs or during daily cleanup.</p>
-<p>Finished outing records and approved posts are kept for about 90 days. Final monthly rankings are kept in Past months. Those rankings can keep your nickname, short player tag, fastest hook set and fish count indefinitely if you logged the score after seeing the archive notice or separately agreed. Older scores can stay in the archive without the nickname or tag once their original retention period ends. Other posts and reports are kept for about 30 days. Post age is counted from submission. Replies are shown with their parent post only after review. Reactions and replies stay with the thread and are no longer visible if the parent post is removed. Temporary bot-check status for reacting expires after 30 minutes. Unfinished outings and cast records are kept for about a day. Cleanup runs daily, and backups can keep deleted records for up to seven more days. Hiding a score or removing a post from the board doesn't delete the underlying record right away.</p>
+<p>Finished outing records and approved posts are kept for about 90 days. Final monthly rankings are kept in Past months. Those rankings can keep your nickname, short player tag, fastest hook set and fish count indefinitely if you logged the score after seeing the archive notice or separately agreed. Older scores can stay in the archive without the nickname or tag once their original retention period ends. Other posts and reports are kept for about 30 days. Post age is counted from submission. Replies are shown with their parent post when published. Reactions and replies stay with the thread and are no longer visible if the parent post is removed. Temporary bot-check status for reacting expires after 30 minutes. App notifications are optional. If you turn them on in the installed app, we keep the device subscription needed to deliver alerts until you turn them off or the subscription expires. We do not ask for an email address. Notifications do not show a reply or nickname on the lock screen. Unfinished outings and cast records are kept for about a day. Cleanup runs daily, and backups can keep deleted records for up to seven more days. Hiding a score or removing a post from the board doesn't delete the underlying record right away.</p>
 <p>To request removal from display, use the email link on the Trout Tricks contact page: <a href="https://trouttricks.com/contact.html">https://trouttricks.com/contact.html</a>. Include your public handle or short player tag and a rough date or description. For an entry in Past months, include the month and placement if you know them. Never send your browser credential.</p>
 </details>
   </section>
