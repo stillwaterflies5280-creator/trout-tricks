@@ -298,7 +298,7 @@ body.ss104-scroll-locked{overflow:hidden!important}
 <li><strong>Depth finder — correct depth or no bite:</strong> Trout and the other shallow fish cruise at 4–10 ft. Only walleye and lake trout live deep, at 12–14 ft — where a lake has both, both are deep together, and no other species goes below 10 ft. Every shadow is tagged with its depth, green ✓ when it matches your fly, and the 📡 depth finder on the right of the lake shows fish marks by depth with your fly depth highlighted. A fish swimming under the bobber only bites when your fly depth exactly matches that fish — wrong depth, it passes under with no bite and the game tells you what depth to change to. You can change Depth mid-cast. Twitch draws the nearest matching-depth fish; the whistle puts a fish at your fly depth in your lane for the almost-immediate bite — deep whistle bites are walleye or lake trout only. Fish shadows also cruise slower now, including the twitch-reacting fish.</li>
 <li><strong>New cast-and-retrieve loop:</strong> Cast far, past the cruising fish shadows. Push and hold <strong>Hold to Retrieve</strong> to bring the bobber toward you at one slow speed; let go and it stops right there. Line it up with a shadow’s lane, wait for that fish to swim under the bobber, and set the hook when it goes down. You can set the hook whenever you choose — early sets spook the fish.</li>
 <li><strong>Seven lakes, real species:</strong> Carter Lake, Horsetooth, Lake John, Delaney Butte, KOA, Eleven Mile, and Spinney each draw from that lake’s actual fish. Lake John is rainbow, cutbow, and Snake River cutthroat. Delaney Butte is brown-heavy. KOA is rainbow, cutbow, and bass. Carter is cutbow-heavy — cutbows are extremely common and they are the trophies; rainbows run 14–16 inches and below, and cutthroat, splake, and browns are extremely rare. Horsetooth holds trophy rainbows and cutbows, with browns extremely rare. No yellow perch or bluegill at Carter or Horsetooth, and no black crappie or carp at Horsetooth. Brook trout are gone — none of these lakes list them.</li>
-<li><strong>Trophies:</strong> Carter Lake holds only the occasional trophy, about 1 in 100 landed fish. Lake John and Delaney Butte hold rare trophies, about 1 in 50. Eleven Mile and Spinney are trophy-only — every fish landed there is a trophy, with a gold trophy card. Horsetooth holds rare trophy rainbows and cutbows, about 1 in 50. KOA does not roll trophies.</li>
+<li><strong>Trophies:</strong> Carter Lake holds only the occasional trophy, about 1 in 100 landed fish. Lake John and Delaney Butte hold rare trophies, about 1 in 50. Eleven Mile and Spinney commonly produce 19–21 inch trout, with smaller fish mixed in and a much better shot at a gold-card trophy. Horsetooth holds rare trophy rainbows and cutbows, about 1 in 50. KOA does not roll trophies.</li>
 <li><strong>Species depth bands:</strong> Trout stay 4–10 ft. Walleye are the deepest fish where they live, below the trout at 12–14 ft, and lake trout use those same deep settings; if a lake has walleye and lake trout together, only those two are deep. The depth finder marks deep fish so you know a 12 or 14 ft fly is fishing for walleye or lake trout, not trout.</li>
 <li><strong>Fly rules that matter:</strong> Walleye only hit leeches. Northern pike at Eleven Mile and Spinney only hit leeches and chironomids. Kokanee are rare at Carter Lake. Fish sizes now match the species, so panfish no longer show up at trout size.</li>
 <li><strong>Wider bite lanes:</strong> The bobber no longer has to sit in a perfect spot. The lane is now about the size of the fish on screen — a shaded band roughly a fish tall — so when a depth-matching shadow swims over the bobber, it bites reliably.</li> <li><strong>Glass vs. chop:</strong> Fish are a little less likely to bite on glassy water than in light ripple/chop — on glass they inspect and sometimes refuse, while chop makes them more willing. Correct depth still matters, and a fish-whistle call still brings an almost-immediate bite.</li>
@@ -558,7 +558,7 @@ $('ss104-lakeSel').onchange=()=>{assignShadowDepths();let chop=$('ss104-water').
  $('ss104-cond').textContent=(chop?'〰️ Light ripple':'☀️ Glass calm')+(isDockLake()?' · '+dockLabel():' · watch shadows');
  if(invalidateCast('Lake changed to '+$('ss104-lakeSel').value))return;
  if(state==='idle')msg(($('ss104-lakeSel').value==='Eleven Mile'||$('ss104-lakeSel').value==='Spinney')
-  ?`${$('ss104-lakeSel').value} is trophy-only — every fish here is a trophy. Cast far, hold Retrieve into a shadow lane, let go, then set when it swims under the bobber.`
+  ?`${$('ss104-lakeSel').value} has plenty of 19–21 inch trout and a good shot at a trophy. Cast far, hold Retrieve into a shadow lane, let go, then set when it swims under the bobber.`
   :isDockLake()
   ?`You’re casting from the ${$('ss104-lakeSel').value} dock. Cast far, hold Retrieve to pull the bobber into a shadow lane, let go to stop, then set when a fish swims under it.`
   :`${$('ss104-lakeSel').value} is shore-cast. Cast far, hold Retrieve to pull the bobber into a shadow lane, let go to stop, then set when a fish swims under it.`)};
@@ -685,15 +685,15 @@ $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast
  'Lake John':[['Rainbow trout',45,14,23],['Cutbow trout',30,14,23],['Snake River cutthroat trout',25,14,23]],
  'Delaney Butte':[['Brown trout',40,14,24],['Rainbow trout',30,14,23],['Cutbow trout',15,14,22],['Snake River cutthroat trout',15,14,22]],
  'KOA':[['Rainbow trout',45,10,18],['Cutbow trout',35,10,18],['Largemouth bass',20,8,16]],
- // Trophy-only lakes (Thomas): Eleven Mile + Spinney pools are trophy sizes only.
- 'Eleven Mile':[['Rainbow trout',30,24,29],['Brown trout',25,25,30],['Cutbow trout',15,24,29],['Cutthroat trout',15,23,28],['Northern pike',10,32,42],['Kokanee salmon',5,18,22]],
- 'Spinney':[['Rainbow trout',30,25,31],['Cutbow trout',30,25,31],['Brown trout',20,25,30],['Cutthroat trout',10,24,29],['Northern pike',10,36,44]]};
+ // Eleven Mile and Spinney: smaller trout sizes, plus the common 19–21 inch band below.
+ 'Eleven Mile':[['Rainbow trout',30,14,18],['Brown trout',25,14,18],['Cutbow trout',15,14,18],['Cutthroat trout',15,14,18],['Northern pike',10,21,30],['Kokanee salmon',5,13,17]],
+ 'Spinney':[['Rainbow trout',30,14,18],['Cutbow trout',30,14,18],['Brown trout',20,14,18],['Cutthroat trout',10,14,18],['Northern pike',10,23,34]]};
  // Rare trophies (Thomas): Carter Lake holds only the occasional trophy —
  // about 1% of landed fish (roughly 1 in 100). Lake John and Delaney Butte
  // hold rare trophies at about 2% (roughly 1 in 50). Horsetooth trophies
  // are rainbow and cutbow only (Thomas); KOA never rolls a trophy.
  // Carter trophies are cutbows (Thomas). Trophy sizes start above normal max.
- const TROPHY_RATES={'Carter Lake':.01,'Horsetooth':.02,'Lake John':.02,'Delaney Butte':.02};
+ const TROPHY_RATES={'Carter Lake':.01,'Horsetooth':.02,'Lake John':.02,'Delaney Butte':.02,'Eleven Mile':.18,'Spinney':.18};
  const TROPHY_SPECIES={
  'Carter Lake':[['Cutbow trout',100,24,29]],
  'Horsetooth':[['Rainbow trout',50,24,28],['Cutbow trout',50,24,29]],
@@ -701,15 +701,11 @@ $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast
  'Delaney Butte':[['Brown trout',50,26,31],['Rainbow trout',25,24,28],['Cutbow trout',15,24,27],['Snake River cutthroat trout',10,24,27]],
  'Eleven Mile':[['Rainbow trout',30,24,29],['Brown trout',25,25,30],['Cutbow trout',15,24,29],['Cutthroat trout',15,23,28],['Northern pike',10,32,42],['Kokanee salmon',5,18,22]],
  'Spinney':[['Rainbow trout',30,25,31],['Cutbow trout',30,25,31],['Brown trout',20,25,30],['Cutthroat trout',10,24,29],['Northern pike',10,36,44]]};
- // Trophy-only lakes (Thomas): Eleven Mile and Spinney — ONLY trophies there,
- // every landed fish is a trophy. Species per CPW/Denver Water lists checked
- // Dec 20, 2026: Eleven Mile rainbow/brown/cutbow/cutthroat/kokanee/pike;
- // Spinney rainbow/cutbow/brown/cutthroat/pike (Gold Medal, record cutbow water).
- const TROPHY_ONLY=new Set(['Eleven Mile','Spinney']);
  let lakeName=$('ss104-lakeSel').value;
+ const bigTroutWater=lakeName==='Eleven Mile'||lakeName==='Spinney';
  let trophyPool=TROPHY_SPECIES[lakeName]||null;
  let biteSpecies=biteFish?.species||null;
- let isTrophy=TROPHY_ONLY.has(lakeName)||(!!trophyPool&&trophyPool.some(f=>f[0]===biteSpecies)&&Math.random()<(TROPHY_RATES[lakeName]||0));
+ let isTrophy=!!trophyPool&&(bigTroutWater||trophyPool.some(f=>f[0]===biteSpecies))&&Math.random()<(TROPHY_RATES[lakeName]||0);
  let pool=isTrophy?trophyPool:(LAKE_SPECIES[lakeName]||LAKE_SPECIES['Carter Lake']);
  // Depth bands at landing too: below 10 ft only walleye/lake trout can be
  // landed; at 10 ft or shallower, deep species are excluded.
@@ -727,7 +723,8 @@ $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast
  if(!pick){let roll=Math.random()*pool.reduce((a,f)=>a+f[1],0);pick=pool[0];
   for(let f of pool){if((roll-=f[1])<0){pick=f;break}}}
  let species=pick[0];
- let inchesNum=pick[2]+Math.random()*(pick[3]-pick[2])+(+$('ss104-depth').value>=10?.7:0);
+ const commonTrout=bigTroutWater&&!isTrophy&&species.endsWith(' trout')&&Math.random()<.75;
+ let inchesNum=commonTrout?19+Math.random()*2:pick[2]+Math.random()*(pick[3]-pick[2])+(+$('ss104-depth').value>=10?.7:0);
  if(lakeName==='Carter Lake'&&pick[0]==='Rainbow trout')inchesNum=Math.min(16,inchesNum); // Carter rainbows run 14-16in and below (Thomas)
  let inches=inchesNum.toFixed(1),d=$('ss104-depth').value;
  let whyText=`${grade} in ${(ms/1000).toFixed(1)}s. That fish was at ${d} ft and your ${fly.name} matched it at ${d} ft — correct depth gets the bite. ${drag>.45?'Line was dragging, so mend sooner next cast.':'Line stayed in the zone.'} The shadow swam under the bobber in its lane.`;
