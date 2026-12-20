@@ -205,6 +205,19 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 }
 
 </style>
+
+<style id="ss104-fullscreen-style">
+/* Fullscreen on cast (Thomas Dec 20): X exits and scrolling returns */
+#ss104-exitBtn{display:none;background:#102a33;color:#fff;border-radius:999px;width:38px;height:38px;font-size:18px;font-weight:900;line-height:1;align-items:center;justify-content:center;flex:none}
+body.ss104-scroll-locked{overflow:hidden!important}
+#ss104-game.ss104-immersive{position:fixed;inset:0;z-index:9999;height:100dvh!important;min-height:0!important;border-radius:0!important}
+#ss104-game:fullscreen{height:100dvh!important;border-radius:0!important}
+#ss104-game.ss104-immersive #ss104-exitBtn,#ss104-game:fullscreen #ss104-exitBtn{display:inline-flex}
+#ss104-game.ss104-immersive .ss104-wrap,#ss104-game:fullscreen .ss104-wrap{height:100%;max-width:900px;display:flex;flex-direction:column;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+#ss104-game.ss104-immersive .ss104-stage,#ss104-game:fullscreen .ss104-stage{flex:1 1 auto;min-height:140px}
+#ss104-game.ss104-immersive #ss104-lake,#ss104-game:fullscreen #ss104-lake{width:100%;height:100%;aspect-ratio:auto;max-height:none}
+#ss104-game.ss104-immersive .ss104-why,#ss104-game:fullscreen .ss104-why{display:none}
+</style>
 </head>
 <body>
 <header><a class="logo" href="/">TROUT <span>TRICKS</span></a><a class="ss-shop" href="/#shop-browse">Shop</a></header>
@@ -214,7 +227,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <p class="ss-intro">Pick a lake and a fly, check the depth finder, and set your fly depth to match a fish. Cast far past the shadows, hold Retrieve into that fish’s lane, let go, and set the hook when it swims under the bobber. Wrong depth, no bite.</p>
 <section id="ss104-game" class="ss-game" aria-label="Stillwater Strike fishing game">
 <div class="ss104-wrap">
-<div class="ss104-header"><div><h2 class="ss104-title">Stillwater Strike</h2><p class="ss104-sub">Read the indicator, not the ripples around it.</p></div><div class="ss104-headBtns"><button type="button" class="ss104-soundBtn" id="ss104-soundBtn" aria-pressed="true" aria-label="Toggle sound">🔊</button><div class="ss104-ver">v100.04</div></div></div>
+<div class="ss104-header"><div><h2 class="ss104-title">Stillwater Strike</h2><p class="ss104-sub">Read the indicator, not the ripples around it.</p></div><div class="ss104-headBtns"><button type="button" id="ss104-exitBtn" aria-label="Exit full screen and scroll again" title="Exit full screen">✕</button><button type="button" class="ss104-soundBtn" id="ss104-soundBtn" aria-pressed="true" aria-label="Toggle sound">🔊</button><div class="ss104-ver">v100.04</div></div></div>
 <section class="ss104-stats" aria-label="Score" style="grid-template-columns:repeat(5,1fr)">
 <div class="ss104-stat"><b id="ss104-casts">0</b><span title="Casts this outing">Outing casts</span></div><div class="ss104-stat"><b id="ss104-landed">0</b><span title="Fish landed this outing">Outing fish</span></div>
 <div class="ss104-stat"><b id="ss104-fastest">—</b><span>Fastest set</span></div><div class="ss104-stat"><b id="ss104-streak">0</b><span>Streak</span></div></section>
@@ -276,6 +289,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <details class="ss-release" id="ss-version"><summary>Version 100.04 · What’s new</summary>
 <p><strong>100.04 is the big lake update.</strong> Stillwater Strike now fishes like a real Colorado stillwater outing: pick the lake, read the shadows, work the bobber into their lane, and set the hook when a fish swims under it.</p>
 <ul>
+<li><strong>Full screen on cast:</strong> tapping Cast far takes the game full screen so the lake fills your phone. Tap the ✕ at the top right to leave full screen and scroll the page again. On iPhone, where Safari does not allow true full screen, the game fills the screen the same way and the ✕ still brings scrolling back.</li>
 <li><strong>All-time totals:</strong> the counter is historical, not your session — all-players games, casts, and fish totals live below the game, not in the play area. Casts and fish record live as they happen, so an outing you never finish still counts; a game counts when its first cast is made. The top strip says Outing casts / Outing fish for the current outing only.</li>
 <li><strong>Games-played counter restored:</strong> The site-wide counter was still counting finished rounds but was hidden inside the old game container after the 100.04 merge. It is back in the stats strip at the top of the game and updates live as you play.</li>
 <li><strong>Hook timing in seconds:</strong> Fastest set, fish cards, and logged rounds now show seconds like 1.9s instead of milliseconds.</li>
@@ -568,7 +582,12 @@ function puffSmoke(big=true){let n=big?26:14;
   smoke.push({x:.44+Math.random()*.16,y:1.03+Math.random()*.03,
    vx:(Math.random()-.62)*.0016,vy:-(.0026+Math.random()*.0022),
    r:.035+Math.random()*.05,life:1,delay,spin:Math.random()*6.28})}}
-$('ss104-castBtn').onclick=()=>{if(casts===0)recordEvent('game');recordEvent('cast');casts++;bumpAllTime('casts');state='casting';retrieving=false;biteFish=null;castStart=performance.now();ind.visible=true;ind.sink=0;ind.slide=0;drag=0;lineBendShown=0;mendAt=0;twitchAt=0;twitchPulses=[];twitches=0;mends=0;spooked=false;rodBend=.25;
+let savedScrollY=0,immersive=false;
+function enterImmersive(){if(immersive)return;immersive=true;savedScrollY=window.scrollY||0;let g=$('ss104-game');g.classList.add('ss104-immersive');document.body.classList.add('ss104-scroll-locked');try{let r=g.requestFullscreen?g.requestFullscreen():null;if(r&&r.catch)r.catch(()=>{})}catch(e){}}
+function exitImmersive(){if(!immersive&&!document.fullscreenElement)return;immersive=false;let g=$('ss104-game');g.classList.remove('ss104-immersive');document.body.classList.remove('ss104-scroll-locked');try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}window.scrollTo(0,savedScrollY)}
+$('ss104-exitBtn').onclick=exitImmersive;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&immersive){immersive=false;$('ss104-game').classList.remove('ss104-immersive');document.body.classList.remove('ss104-scroll-locked');window.scrollTo(0,savedScrollY)}});
+$('ss104-castBtn').onclick=()=>{enterImmersive();if(casts===0)recordEvent('game');recordEvent('cast');casts++;bumpAllTime('casts');state='casting';retrieving=false;biteFish=null;castStart=performance.now();ind.visible=true;ind.sink=0;ind.slide=0;drag=0;lineBendShown=0;mendAt=0;twitchAt=0;twitchPulses=[];twitches=0;mends=0;spooked=false;rodBend=.25;
  ind.x=.50;ind.y=.53;assignShadowDepths();
  // Schedule landing FIRST so no later UI error can strand the game in 'casting'
  // (that bug disabled Retrieve/Twitch/Mend/whistle-bite/line-bend: all need 'waiting').
