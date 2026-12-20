@@ -230,7 +230,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <div class="ss104-row">
 <button type="button" class="ss104-small" id="ss104-mendBtn">〰️ Mend</button>
 <button type="button" class="ss104-small" id="ss104-twitchBtn">✨ Twitch</button>
-<button type="button" class="ss104-small" id="ss104-whistleBtn">🐟 Whistle ×5</button>
+<button type="button" class="ss104-small" id="ss104-whistleBtn">🐟 Whistle ×3</button>
 <button type="button" class="ss104-small" id="ss104-finishBtn">Finish</button>
 </div>
 <p class="ss104-pb" id="pb">Personal best: none yet.</p><div class="ss104-why" id="ss104-why"><strong>Why that worked:</strong> cast far, hold Retrieve to bring the bobber into a shadow’s lane, let go to stop in line, and set when that fish swims under the bobber.</div>
@@ -259,7 +259,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <li><strong>Glass water and chop:</strong> Glass is the new default, with a smooth mountain reflection and a bobber that barely sways. Light ripple rocks and tilts the bobber much more. Rising fish, ripples, and big readable fish shadows keep the water alive.</li>
 <li><strong>Change lake or fly, recast:</strong> If you change lakes or switch flies after casting, that cast is reeled in and you have to cast far again with the new setup. Depth is different — you can still change Depth mid-cast to match a fish on the finder.</li>
 <li><strong>Mend and Twitch:</strong> Both buttons are always tappable. After the cast, the fishing line slowly bows and bends with drag (now at half speed); tap Mend and watch it straighten without pulling the bobber out of its lane. Twitch is now unmistakable — amber pulse rings, a bobber hop, splash, buzz, and the nearest shadow flashes and turns toward the fly. Over-twitching a chironomid can still spook fish.</li>
-<li><strong>Fish whistle:</strong> Five whistles per outing. A whistle brings a fish to your fly depth, right in the bobber’s lane, for an almost immediate bite, with a puff of smoke drifting up from the fisherman at the bottom of the screen.</li>
+<li><strong>Fish whistle:</strong> Three fish-calling whistles per outing. A successful whistle brings a fish to your fly depth, right in the bobber’s lane, for an almost immediate bite. You can puff the smoke whenever you want — unlimited puffs, even before casting or after the three fish calls are used up.</li>
 <li><strong>Fish cards and feedback:</strong> Landed fish show species, size, lake, fly, depth, hook-set grade, reaction time, and why that cast worked. Share the fish, chase streaks, and beat your personal best. Sound and phone vibration are included where supported.</li>
 <li><strong>Phone-first:</strong> Every game control fits on one phone screen without scrolling — flies, depth, water, lake, Cast far, Set the hook, Hold to Retrieve, Mend, Twitch, Whistle, Finish, and sound. Layout polish after launch: the lake is taller, stats sit in one slim strip, fly and action buttons are compact one-line buttons, and the selected fly now highlights properly.</li>
 <li><strong>Boards, Dock Talk, install, and offline:</strong> High scores, Dock Talk, Home Screen install, app notifications, and offline practice remain on this page below the game. Finish an outing to save your personal result on this browser and add to the games-played counter.</li>
@@ -427,7 +427,7 @@ function assignShadowDepths(){ensureShadows();
    f.depthFt=SHALLOW_DEPTHS[Math.floor(Math.random()*SHALLOW_DEPTHS.length)]}});
  newOuting();updateFinder()}
 let fly=FLIES[1], biting=[8,12], state='idle', t0=performance.now();
-let casts=0,landed=0,fastest=null,streak=0,whistles=5,sound=true;
+let casts=0,landed=0,fastest=null,streak=0,whistles=3,sound=true;
 let castStart=0,castToken=0,biteAt=0,takeAt=0,takeType='',drag=0,lineBendShown=0,mendAt=0,twitchAt=0,twitches=0,mends=0,spooked=false,rodBend=0,splash=[],ripples=[],twitchPulses=[],fishShadow=[],rises=[],smoke=[]; // drag = line bow 0..1; lineBendShown eases toward it so Mend visibly straightens
 let ind={x:.50,y:.53,visible:false,sink:0,slide:0}; // cast lands far; retrieve pulls it down into a shadow lane
 let retrieving=false,holdPointer=null,holdKey=false,lastFrame=performance.now(),lastRetrieveTick=performance.now(),lastWake=0,biteFish=null;
@@ -566,8 +566,8 @@ $('ss104-twitchBtn').onclick=()=>{if(state==='idle'){msg('Cast far first. After 
  if(fly.id==='chironomid'&&twitches>3){spooked=true;msg('Easy — too many twitches can spook a chironomid fish. Hold still now.')}
  else msg(depthMatch(near)?`Fly twitched. The ${near.depthFt} ft shadow turns toward the bobber — your fly matches at ${flyDepth()} ft. Keep it in that lane.`:`Fly twitched, but that fish is at ${near?near.depthFt:'?'} ft and your fly is at ${flyDepth()} ft — no bite until depths match. Change Depth.`);
  beep(660,.09,'triangle',.07);setTimeout(()=>beep(880,.08,'triangle',.05),70);setButtons()};
-$('ss104-whistleBtn').onclick=()=>{if(whistles<=0){puffSmoke(false);msg('No whistles left this outing. Change depth or fly.');return}
- if(state!=='waiting'){puffSmoke(false);msg('Cast first, then whistle — no whistle used.');return}
+$('ss104-whistleBtn').onclick=()=>{if(whistles<=0){puffSmoke(false);msg('No fish-calling whistles left this outing — puff away, smoke is unlimited. Change depth or fly to earn the bite.');return}
+ if(state!=='waiting'){puffSmoke(false);msg('Puff anytime. Cast first, then whistle to call a fish — no fish call used.');return}
  let _deep=deepSpeciesHere();
  if(flyDepth()>10&&!_deep.length){puffSmoke(false);
   msg('Whistle held — only walleye and lake trout live at '+flyDepth()+' ft, and none can hit this fly here. Trout stay 4–10 ft: change Depth to 10 ft or shallower'+(fly.id!=='leech'?', or switch to a Balanced Leech for deep walleye':'')+', then whistle. No whistle used.');return}
@@ -651,7 +651,7 @@ $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast
  $('ss104-fishWhy').textContent=whyText;state='idle';ind.visible=false;setButtons();why(whyText);
  if(isTrophy){buzz([90,50,90,50,160]);beep(880,.18,'triangle',.09);setTimeout(()=>beep(1174,.22,'triangle',.09),140)}
  msg(isTrophy?'🏆 TROPHY landed! One more cast?':'Fish on and landed. One more cast?');setTimeout(()=>{let d=$('ss104-fishDialog');if(d&&!d.open)try{d.showModal()}catch(e){}},650)};
-$('ss104-finishBtn').onclick=()=>{if(!casts){msg('Cast far first, then Finish outing when you are done.');return}state='idle';retrieving=false;ind.visible=false;drag=0;lineBendShown=0;let doneCasts=casts,doneLanded=landed,doneDepths=biting.join(' and ');syncProductionHooks();document.dispatchEvent(new Event('stillwater:unranked-finished'));casts=0;landed=0;fastest=null;streak=0;whistles=5;newOuting();msg(`Outing done: ${doneLanded} landed in ${doneCasts} casts. Finder fish were at ${doneDepths} ft — matching fly depth got the bites. Personal best, high scores and Dock Talk are below. Cast again anytime — unlimited.`);why('Pattern: cast far, hold Retrieve to bring it slowly into a shadow lane, let go in line, twitch once to draw the fish, and set when it swims under the bobber.');setButtons()};
+$('ss104-finishBtn').onclick=()=>{if(!casts){msg('Cast far first, then Finish outing when you are done.');return}state='idle';retrieving=false;ind.visible=false;drag=0;lineBendShown=0;let doneCasts=casts,doneLanded=landed,doneDepths=biting.join(' and ');syncProductionHooks();document.dispatchEvent(new Event('stillwater:unranked-finished'));casts=0;landed=0;fastest=null;streak=0;whistles=3;newOuting();msg(`Outing done: ${doneLanded} landed in ${doneCasts} casts. Finder fish were at ${doneDepths} ft — matching fly depth got the bites. Personal best, high scores and Dock Talk are below. Cast again anytime — unlimited.`);why('Pattern: cast far, hold Retrieve to bring it slowly into a shadow lane, let go in line, twitch once to draw the fish, and set when it swims under the bobber.');setButtons()};
 $('ss104-closeBtn').onclick=()=>$('ss104-fishDialog').close();
 $('ss104-shareBtn').onclick=async()=>{let text=$('ss104-fishTitle').textContent+' — '+$('ss104-fishMeta').textContent+' · Stillwater Strike, Trout Tricks';
  try{if(navigator.share)await navigator.share({title:'Stillwater Strike',text,url:location.href});else{await navigator.clipboard.writeText(text+' '+location.href);$('ss104-shareBtn').textContent='Copied!'}}catch(e){}};
