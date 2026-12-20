@@ -289,6 +289,7 @@ body.ss104-scroll-locked{overflow:hidden!important}
 <details class="ss-release" id="ss-version"><summary>Version 100.04 · What’s new</summary>
 <p><strong>100.04 is the big lake update.</strong> Stillwater Strike now fishes like a real Colorado stillwater outing: pick the lake, read the shadows, work the bobber into their lane, and set the hook when a fish swims under it.</p>
 <ul>
+<li><strong>Random start:</strong> every launch or refresh now starts on a random lake at a random fly depth, instead of always Carter Lake at 8 ft. Change Lake or Depth anytime before you cast.</li>
 <li><strong>Full screen on cast:</strong> tapping Cast far takes the game full screen so the lake fills your phone. Tap the ✕ at the top right to leave full screen and scroll the page again. On iPhone, where Safari does not allow true full screen, the game fills the screen the same way and the ✕ still brings scrolling back.</li>
 <li><strong>All-time totals:</strong> the counter is historical, not your session — all-players games, casts, and fish totals live below the game, not in the play area. Casts and fish record live as they happen, so an outing you never finish still counts; a game counts when its first cast is made. The top strip says Outing casts / Outing fish for the current outing only.</li>
 <li><strong>Games-played counter restored:</strong> The site-wide counter was still counting finished rounds but was hidden inside the old game container after the 100.04 merge. It is back in the stats strip at the top of the game and updates live as you play.</li>
@@ -526,7 +527,13 @@ function stats(){renderAllTime();syncProductionHooks();$('ss104-casts').textCont
  let pb=null;try{pb=JSON.parse(storeGet('ss-pb')||'null')}catch(e){pb=null}let pbEl=$('pb');if(pbEl)pbEl.textContent=pb?`Personal best: ${pb.trophy?'🏆 Trophy ':''}${pb.species}, ${pb.inches}" on a ${pb.fly} at ${pb.depth} ft.`:'Personal best: none yet.'}
 FLIES.forEach(f=>{let b=document.createElement('button');b.type='button';b.className='ss104-chip';b.textContent=f.emoji+' '+(f.short||f.name);b.setAttribute('aria-label',f.name);b.title=f.note;b.setAttribute('aria-pressed',f===fly);
  b.onclick=()=>{let changed=fly!==f;fly=f;assignShadowDepths();[...$('ss104-flies').children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');if(!(changed&&invalidateCast('Fly changed to '+f.name)))msg(f.name+': '+f.note+'. Cast when ready.')};$('ss104-flies').appendChild(b)});
-DEPTHS.forEach(d=>{let o=document.createElement('option');o.value=d;o.textContent=d+' ft';if(d===8)o.selected=true;$('ss104-depth').appendChild(o)});
+DEPTHS.forEach(d=>{let o=document.createElement('option');o.value=d;o.textContent=d+' ft';$('ss104-depth').appendChild(o)});
+// Random launch setup (Thomas): every launch/refresh starts on a random lake
+// at a random fly depth, instead of always Carter Lake at 8 ft. The player
+// can still change Lake/Depth anytime before casting.
+(function randomizeLaunch(){let lakes=[...$('ss104-lakeSel').options].map(o=>o.value);
+ $('ss104-lakeSel').value=lakes[Math.floor(Math.random()*lakes.length)];
+ $('ss104-depth').value=DEPTHS[Math.floor(Math.random()*DEPTHS.length)]})();
 function flyDepth(){return +$('ss104-depth').value}
 function depthMatch(f){return f&&f.depthFt===flyDepth()}
 function updateFinder(){let ds=[...new Set(fishShadow.map(f=>f.depthFt).filter(Boolean))].sort((a,b)=>a-b);
@@ -536,7 +543,8 @@ function updateFinder(){let ds=[...new Set(fishShadow.map(f=>f.depthFt).filter(B
  el.style.background=ds.includes(flyDepth())?'rgba(6,95,70,.88)':'rgba(120,53,15,.88)'}
 function newOuting(){biting=[...new Set(fishShadow.map(f=>f.depthFt).filter(Boolean))].sort((a,b)=>a-b);if(!biting.length)biting=[8,12];
  let chop=$('ss104-water').value==='chop';$('ss104-cond').textContent=(chop?'〰️ Light ripple':'☀️ Glass calm')+(isDockLake()?' · '+dockLabel():' · watch shadows');}
-newOuting();
+newOuting();assignShadowDepths();
+msg(`${$('ss104-lakeSel').value}, fly at ${flyDepth()} ft — random start. Check the depth finder, match your fly depth to a fish, cast far, hold Retrieve into its lane, let go, and set the hook when it swims under the bobber.`);
 $('ss104-water').onchange=newOuting;
 $('ss104-depth').onchange=()=>{stats();let d=flyDepth(),hit=fishShadow.some(f=>f.depthFt===d);
  msg(hit?`Fly now at ${d} ft — finder shows fish at ${d} ft. Line the bobber up with a ${d} ft shadow and wait for it to swim under.`
