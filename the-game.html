@@ -258,7 +258,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <li><strong>Docks and shoreline:</strong> Carter Lake and KOA are fished from a wooden dock in the foreground — rod, line, cast, bucket, rope, and dock sign included. Horsetooth, Lake John, and Delaney Butte stay shore-cast.</li>
 <li><strong>Glass water and chop:</strong> Glass is the new default, with a smooth mountain reflection and a bobber that barely sways. Light ripple rocks and tilts the bobber much more. Rising fish, ripples, and big readable fish shadows keep the water alive.</li>
 <li><strong>Change lake or fly, recast:</strong> If you change lakes or switch flies after casting, that cast is reeled in and you have to cast far again with the new setup. Depth is different — you can still change Depth mid-cast to match a fish on the finder.</li>
-<li><strong>Mend and Twitch:</strong> Both buttons are always tappable. After the cast, the fishing line slowly bows and bends with drag; tap Mend and watch it straighten without pulling the bobber out of its lane. Twitch is now unmistakable — amber pulse rings, a bobber hop, splash, buzz, and the nearest shadow flashes and turns toward the fly. Over-twitching a chironomid can still spook fish.</li>
+<li><strong>Mend and Twitch:</strong> Both buttons are always tappable. After the cast, the fishing line slowly bows and bends with drag (now at half speed); tap Mend and watch it straighten without pulling the bobber out of its lane. Twitch is now unmistakable — amber pulse rings, a bobber hop, splash, buzz, and the nearest shadow flashes and turns toward the fly. Over-twitching a chironomid can still spook fish.</li>
 <li><strong>Fish whistle:</strong> Five whistles per outing. A whistle brings a fish to your fly depth, right in the bobber’s lane, for an almost immediate bite, with a puff of smoke drifting up from the fisherman at the bottom of the screen.</li>
 <li><strong>Fish cards and feedback:</strong> Landed fish show species, size, lake, fly, depth, hook-set grade, reaction time, and why that cast worked. Share the fish, chase streaks, and beat your personal best. Sound and phone vibration are included where supported.</li>
 <li><strong>Phone-first:</strong> Every game control fits on one phone screen without scrolling — flies, depth, water, lake, Cast far, Set the hook, Hold to Retrieve, Mend, Twitch, Whistle, Finish, and sound. Layout polish after launch: the lake is taller, stats sit in one slim strip, fly and action buttons are compact one-line buttons, and the selected fly now highlights properly.</li>
@@ -808,7 +808,7 @@ function draw(now){let W=cv.width,H=cv.height,t=(now-t0)/1000;ctx.clearRect(0,0,
   // Mend resets drag to 0 and lineBendShown eases down, so the straightening is visible.
   // Holding Retrieve puts tension on the line, so the shown bow eases partway straight.
   let bendTarget=(state==='waiting'||state==='take')?(retrieving?drag*.3:drag):0;
-  lineBendShown+=(bendTarget-lineBendShown)*.07;
+  lineBendShown+=(bendTarget-lineBendShown)*.035; // half speed per Thomas: bend and Mend-straighten ease at half rate
   if(Math.abs(bendTarget-lineBendShown)<.002)lineBendShown=bendTarget;
   let sx=isDockLake()?tip.x*W:W*.94,sy=isDockLake()?tip.y*H:H*.99,mx=(sx+ix)/2,my=(sy+iy)/2;
   let vx=ix-sx,vy=iy-sy,vlen=Math.hypot(vx,vy)||1;
@@ -865,11 +865,11 @@ function gameTick(){let now=performance.now();let dt=Math.min(.25,(now-lastRetri
    ind.y=Math.min(.86,ind.y+speed*dt);
    if(now-lastWake>180){lastWake=now;addRipple(ind.x,ind.y-.012)}
    if(ind.y>=.86){retrieving=false;msg('Bobber is all the way in. Cast far again and let go in a shadow lane sooner.');setButtons()}}
-  // Line bends after time on the water: noticeable bow in ~6s on glass,
-  // 'line bowing' warning around 11s, full bow ~24s (faster in light ripple).
+  // Line bends after time on the water at half speed (Thomas): 'line bowing'
+  // warning around 10s on glass, full bow ~29s (faster in light ripple/chop).
   // Holding Retrieve tensions the line and eases drag back down.
   if(retrieving)drag=Math.max(0,drag-dt*.03);
-  else drag=Math.min(1,drag+dt*($('ss104-water').value==='chop'?.10:.07));
+  else drag=Math.min(1,drag+dt*($('ss104-water').value==='chop'?.05:.035)); // half the prior .10/.07 bend speed
   if(Math.random()<($('ss104-water').value==='chop'?.035:.004))addRipple(ind.x+(Math.random()-.5)*.05,ind.y+(Math.random()-.5)*.03);
    let under=fishShadow.find(f=>Math.abs(f.x-ind.x)<.075&&Math.abs(f.y-ind.y)<.038);
    if(under&&!spooked&&depthMatch(under)){state='take';biteFish=under;takeAt=now;takeType='shadow under bobber';retrieving=false;
