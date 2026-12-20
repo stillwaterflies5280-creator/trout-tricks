@@ -1,0 +1,16 @@
+{
+  "id": "/the-game.html",
+  "name": "Stillwater Strike",
+  "short_name": "Stillwater Strike",
+  "description": "Fish the indicator, race your best hook set, and climb the Trout Tricks monthly boards.",
+  "start_url": "/the-game.html",
+  "scope": "/the-game.html",
+  "display": "standalone",
+  "background_color": "#101b17",
+  "theme_color": "#132820",
+  "icons": [
+    {"src": "/tt-home-192-v2.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/tt-home-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/tt-home-maskable-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
