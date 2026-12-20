@@ -255,6 +255,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <li><strong>Trophies:</strong> Carter Lake holds only the occasional trophy, about 1 in 100 landed fish. Lake John and Delaney Butte hold rare trophies, about 1 in 50. Eleven Mile and Spinney are trophy-only — every fish landed there is a trophy, with a gold trophy card. Horsetooth and KOA do not roll trophies.</li>
 <li><strong>Species depth bands:</strong> Trout stay 4–10 ft. Walleye are the deepest fish where they live, below the trout at 12–14 ft, and lake trout use those same deep settings; if a lake has walleye and lake trout together, only those two are deep. The depth finder marks deep fish so you know a 12 or 14 ft fly is fishing for walleye or lake trout, not trout.</li>
 <li><strong>Fly rules that matter:</strong> Walleye only hit leeches. Northern pike at Eleven Mile and Spinney only hit leeches and chironomids. Kokanee are rare at Carter Lake. Fish sizes now match the species, so panfish no longer show up at trout size.</li>
+<li><strong>Dock / finder fix:</strong> On Carter Lake and KOA the depth finder now sits upper-right, clear of the dock and message bar, and is drawn on top of the pier so it is always readable.</li>
 <li><strong>Docks and shoreline:</strong> Carter Lake and KOA are fished from a wooden dock in the foreground — rod, line, cast, bucket, rope, and dock sign included. Horsetooth, Lake John, and Delaney Butte stay shore-cast.</li>
 <li><strong>Glass water and chop:</strong> Glass is the new default, with a smooth mountain reflection and a bobber that barely sways. Light ripple rocks and tilts the bobber much more. Rising fish, ripples, and big readable fish shadows keep the water alive.</li>
 <li><strong>Change lake or fly, recast:</strong> If you change lakes or switch flies after casting, that cast is reeled in and you have to cast far again with the new setup. Depth is different — you can still change Depth mid-cast to match a fish on the finder.</li>
@@ -713,8 +714,10 @@ function drawDock(W,H,t){if(!isDockLake())return;
  ctx.strokeStyle='#083f49';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(.874*W,.884*H,.022*W,.007*H,0,0,7);ctx.stroke();
  ctx.strokeStyle='#c9a86a';ctx.lineWidth=4;
  [.030,.021,.013].forEach(r=>{ctx.beginPath();ctx.ellipse(.792*W,.945*H,r*W,r*H*.42,0,0,7);ctx.stroke()})}
-function drawFinder(W,H){let x=W*.865,y=H*.515,w=W*.125,h=H*.30;ctx.save();
- ctx.fillStyle='rgba(4,32,43,.82)';ctx.strokeStyle='rgba(125,211,252,.55)';ctx.lineWidth=2;
+function drawFinder(W,H){// Upper-right, clear of the dock (deck starts ~.775H, sign ends ~.77W)
+ // and the message bar; drawn after the dock so it can never be covered.
+ let x=W*.818,y=H*.495,w=W*.172,h=H*.272;ctx.save();
+ ctx.fillStyle='rgba(4,32,43,.88)';ctx.strokeStyle='rgba(125,211,252,.55)';ctx.lineWidth=2;
  ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,14);else ctx.rect(x,y,w,h);ctx.fill();ctx.stroke();
  ctx.fillStyle='#7dd3fc';ctx.font='900 19px system-ui';ctx.textAlign='center';ctx.fillText('📡 FINDER',x+w/2,y+26);
  let top=y+42,bot=y+h-20;
@@ -772,7 +775,6 @@ function draw(now){let W=cv.width,H=cv.height,t=(now-t0)/1000;ctx.clearRect(0,0,
     ctx.fillStyle=depthMatch(f)?'rgba(6,95,70,.88)':'rgba(8,35,45,.78)';
     ctx.beginPath();if(ctx.roundRect)ctx.roundRect(f.x*W-lw/2,f.y*H-58,lw,30,15);else ctx.rect(f.x*W-lw/2,f.y*H-58,lw,30);ctx.fill();
     ctx.fillStyle='#fff';ctx.fillText(lab,f.x*W,f.y*H-36);ctx.restore()}});
-  drawFinder(W,H);
  rises=rises.filter(r=>r.life>0);rises.forEach(r=>{r.life-=.008;ctx.strokeStyle=`rgba(255,255,255,${r.life*.7})`;ctx.lineWidth=2;
   ctx.beginPath();ctx.ellipse(r.x*W,r.y*H,(1-r.life)*44+8,(1-r.life)*13+3,0,0,7);ctx.stroke()});
  ripples=ripples.filter(r=>r.a>0);ripples.forEach(r=>{r.r+=r.big?.0016:.001;r.a-=.008;ctx.strokeStyle=`rgba(255,255,255,${r.a})`;ctx.lineWidth=2;
@@ -786,6 +788,7 @@ function draw(now){let W=cv.width,H=cv.height,t=(now-t0)/1000;ctx.clearRect(0,0,
   ctx.strokeStyle=`rgba(255,255,255,${Math.max(0,r.a*.8)})`;ctx.lineWidth=2.5;
   ctx.beginPath();ctx.ellipse(r.x*W,r.y*H,r.r*W*.82,r.r*W*.26,0,0,7);ctx.stroke()});
  drawDock(W,H,t);
+ drawFinder(W,H); // after dock: finder always on top, never hidden behind the pier
  // (retrieve + bite timing runs on the 50ms game tick below, not the canvas frame)
  // indicator + line + rod
  // target ring so the landing spot is obvious before casting
