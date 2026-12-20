@@ -204,7 +204,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <main>
 <p class="ss-kicker">The Game</p>
 <h1>Stillwater Strike</h1>
-<p class="ss-intro">Pick a lake and a fly, cast far past the fish shadows, then hold Retrieve to pull the bobber into a shadow’s lane. Let go to stop in line, wait for the fish to swim under the bobber, and set the hook when it goes down.</p>
+<p class="ss-intro">Pick a lake and a fly, check the depth finder, and set your fly depth to match a fish. Cast far past the shadows, hold Retrieve into that fish’s lane, let go, and set the hook when it swims under the bobber. Wrong depth, no bite.</p>
 <section id="ss104-game" class="ss-game" aria-label="Stillwater Strike fishing game">
 <div class="ss104-wrap">
 <div class="ss104-header"><div><h2 class="ss104-title">Stillwater Strike</h2><p class="ss104-sub">Read the indicator, not the ripples around it.</p></div><div class="ss104-headBtns"><button class="ss104-soundBtn" id="ss104-soundBtn" aria-pressed="true" aria-label="Toggle sound">🔊</button><div class="ss104-ver">v100.04</div></div></div>
@@ -214,8 +214,8 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 
 <section class="ss104-stage" aria-label="Lake game">
 <canvas id="ss104-lake" width="800" height="1000"></canvas>
-<div class="ss104-hud"><div class="ss104-pill" id="ss104-cond">☀️ Glass calm · Carter dock</div><div class="ss104-pill" id="ss104-depthHud">Fly at 8 ft</div></div>
-<div class="ss104-msg" id="ss104-msg">Carter dock. Cast far, hold Retrieve into a shadow lane, let go, set the hook when a fish swims under the bobber.</div>
+<div class="ss104-hud"><div class="ss104-pill" id="ss104-cond">☀️ Glass calm · Carter dock</div><div class="ss104-pill" id="ss104-depthHud">📡 Finder… · Fly 8 ft</div></div>
+<div class="ss104-msg" id="ss104-msg">Carter dock. Check the depth finder, match your fly depth to a fish, cast far, hold Retrieve into its lane, let go, set the hook when it swims under the bobber.</div>
 </section>
 
 <section class="ss104-panel">
@@ -248,6 +248,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <details class="ss-release" id="ss-version"><summary>Version 100.04 · What’s new</summary>
 <p><strong>100.04 is the big lake update.</strong> Stillwater Strike now fishes like a real Colorado stillwater outing: pick the lake, read the shadows, work the bobber into their lane, and set the hook when a fish swims under it.</p>
 <ul>
+<li><strong>Depth finder — correct depth or no bite:</strong> Fish now cruise at different depths (4–14 ft). Every shadow is tagged with its depth, green ✓ when it matches your fly, and the 📡 depth finder on the right of the lake shows fish marks by depth with your fly depth highlighted. A fish swimming under the bobber only bites when your fly depth exactly matches that fish — wrong depth, it passes under with no bite and the game tells you what depth to change to. You can change Depth mid-cast. Twitch draws the nearest matching-depth fish; the whistle brings a fish up to your fly depth in your lane for the almost-immediate bite.</li>
 <li><strong>New cast-and-retrieve loop:</strong> Cast far, past the cruising fish shadows. Push and hold <strong>Hold to Retrieve</strong> to bring the bobber toward you at one slow speed; let go and it stops right there. Line it up with a shadow’s lane, wait for that fish to swim under the bobber, and set the hook when it goes down. You can set the hook whenever you choose — early sets spook the fish.</li>
 <li><strong>Seven lakes, real species:</strong> Carter Lake, Horsetooth, Lake John, Delaney Butte, KOA, Eleven Mile, and Spinney each draw from that lake’s actual fish. Lake John is rainbow, cutbow, and Snake River cutthroat. Delaney Butte is brown-heavy. KOA is rainbow, cutbow, and bass. Carter and Horsetooth mix trout with walleye, bass, and panfish. Brook trout are gone — none of these lakes list them.</li>
 <li><strong>Trophies:</strong> Carter Lake holds only the occasional trophy, about 1 in 100 landed fish. Lake John and Delaney Butte hold rare trophies, about 1 in 50. Eleven Mile and Spinney are trophy-only — every fish landed there is a trophy, with a gold trophy card. Horsetooth and KOA do not roll trophies.</li>
@@ -255,7 +256,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <li><strong>Docks and shoreline:</strong> Carter Lake and KOA are fished from a wooden dock in the foreground — rod, line, cast, bucket, rope, and dock sign included. Horsetooth, Lake John, and Delaney Butte stay shore-cast.</li>
 <li><strong>Glass water and chop:</strong> Glass is the new default, with a smooth mountain reflection and a bobber that barely sways. Light ripple rocks and tilts the bobber much more. Rising fish, ripples, and big readable fish shadows keep the water alive.</li>
 <li><strong>Mend and Twitch:</strong> Both buttons are always tappable. After the cast, the fishing line slowly bows and bends with drag; tap Mend and watch it straighten without pulling the bobber out of its lane. Twitch is now unmistakable — amber pulse rings, a bobber hop, splash, buzz, and the nearest shadow flashes and turns toward the fly. Over-twitching a chironomid can still spook fish.</li>
-<li><strong>Fish whistle:</strong> Five whistles per outing. A whistle puts a fish right in the bobber’s lane for an almost immediate bite, with a puff of smoke drifting up from the fisherman at the bottom of the screen.</li>
+<li><strong>Fish whistle:</strong> Five whistles per outing. A whistle brings a fish to your fly depth, right in the bobber’s lane, for an almost immediate bite, with a puff of smoke drifting up from the fisherman at the bottom of the screen.</li>
 <li><strong>Fish cards and feedback:</strong> Landed fish show species, size, lake, fly, depth, hook-set grade, reaction time, and why that cast worked. Share the fish, chase streaks, and beat your personal best. Sound and phone vibration are included where supported.</li>
 <li><strong>Phone-first:</strong> Every game control fits on one phone screen without scrolling — flies, depth, water, lake, Cast far, Set the hook, Hold to Retrieve, Mend, Twitch, Whistle, Finish, and sound. Layout polish after launch: the lake is taller, stats sit in one slim strip, fly and action buttons are compact one-line buttons, and the selected fly now highlights properly.</li>
 <li><strong>Boards, Dock Talk, install, and offline:</strong> High scores, Dock Talk, Home Screen install, app notifications, and offline practice remain on this page below the game. Finish an outing to save your personal result on this browser and add to the games-played counter.</li>
@@ -403,15 +404,24 @@ function msg(s){$('ss104-msg').textContent=s}
 function why(s){$('ss104-why').innerHTML='<strong>Why that worked:</strong> '+s}
 function syncProductionHooks(){let c=document.getElementById('ss-casts'),l=document.getElementById('ss-catches'),b=document.getElementById('ss-best');if(c)c.textContent=casts;if(l)l.textContent=landed;if(b)b.textContent=fastest?Math.round(fastest)+' ms':'none yet';document.dispatchEvent(new Event('stillwater:unranked-state'))}
 function stats(){syncProductionHooks();$('ss104-casts').textContent=casts;$('ss104-landed').textContent=landed;$('ss104-fastest').textContent=fastest?Math.round(fastest)+' ms':'—';$('ss104-streak').textContent=streak;
- $('ss104-whistleBtn').textContent='🐟 Whistle ×'+whistles;$('ss104-depthHud').textContent='Fly at '+$('ss104-depth').value+' ft';
+ $('ss104-whistleBtn').textContent='🐟 Whistle ×'+whistles;updateFinder();
  let pb=JSON.parse(storeGet('ss-pb')||'null');$('pb').textContent=pb?`Personal best: ${pb.trophy?'🏆 Trophy ':''}${pb.species}, ${pb.inches}" on a ${pb.fly} at ${pb.depth} ft.`:'Personal best: none yet.'}
 FLIES.forEach(f=>{let b=document.createElement('button');b.className='ss104-chip';b.textContent=f.emoji+' '+(f.short||f.name);b.setAttribute('aria-label',f.name);b.title=f.note;b.setAttribute('aria-pressed',f===fly);
  b.onclick=()=>{fly=f;[...$('ss104-flies').children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');msg(f.name+': '+f.note+'. Cast when ready.')};$('ss104-flies').appendChild(b)});
 DEPTHS.forEach(d=>{let o=document.createElement('option');o.value=d;o.textContent=d+' ft';if(d===8)o.selected=true;$('ss104-depth').appendChild(o)});
-function newOuting(){biting=[...DEPTHS].sort(()=>Math.random()-.5).slice(0,2).sort((a,b)=>a-b);
+function flyDepth(){return +$('ss104-depth').value}
+function depthMatch(f){return f&&f.depthFt===flyDepth()}
+function updateFinder(){let ds=[...new Set(fishShadow.map(f=>f.depthFt).filter(Boolean))].sort((a,b)=>a-b);
+ let el=$('ss104-depthHud');if(!el)return;
+ el.textContent='📡 Fish '+(ds.length?ds.join('/')+' ft':'—')+' · Fly '+flyDepth()+' ft'+(ds.includes(flyDepth())?' ✓':' ✗');
+ el.style.background=ds.includes(flyDepth())?'rgba(6,95,70,.88)':'rgba(120,53,15,.88)'}
+function newOuting(){biting=[...new Set(fishShadow.map(f=>f.depthFt).filter(Boolean))].sort((a,b)=>a-b);if(!biting.length)biting=[8,12];
  let chop=$('ss104-water').value==='chop';$('ss104-cond').textContent=(chop?'〰️ Light ripple':'☀️ Glass calm')+(isDockLake()?' · '+dockLabel():' · watch shadows');}
 newOuting();
-$('ss104-water').onchange=newOuting;$('ss104-depth').onchange=stats;
+$('ss104-water').onchange=newOuting;
+$('ss104-depth').onchange=()=>{stats();let d=flyDepth(),hit=fishShadow.some(f=>f.depthFt===d);
+ msg(hit?`Fly now at ${d} ft — finder shows fish at ${d} ft. Line the bobber up with a ${d} ft shadow and wait for it to swim under.`
+        :`Fly now at ${d} ft — finder shows no fish at ${d} ft, so no bite at this depth. Match a fish depth on the finder.`)};
 // Carter Lake and KOA are dock lakes (Thomas): cast from a wooden dock.
 // Horsetooth, Lake John, and Delaney Butte keep the original shore-cast view.
 function isDockLake(){return $('ss104-lakeSel').value==='Carter Lake'||$('ss104-lakeSel').value==='KOA'}
@@ -453,14 +463,19 @@ function puffSmoke(big=true){let n=big?26:14;
    vx:(Math.random()-.62)*.0016,vy:-(.0026+Math.random()*.0022),
    r:.035+Math.random()*.05,life:1,delay,spin:Math.random()*6.28})}}
 $('ss104-castBtn').onclick=()=>{casts++;state='casting';retrieving=false;biteFish=null;castStart=performance.now();ind.visible=true;ind.sink=0;ind.slide=0;drag=0;lineBendShown=0;mendAt=0;twitchAt=0;twitchPulses=[];twitches=0;mends=0;spooked=false;rodBend=.25;
- ind.x=.50;ind.y=.53;ensureShadows();msg('Cast far… it lands past the shadows. Then hold Retrieve and let go when the bobber lines up with a shadow lane.');beep(520,.08,'triangle',.04);setButtons();
+ ind.x=.50;ind.y=.53;ensureShadows();let _pool=[...DEPTHS].sort(()=>Math.random()-.5);fishShadow.forEach((f,i)=>{f.depthFt=_pool[i%_pool.length];f.wrongPassAt=0});newOuting();stats();msg('Cast far… check the finder: fish at '+biting.join('/')+' ft, your fly at '+flyDepth()+' ft'+(biting.includes(flyDepth())?' ✓ match.':' — change Depth to match or no bite.')+' Hold Retrieve into a matching shadow lane.');beep(520,.08,'triangle',.04);setButtons();
  setTimeout(()=>{if(state!=='casting')return;state='waiting';addRipple(ind.x,ind.y,true);plop();
   if(holdPointer!==null||holdKey){startRetrieve()}
   else msg('Bobber is far out. Hold Retrieve to pull it toward you, let go to stop in line with a fish shadow, then wait for it to swim under the bobber.');
   setButtons()},950)};
 function ensureShadows(){let lanes=[.59,.65,.71,.77,.83];
+ // Fish cruise at different depths (Thomas): each shadow carries a depthFt
+ // from the depth choices, shown on the shadow and the depth finder.
+ // A bite only happens when fly depth exactly matches that fish's depth.
+ let pool=[...DEPTHS].sort(()=>Math.random()-.5);
  while(fishShadow.length<5){let i=fishShadow.length,dir=i%2? -1:1;
-  fishShadow.push({x:dir>0?.08+Math.random()*.25:.92-Math.random()*.25,y:lanes[i%lanes.length],v:dir*(.00045+Math.random()*.00035),s:1+Math.random()*.45,lane:lanes[i%lanes.length]})}}
+  fishShadow.push({x:dir>0?.08+Math.random()*.25:.92-Math.random()*.25,y:lanes[i%lanes.length],v:dir*(.00045+Math.random()*.00035),s:1+Math.random()*.45,lane:lanes[i%lanes.length],depthFt:pool[i%pool.length],wrongPassAt:0})}
+ fishShadow.forEach((f,i)=>{if(!f.depthFt)f.depthFt=pool[i%pool.length]})}
 function startRetrieve(){if(retrieving)return;retrieving=true;lastRetrieveTick=performance.now();lastWake=0;
  msg('Retrieving… keep holding to pull the bobber toward you. Let go to stop in a shadow lane.');beep(480,.08,'triangle',.05);setButtons()}
 function stopRetrieve(announce=true){if(!retrieving)return;retrieving=false;
@@ -496,11 +511,11 @@ $('ss104-twitchBtn').onclick=()=>{if(state==='idle'){msg('Cast far first. After 
  if(state==='casting'){twitches++;msg('Twitch ready — fly will pulse when the bobber lands.');return}
  if(state==='take'){msg('That shadow is under the bobber — set the hook!');return}
  twitches++;twitchPulse();addRipple(ind.x,ind.y,true);ensureShadows();
- let near=fishShadow.reduce((a,f)=>Math.abs(f.y-ind.y)+Math.abs(f.x-ind.x)<Math.abs(a.y-ind.y)+Math.abs(a.x-ind.x)?f:a,fishShadow[0]);
+ let _cand=fishShadow.filter(f=>depthMatch(f));let _pool2=_cand.length?_cand:fishShadow;let near=_pool2.reduce((a,f)=>Math.abs(f.y-ind.y)+Math.abs(f.x-ind.x)<Math.abs(a.y-ind.y)+Math.abs(a.x-ind.x)?f:a,_pool2[0]);
  if(near){near.y+=(ind.y-near.y)*.55;near.lane=near.y;near.v=(ind.x>=near.x?1:-1)*Math.max(Math.abs(near.v)*1.6,.00115);
   near.reactUntil=performance.now()+1400} // shadow visibly turns, speeds up, flashes amber
  if(fly.id==='chironomid'&&twitches>3){spooked=true;msg('Easy — too many twitches can spook a chironomid fish. Hold still now.')}
- else msg('Fly twitched. Nearest shadow turns toward the bobber — keep it in that lane.');
+ else msg(depthMatch(near)?`Fly twitched. The ${near.depthFt} ft shadow turns toward the bobber — your fly matches at ${flyDepth()} ft. Keep it in that lane.`:`Fly twitched, but that fish is at ${near?near.depthFt:'?'} ft and your fly is at ${flyDepth()} ft — no bite until depths match. Change Depth.`);
  beep(660,.09,'triangle',.07);setTimeout(()=>beep(880,.08,'triangle',.05),70);setButtons()};
 $('ss104-whistleBtn').onclick=()=>{if(whistles<=0){puffSmoke(false);msg('No whistles left this outing. Change depth or fly.');return}
  if(state!=='waiting'){puffSmoke(false);msg('Cast first, then whistle — no whistle used.');return}
@@ -509,8 +524,8 @@ $('ss104-whistleBtn').onclick=()=>{if(whistles<=0){puffSmoke(false);msg('No whis
  // swimming straight under it for an almost immediate bite (~0.7s). Retrieve stops so the lane holds.
  retrieving=false;spooked=false;ensureShadows();
  let near=fishShadow.reduce((a,f)=>Math.abs(f.x-ind.x)+Math.abs(f.y-ind.y)<Math.abs(a.x-ind.x)+Math.abs(a.y-ind.y)?f:a,fishShadow[0]);
- let side=near.x<=ind.x?-1:1;near.x=Math.max(.06,Math.min(.94,ind.x+side*.16));near.y=ind.y;near.lane=ind.y;near.v=-side*.0016;
- addRipple(near.x,near.y);msg('Whistle… fish is in your lane and swimming under the bobber. Get ready — set the hook when it goes down!');stats();setButtons()};
+ let side=near.x<=ind.x?-1:1;near.x=Math.max(.06,Math.min(.94,ind.x+side*.16));near.y=ind.y;near.lane=ind.y;near.v=-side*.0016;near.depthFt=flyDepth();newOuting();stats();
+ addRipple(near.x,near.y);msg('Whistle… fish rises to your fly at '+flyDepth()+' ft, in your lane, swimming under the bobber. Get ready — set the hook when it goes down!');stats();setButtons()};
 function endCast(text,whyText){state='idle';retrieving=false;biteFish=null;ind.visible=false;rodBend=0;drag=0;lineBendShown=0;msg(text);why(whyText);setButtons()}
 $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast far first, retrieve into a shadow lane, and set when the fish swims under the bobber.');buzz(25);return}
  if(state==='casting'){streak=0;buzz([40,40,40]);endCast('Set in mid-cast — rig pulled back. Cast far again.','Let the bobber land far, retrieve it into a shadow lane, then set on the bite.');return}
@@ -565,7 +580,7 @@ $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast
  for(let f of pool){if((roll-=f[1])<0){pick=f;break}}
  let species=pick[0];
  let inches=(pick[2]+Math.random()*(pick[3]-pick[2])+(+$('ss104-depth').value>=10?.7:0)).toFixed(1),d=$('ss104-depth').value;
- let whyText=`${grade} in ${Math.round(ms)} ms. Fish were feeding near ${biting.join(' and ')} ft; your ${fly.name} at ${d} ft ${drag>.45?'was dragging, so mend sooner next cast':'stayed in the zone'}. The shadow swam under the bobber in its lane.`;
+ let whyText=`${grade} in ${Math.round(ms)} ms. That fish was at ${d} ft and your ${fly.name} matched it at ${d} ft — correct depth gets the bite. ${drag>.45?'Line was dragging, so mend sooner next cast.':'Line stayed in the zone.'} The shadow swam under the bobber in its lane.`;
  if(isTrophy)whyText='Trophy fish! '+whyText;
  let pb=JSON.parse(storeGet('ss-pb')||'null');if(!pb||+inches>pb.inches)storeSet('ss-pb',JSON.stringify({species,inches,fly:fly.name,depth:d,trophy:isTrophy}));
  $('ss104-fishCard').classList.toggle('trophy',isTrophy);
@@ -575,7 +590,7 @@ $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast
  $('ss104-fishWhy').textContent=whyText;state='idle';ind.visible=false;setButtons();why(whyText);
  if(isTrophy){buzz([90,50,90,50,160]);beep(880,.18,'triangle',.09);setTimeout(()=>beep(1174,.22,'triangle',.09),140)}
  msg(isTrophy?'🏆 TROPHY landed! One more cast?':'Fish on and landed. One more cast?');setTimeout(()=>$('ss104-fishDialog').showModal(),650)};
-$('ss104-finishBtn').onclick=()=>{if(!casts){msg('Cast far first, then Finish outing when you are done.');return}state='idle';retrieving=false;ind.visible=false;drag=0;lineBendShown=0;let doneCasts=casts,doneLanded=landed,doneDepths=biting.join(' and ');syncProductionHooks();document.dispatchEvent(new Event('stillwater:unranked-finished'));casts=0;landed=0;fastest=null;streak=0;whistles=5;newOuting();msg(`Outing done: ${doneLanded} landed in ${doneCasts} casts. Fish were at ${doneDepths} ft. Personal best, high scores and Dock Talk are below. Cast again anytime — unlimited.`);why('Pattern: cast far, hold Retrieve to bring it slowly into a shadow lane, let go in line, twitch once to draw the fish, and set when it swims under the bobber.');setButtons()};
+$('ss104-finishBtn').onclick=()=>{if(!casts){msg('Cast far first, then Finish outing when you are done.');return}state='idle';retrieving=false;ind.visible=false;drag=0;lineBendShown=0;let doneCasts=casts,doneLanded=landed,doneDepths=biting.join(' and ');syncProductionHooks();document.dispatchEvent(new Event('stillwater:unranked-finished'));casts=0;landed=0;fastest=null;streak=0;whistles=5;newOuting();msg(`Outing done: ${doneLanded} landed in ${doneCasts} casts. Finder fish were at ${doneDepths} ft — matching fly depth got the bites. Personal best, high scores and Dock Talk are below. Cast again anytime — unlimited.`);why('Pattern: cast far, hold Retrieve to bring it slowly into a shadow lane, let go in line, twitch once to draw the fish, and set when it swims under the bobber.');setButtons()};
 $('ss104-closeBtn').onclick=()=>$('ss104-fishDialog').close();
 $('ss104-shareBtn').onclick=async()=>{let text=$('ss104-fishTitle').textContent+' — '+$('ss104-fishMeta').textContent+' · Stillwater Strike, Trout Tricks';
  try{if(navigator.share)await navigator.share({title:'Stillwater Strike',text,url:location.href});else{await navigator.clipboard.writeText(text+' '+location.href);$('ss104-shareBtn').textContent='Copied!'}}catch(e){}};
@@ -637,6 +652,21 @@ function drawDock(W,H,t){if(!isDockLake())return;
  ctx.strokeStyle='#083f49';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(.874*W,.884*H,.022*W,.007*H,0,0,7);ctx.stroke();
  ctx.strokeStyle='#c9a86a';ctx.lineWidth=4;
  [.030,.021,.013].forEach(r=>{ctx.beginPath();ctx.ellipse(.792*W,.945*H,r*W,r*H*.42,0,0,7);ctx.stroke()})}
+function drawFinder(W,H){let x=W*.865,y=H*.515,w=W*.125,h=H*.30;ctx.save();
+ ctx.fillStyle='rgba(4,32,43,.82)';ctx.strokeStyle='rgba(125,211,252,.55)';ctx.lineWidth=2;
+ ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,14);else ctx.rect(x,y,w,h);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#7dd3fc';ctx.font='900 19px system-ui';ctx.textAlign='center';ctx.fillText('📡 FINDER',x+w/2,y+26);
+ let top=y+42,bot=y+h-20;
+ DEPTHS.forEach((d,i)=>{let ry=top+(bot-top)*(i/(DEPTHS.length-1));
+  ctx.strokeStyle=d===flyDepth()?'rgba(245,158,11,.95)':'rgba(255,255,255,.18)';ctx.lineWidth=d===flyDepth()?3:1.5;
+  ctx.beginPath();ctx.moveTo(x+8,ry);ctx.lineTo(x+w-8,ry);ctx.stroke();
+  ctx.fillStyle=d===flyDepth()?'#fbbf24':'rgba(255,255,255,.75)';ctx.font='800 17px system-ui';ctx.textAlign='left';
+  ctx.fillText(d+'ft',x+10,ry-4);
+  fishShadow.filter(f=>f.depthFt===d).forEach(f=>{ctx.fillStyle=d===flyDepth()?'#34d399':'#e2e8f0';
+   ctx.beginPath();ctx.ellipse(x+w*.62,ry-6,13,5,0,0,7);ctx.fill();
+   ctx.beginPath();ctx.moveTo(x+w*.62-13,ry-6);ctx.lineTo(x+w*.62-22,ry-12);ctx.lineTo(x+w*.62-22,ry);ctx.closePath();ctx.fill()})});
+ ctx.fillStyle='#fbbf24';ctx.font='900 16px system-ui';ctx.textAlign='center';
+ ctx.fillText('FLY '+flyDepth()+'ft',x+w/2,y+h-4);ctx.restore()}
 function draw(now){let W=cv.width,H=cv.height,t=(now-t0)/1000;ctx.clearRect(0,0,W,H);
  let sky=ctx.createLinearGradient(0,0,0,H*.48);sky.addColorStop(0,'#8fd0e8');sky.addColorStop(.7,'#dff3f7');sky.addColorStop(1,'#fff1cf');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.5);
  ctx.fillStyle='rgba(255,214,120,.9)';ctx.beginPath();ctx.arc(W*.82,H*.13,42,0,7);ctx.fill();
@@ -674,7 +704,13 @@ function draw(now){let W=cv.width,H=cv.height,t=(now-t0)/1000;ctx.clearRect(0,0,
   ctx.fillStyle='rgba(4,28,38,.58)';ctx.beginPath();ctx.ellipse(0,0,72,19,0,0,7);ctx.fill();
   ctx.beginPath();ctx.moveTo(-64,0);ctx.lineTo(-102,-26);ctx.lineTo(-94,0);ctx.lineTo(-102,26);ctx.closePath();ctx.fill();
   ctx.beginPath();ctx.moveTo(-8,-15);ctx.lineTo(18,-30);ctx.lineTo(28,-12);ctx.closePath();ctx.fill();
-  ctx.fillStyle='rgba(255,255,255,.16)';ctx.beginPath();ctx.ellipse(18,-6,34,6,-.08,0,7);ctx.fill();ctx.restore()});
+  ctx.fillStyle='rgba(255,255,255,.16)';ctx.beginPath();ctx.ellipse(18,-6,34,6,-.08,0,7);ctx.fill();ctx.restore();
+   if(f.depthFt){ctx.save();ctx.font='900 21px system-ui';ctx.textAlign='center';
+    let lab=f.depthFt+' ft'+(depthMatch(f)?' ✓':''),lw=ctx.measureText(lab).width+18;
+    ctx.fillStyle=depthMatch(f)?'rgba(6,95,70,.88)':'rgba(8,35,45,.78)';
+    ctx.beginPath();if(ctx.roundRect)ctx.roundRect(f.x*W-lw/2,f.y*H-58,lw,30,15);else ctx.rect(f.x*W-lw/2,f.y*H-58,lw,30);ctx.fill();
+    ctx.fillStyle='#fff';ctx.fillText(lab,f.x*W,f.y*H-36);ctx.restore()}});
+  drawFinder(W,H);
  rises=rises.filter(r=>r.life>0);rises.forEach(r=>{r.life-=.008;ctx.strokeStyle=`rgba(255,255,255,${r.life*.7})`;ctx.lineWidth=2;
   ctx.beginPath();ctx.ellipse(r.x*W,r.y*H,(1-r.life)*44+8,(1-r.life)*13+3,0,0,7);ctx.stroke()});
  ripples=ripples.filter(r=>r.a>0);ripples.forEach(r=>{r.r+=r.big?.0016:.001;r.a-=.008;ctx.strokeStyle=`rgba(255,255,255,${r.a})`;ctx.lineWidth=2;
@@ -772,9 +808,12 @@ function gameTick(){let now=performance.now();let dt=Math.min(.25,(now-lastRetri
   if(retrieving)drag=Math.max(0,drag-dt*.03);
   else drag=Math.min(1,drag+dt*($('ss104-water').value==='chop'?.065:.042));
   if(Math.random()<($('ss104-water').value==='chop'?.035:.004))addRipple(ind.x+(Math.random()-.5)*.05,ind.y+(Math.random()-.5)*.03);
-  let under=fishShadow.find(f=>Math.abs(f.x-ind.x)<.075&&Math.abs(f.y-ind.y)<.038);
-  if(under&&!spooked){state='take';biteFish=under;takeAt=now;takeType='shadow under bobber';retrieving=false;
-   msg('Fish under the bobber — it goes down. SET THE HOOK!');buzz(55);plop();addRipple(ind.x,ind.y,true);setButtons()}}
+   let under=fishShadow.find(f=>Math.abs(f.x-ind.x)<.075&&Math.abs(f.y-ind.y)<.038);
+   if(under&&!spooked&&depthMatch(under)){state='take';biteFish=under;takeAt=now;takeType='shadow under bobber';retrieving=false;
+    msg(`Fish at ${under.depthFt} ft under the bobber — fly matches. It goes down. SET THE HOOK!`);buzz(55);plop();addRipple(ind.x,ind.y,true);setButtons()}
+   else if(under&&!spooked&&now-(under.wrongPassAt||0)>3500){under.wrongPassAt=now;
+    msg(`That fish swam under at ${under.depthFt} ft — your fly is at ${flyDepth()} ft. Wrong depth, no bite. Change Depth to ${under.depthFt} ft or line up a ${flyDepth()} ft shadow.`);
+    addRipple(ind.x,ind.y);beep(220,.12,'sine',.05)}}
  if(state==='take'&&now-takeAt>1900){streak=0;endCast('Missed it. That shadow ate under the bobber.','Let go of Retrieve in the shadow lane, then lift as soon as the fish swims under and the bobber goes down.')}}
 setInterval(gameTick,50);
 requestAnimationFrame(draw);stats();setButtons();
