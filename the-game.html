@@ -256,6 +256,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <li><strong>Fly rules that matter:</strong> Walleye only hit leeches. Northern pike at Eleven Mile and Spinney only hit leeches and chironomids. Kokanee are rare at Carter Lake. Fish sizes now match the species, so panfish no longer show up at trout size.</li>
 <li><strong>Docks and shoreline:</strong> Carter Lake and KOA are fished from a wooden dock in the foreground — rod, line, cast, bucket, rope, and dock sign included. Horsetooth, Lake John, and Delaney Butte stay shore-cast.</li>
 <li><strong>Glass water and chop:</strong> Glass is the new default, with a smooth mountain reflection and a bobber that barely sways. Light ripple rocks and tilts the bobber much more. Rising fish, ripples, and big readable fish shadows keep the water alive.</li>
+<li><strong>Change lake or fly, recast:</strong> If you change lakes or switch flies after casting, that cast is reeled in and you have to cast far again with the new setup. Depth is different — you can still change Depth mid-cast to match a fish on the finder.</li>
 <li><strong>Mend and Twitch:</strong> Both buttons are always tappable. After the cast, the fishing line slowly bows and bends with drag; tap Mend and watch it straighten without pulling the bobber out of its lane. Twitch is now unmistakable — amber pulse rings, a bobber hop, splash, buzz, and the nearest shadow flashes and turns toward the fly. Over-twitching a chironomid can still spook fish.</li>
 <li><strong>Fish whistle:</strong> Five whistles per outing. A whistle brings a fish to your fly depth, right in the bobber’s lane, for an almost immediate bite, with a puff of smoke drifting up from the fisherman at the bottom of the screen.</li>
 <li><strong>Fish cards and feedback:</strong> Landed fish show species, size, lake, fly, depth, hook-set grade, reaction time, and why that cast worked. Share the fish, chase streaks, and beat your personal best. Sound and phone vibration are included where supported.</li>
@@ -392,7 +393,7 @@ const FLIES=[
 const DEPTHS=[4,6,8,10,12,14];
 let fly=FLIES[1], biting=[8,12], state='idle', t0=performance.now();
 let casts=0,landed=0,fastest=null,streak=0,whistles=5,sound=true;
-let castStart=0,biteAt=0,takeAt=0,takeType='',drag=0,lineBendShown=0,mendAt=0,twitchAt=0,twitches=0,mends=0,spooked=false,rodBend=0,splash=[],ripples=[],twitchPulses=[],fishShadow=[],rises=[],smoke=[]; // drag = line bow 0..1; lineBendShown eases toward it so Mend visibly straightens
+let castStart=0,castToken=0,biteAt=0,takeAt=0,takeType='',drag=0,lineBendShown=0,mendAt=0,twitchAt=0,twitches=0,mends=0,spooked=false,rodBend=0,splash=[],ripples=[],twitchPulses=[],fishShadow=[],rises=[],smoke=[]; // drag = line bow 0..1; lineBendShown eases toward it so Mend visibly straightens
 let ind={x:.50,y:.53,visible:false,sink:0,slide:0}; // cast lands far; retrieve pulls it down into a shadow lane
 let retrieving=false,holdPointer=null,holdKey=false,lastFrame=performance.now(),lastRetrieveTick=performance.now(),lastWake=0,biteFish=null;
 function storeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -403,12 +404,21 @@ function plop(){beep(180,.18,'sine',.12);setTimeout(()=>beep(90,.22,'sine',.08),
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function msg(s){$('ss104-msg').textContent=s}
 function why(s){$('ss104-why').innerHTML='<strong>Why that worked:</strong> '+s}
+// Changing lake or fly mid-cast invalidates the cast (Thomas): reel in and recast.
+// Depth is the exception — it can still be changed mid-cast to match the finder.
+function invalidateCast(changeLabel){
+ if(state!=='casting'&&state!=='waiting'&&state!=='take')return false;
+ castToken++;state='idle';retrieving=false;holdPointer=null;holdKey=false;biteFish=null;
+ ind.visible=false;ind.sink=0;ind.slide=0;rodBend=0;drag=0;lineBendShown=0;spooked=false;twitches=0;mends=0;
+ msg(changeLabel+' — that cast is reeled in. Cast far again with the new setup, hold Retrieve into a shadow lane, and match your fly depth to a fish.');
+ why('Changing lake or fly means a fresh cast, just like re-rigging on the water. Depth can still be changed mid-cast to match the depth finder.');
+ setButtons();return true}
 function syncProductionHooks(){let c=document.getElementById('ss-casts'),l=document.getElementById('ss-catches'),b=document.getElementById('ss-best');if(c)c.textContent=casts;if(l)l.textContent=landed;if(b)b.textContent=fastest?Math.round(fastest)+' ms':'none yet';document.dispatchEvent(new Event('stillwater:unranked-state'))}
 function stats(){syncProductionHooks();$('ss104-casts').textContent=casts;$('ss104-landed').textContent=landed;$('ss104-fastest').textContent=fastest?Math.round(fastest)+' ms':'—';$('ss104-streak').textContent=streak;
  $('ss104-whistleBtn').textContent='🐟 Whistle ×'+whistles;updateFinder();
  let pb=null;try{pb=JSON.parse(storeGet('ss-pb')||'null')}catch(e){pb=null}let pbEl=$('pb');if(pbEl)pbEl.textContent=pb?`Personal best: ${pb.trophy?'🏆 Trophy ':''}${pb.species}, ${pb.inches}" on a ${pb.fly} at ${pb.depth} ft.`:'Personal best: none yet.'}
 FLIES.forEach(f=>{let b=document.createElement('button');b.type='button';b.className='ss104-chip';b.textContent=f.emoji+' '+(f.short||f.name);b.setAttribute('aria-label',f.name);b.title=f.note;b.setAttribute('aria-pressed',f===fly);
- b.onclick=()=>{fly=f;[...$('ss104-flies').children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');msg(f.name+': '+f.note+'. Cast when ready.')};$('ss104-flies').appendChild(b)});
+ b.onclick=()=>{let changed=fly!==f;fly=f;[...$('ss104-flies').children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');if(!(changed&&invalidateCast('Fly changed to '+f.name)))msg(f.name+': '+f.note+'. Cast when ready.')};$('ss104-flies').appendChild(b)});
 DEPTHS.forEach(d=>{let o=document.createElement('option');o.value=d;o.textContent=d+' ft';if(d===8)o.selected=true;$('ss104-depth').appendChild(o)});
 function flyDepth(){return +$('ss104-depth').value}
 function depthMatch(f){return f&&f.depthFt===flyDepth()}
@@ -430,6 +440,7 @@ function dockLabel(){return $('ss104-lakeSel').value==='KOA'?'KOA dock':'Carter 
 function rodTip(){return isDockLake()?{x:.735-rodBend*.02,y:.705-rodBend*.06}:{x:.84,y:.80}}
 $('ss104-lakeSel').onchange=()=>{let chop=$('ss104-water').value==='chop';
  $('ss104-cond').textContent=(chop?'〰️ Light ripple':'☀️ Glass calm')+(isDockLake()?' · '+dockLabel():' · watch shadows');
+ if(invalidateCast('Lake changed to '+$('ss104-lakeSel').value))return;
  if(state==='idle')msg(($('ss104-lakeSel').value==='Eleven Mile'||$('ss104-lakeSel').value==='Spinney')
   ?`${$('ss104-lakeSel').value} is trophy-only — every fish here is a trophy. Cast far, hold Retrieve into a shadow lane, let go, then set when it swims under the bobber.`
   :isDockLake()
@@ -467,9 +478,9 @@ $('ss104-castBtn').onclick=()=>{casts++;state='casting';retrieving=false;biteFis
  ind.x=.50;ind.y=.53;ensureShadows();let _pool=[...DEPTHS].sort(()=>Math.random()-.5);fishShadow.forEach((f,i)=>{f.depthFt=_pool[i%_pool.length];f.wrongPassAt=0});newOuting();
  // Schedule landing FIRST so no later UI error can strand the game in 'casting'
  // (that bug disabled Retrieve/Twitch/Mend/whistle-bite/line-bend: all need 'waiting').
- setTimeout(landCast,950);
+ let _tok=++castToken;setTimeout(()=>landCast(_tok),950);
  msg('Cast far… check the finder: fish at '+biting.join('/')+' ft, your fly at '+flyDepth()+' ft'+(biting.includes(flyDepth())?' ✓ match.':' — change Depth to match or no bite.')+' Hold Retrieve into a matching shadow lane.');beep(520,.08,'triangle',.04);setButtons()};
-function landCast(){if(state!=='casting')return;state='waiting';addRipple(ind.x,ind.y,true);plop();
+function landCast(tok){if(state!=='casting'||(tok!==undefined&&tok!==castToken))return;state='waiting';addRipple(ind.x,ind.y,true);plop();
   if(holdPointer!==null||holdKey){startRetrieve()}
   else msg('Bobber is far out. Hold Retrieve to pull it toward you, let go to stop in line with a fish shadow, then wait for it to swim under the bobber.');
   setButtons()}
