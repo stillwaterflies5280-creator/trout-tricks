@@ -115,7 +115,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <p class="ss-kicker">The Game</p>
 <h1>Stillwater Strike</h1>
 <p class="ss-intro">Choose a fly and depth, then cast as many times as you like. Ignore the ripples and bumps. Set the hook when the orange indicator goes under. Hit Finish when you’re done.</p>
-<details class="ss-release" id="ss-version"><summary>Version 100.03 · What’s new</summary><ul><li><strong>100.03:</strong> Choose a fly and depth. Fish flat water or chop, try a short cast and retrieve, and watch for false bumps.</li><li><strong>100.02:</strong> Home Screen install and offline fishing.</li></ul></details>
+<details class="ss-release" id="ss-version"><summary>Version 100.03 · What’s new</summary><ul><li><strong>100.03:</strong> Choose a fly and depth. Fish flat water or chop, try a long cast and retrieve, and watch for false bumps. When the bite is slow, try the fish whistle. You get five per outing.</li><li><strong>100.02:</strong> Home Screen install and offline fishing.</li></ul></details>
 <section class="ss-game" aria-label="Stillwater Strike fishing game">
 <div class="ss-playfield">
 <svg class="ss-lake" viewBox="0 0 540 294" role="img" aria-labelledby="ss-lake-title">
@@ -150,7 +150,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
       <option value="balanced">Balanced Leech</option><option value="micro">Micro Leech</option><option value="ronnie">Frank’s Red Hot Ronnie 2.0</option><option value="scud">Bling Scud</option>
     </select></label>
     <label for="ss-rig-depth">Depth <select id="ss-rig-depth"><option value="2">2 ft</option><option value="5" selected>5 ft</option><option value="8">8 ft</option></select></label>
-    <label for="ss-rig-length">Cast length <select id="ss-rig-length"><option value="standard">Standard cast</option><option value="short">Short cast + retrieve</option></select></label>
+    <label for="ss-rig-length">Cast length <select id="ss-rig-length"><option value="standard">Standard cast</option><option value="short">Long cast + retrieve</option></select></label>
   </div>
   <p id="ss-rig-note" class="ss-rig-note">Set your depth and fly. Land 3 fish to earn a fly change.</p>
   <p class="ss-rig-note"><a id="ss-rig-shop" href="/flies/balanced-leech.html" target="_blank" rel="noopener">See this fly in the Trout Tricks shop</a></p>
@@ -267,13 +267,11 @@ const el=id=>document.getElementById('ss-'+id), rig=el('rig'), fly=el('rig-fly')
 const controls={slow:el('retrieve-slow'),quick:el('retrieve-quick'),twitch:el('indicator-twitch'),whistle:el('fish-whistle')};
 const paths={balanced:'/flies/balanced-leech.html',micro:'/flies/micro-leech.html',ronnie:'/flies/franks-red-hot-ronnie-2-0.html',scud:'/flies/bling-scud.html'};
 const moves={slow:{dx:22},quick:{dx:33},twitch:{dx:9},whistle:{dx:0}};
-const fday=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'});
-const dayKey=()=>`ss-fish-whistle-v1-${fday.format(new Date())}`;
 const show=(id,yes)=>el(id).toggleAttribute('hidden',!yes);
 const text=(id,s)=>{const n=el(id);if(n.textContent!==String(s))n.textContent=s;};
 const now=()=>performance.now(), random=(min,max)=>min+Math.random()*(max-min);
 let current='ready', jobs=[], generation=0, next=0, toggles=0, strips=0, whistled=false, budget=5, moveMode='', gesture=0, travel=0, bump=false, puff=false, water='', short=false, note='', onMove=null;
-let remaining=3, lastFly=null, lastSwapAt=0, landed=0, localUsed=0, localDay='';
+let remaining=3, lastFly=null, lastSwapAt=0, landed=0, localUsed=0;
 function readRig(){return {fly:fly.value,depth:Number(depth.value),length:length.value};}
 function runAfter(fn,ms){const g=generation;jobs.push(setTimeout(()=>{if(g===generation)fn();},ms));}
 function cancel(){generation++;jobs.forEach(clearTimeout);jobs=[];}
@@ -291,7 +289,7 @@ function display(){
  const pause=!playing||now()<next;
  controls.slow.disabled=controls.quick.disabled=pause||strips>=3;
  controls.twitch.disabled=pause||toggles>=2;controls.whistle.disabled=pause||whistled||budget<=0;
- text('whistles-left',`${budget} ${budget===1?'whistle':'whistles'} left today`);
+ text('whistles-left',`${budget} ${budget===1?'whistle':'whistles'} left this outing`);
 }
 function falseCue(kind,ms,duration){
  runAfter(()=>{if(current!=='wait')return;if(kind==='bump'){bump=true;el('lake-title').textContent='The indicator bumped but stayed above water';}else{gesture=-2;el('lake-title').textContent='A ripple crossed the water; the indicator is still visible';}display();
@@ -315,17 +313,10 @@ function settle(count=landed){
  cancel();current='result';gesture=0;bump=false;puff=false;if(count>landed){remaining=Math.max(0,remaining-(count-landed));if(remaining===0&&landed-lastSwapAt<3)rig.open=true;}landed=count;display();
 }
 function reset(){
- cancel();current='ready';water='';short=false;gesture=0;travel=0;moveMode='';bump=false;puff=false;lastFly=null;lastSwapAt=0;landed=0;remaining=3;display();
+ cancel();current='ready';water='';short=false;gesture=0;travel=0;moveMode='';bump=false;puff=false;lastFly=null;lastSwapAt=0;landed=0;remaining=3;localUsed=0;budget=5;display();
 }
-function localAllowance(){
- const key=dayKey();if(localDay!==key){localDay=key;localUsed=0;try{localUsed=Math.min(5,Math.max(0,Number(localStorage.getItem(key))||0));}catch{}}
- return 5-localUsed;
-}
-function spendLocal(){
- if(localAllowance()<=0)return 0;
- localUsed++;try{for(const key of Object.keys(localStorage)){if(key.startsWith('ss-fish-whistle-v1-')&&key!==localDay)localStorage.removeItem(key);}localStorage.setItem(localDay,String(localUsed));}catch{}
- return 5-localUsed;
-}
+function localAllowance(){return 5-localUsed;}
+function spendLocal(){localUsed=Math.min(5,localUsed+1);return localAllowance();}
 function move(key){
  if(current!=='wait'||now()<next||!onMove)return;
  if(key==='whistle'){if(whistled||budget<=0)return;whistled=true;puff=true;budget--;}
@@ -377,8 +368,8 @@ function aimCue(){clearTimeout(cueTimer);cueTimer=setTimeout(()=>{if(phase!=='wa
 function localMove(move){
  if(phase!=='wait')return;
  const t=performance.now();
- if(move==='whistle'){tackle.synchronizeBudget(tackle.spendLocal());cueAt=Math.min(cueAt,t+880);}
- else{const amount=move==='slow'?240:move==='quick'?390:270;cueAt=Math.min(cueAt,Math.max(t+620,cueAt-amount));}
+ if(move==='whistle'){tackle.synchronizeBudget(tackle.spendLocal());cueAt=Math.min(cueAt,t+1600+Math.random()*330);}
+ else{const amount=move==='slow'?300:move==='quick'?480:380;cueAt=Math.min(cueAt,Math.max(t+920,cueAt-amount));}
  aimCue();
 }
 function cast(){
@@ -388,7 +379,7 @@ function cast(){
  sameWater=next===water?sameWater+1:1;water=next;
  const profiles={balanced:[5,'chop'],micro:[2,'flat'],ronnie:[8,'flat'],scud:[5,'flat']};const [ideal,condition]=profiles[rig.fly];
  const fit=(water===condition?220:0)+Math.max(0,310-110*Math.abs(ideal-rig.depth));
- cueAt=performance.now()+Math.max(1720,profile.cue+710+(rig.length==='short'?180:0)-fit);
+ cueAt=performance.now()+Math.max(2800,profile.cue+1860+(rig.length==='short'?180:0)-fit);
  hit=false;ripple=false;casts++;note='Watch the orange indicator.';phase='wait';
  tackle.begin({water,whistlesLeft:tackle.localAllowance(),onMove:localMove});render();aimCue();
 }
