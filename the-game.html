@@ -262,6 +262,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <details class="ss-release" id="ss-version"><summary>Version 100.04 · What’s new</summary>
 <p><strong>100.04 is the big lake update.</strong> Stillwater Strike now fishes like a real Colorado stillwater outing: pick the lake, read the shadows, work the bobber into their lane, and set the hook when a fish swims under it.</p>
 <ul>
+<li><strong>Hook timing in seconds:</strong> Fastest set, fish cards, and logged rounds now show seconds like 1.9s instead of milliseconds.</li>
 <li><strong>Bug fix:</strong> A missing personal-best element was throwing an error that stranded casts mid-air, which disabled Retrieve, Twitch, Mend, the whistle bite, and line bend. Fixed and hardened so a cast always lands; every button was audited.</li>
 <li><strong>Depth finder — correct depth or no bite:</strong> Trout and the other shallow fish cruise at 4–10 ft. Only walleye and lake trout live deep, at 12–14 ft — where a lake has both, both are deep together, and no other species goes below 10 ft. Every shadow is tagged with its depth, green ✓ when it matches your fly, and the 📡 depth finder on the right of the lake shows fish marks by depth with your fly depth highlighted. A fish swimming under the bobber only bites when your fly depth exactly matches that fish — wrong depth, it passes under with no bite and the game tells you what depth to change to. You can change Depth mid-cast. Twitch draws the nearest matching-depth fish; the whistle puts a fish at your fly depth in your lane for the almost-immediate bite — deep whistle bites are walleye or lake trout only. Fish shadows also cruise slower now, including the twitch-reacting fish.</li>
 <li><strong>New cast-and-retrieve loop:</strong> Cast far, past the cruising fish shadows. Push and hold <strong>Hold to Retrieve</strong> to bring the bobber toward you at one slow speed; let go and it stops right there. Line it up with a shadow’s lane, wait for that fish to swim under the bobber, and set the hook when it goes down. You can set the hook whenever you choose — early sets spook the fish.</li>
@@ -464,8 +465,8 @@ function invalidateCast(changeLabel){
  msg(changeLabel+' — that cast is reeled in. Cast far again with the new setup, hold Retrieve into a shadow lane, and match your fly depth to a fish.');
  why('Changing lake or fly means a fresh cast, just like re-rigging on the water. Depth can still be changed mid-cast to match the depth finder.');
  setButtons();return true}
-function syncProductionHooks(){let c=document.getElementById('ss-casts'),l=document.getElementById('ss-catches'),b=document.getElementById('ss-best');if(c)c.textContent=casts;if(l)l.textContent=landed;if(b)b.textContent=fastest?Math.round(fastest)+' ms':'none yet';document.dispatchEvent(new Event('stillwater:unranked-state'))}
-function stats(){syncProductionHooks();$('ss104-casts').textContent=casts;$('ss104-landed').textContent=landed;$('ss104-fastest').textContent=fastest?Math.round(fastest)+' ms':'—';$('ss104-streak').textContent=streak;
+function syncProductionHooks(){let c=document.getElementById('ss-casts'),l=document.getElementById('ss-catches'),b=document.getElementById('ss-best');if(c)c.textContent=casts;if(l)l.textContent=landed;if(b)b.textContent=fastest?(fastest/1000).toFixed(1)+'s':'none yet';document.dispatchEvent(new Event('stillwater:unranked-state'))}
+function stats(){syncProductionHooks();$('ss104-casts').textContent=casts;$('ss104-landed').textContent=landed;$('ss104-fastest').textContent=fastest?(fastest/1000).toFixed(1)+'s':'—';$('ss104-streak').textContent=streak;
  $('ss104-whistleBtn').textContent='🐟 Whistle ×'+whistles;updateFinder();
  let pb=null;try{pb=JSON.parse(storeGet('ss-pb')||'null')}catch(e){pb=null}let pbEl=$('pb');if(pbEl)pbEl.textContent=pb?`Personal best: ${pb.trophy?'🏆 Trophy ':''}${pb.species}, ${pb.inches}" on a ${pb.fly} at ${pb.depth} ft.`:'Personal best: none yet.'}
 FLIES.forEach(f=>{let b=document.createElement('button');b.type='button';b.className='ss104-chip';b.textContent=f.emoji+' '+(f.short||f.name);b.setAttribute('aria-label',f.name);b.title=f.note;b.setAttribute('aria-pressed',f===fly);
@@ -661,25 +662,25 @@ $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast
  let inchesNum=pick[2]+Math.random()*(pick[3]-pick[2])+(+$('ss104-depth').value>=10?.7:0);
  if(lakeName==='Carter Lake'&&pick[0]==='Rainbow trout')inchesNum=Math.min(16,inchesNum); // Carter rainbows run 14-16in and below (Thomas)
  let inches=inchesNum.toFixed(1),d=$('ss104-depth').value;
- let whyText=`${grade} in ${Math.round(ms)} ms. That fish was at ${d} ft and your ${fly.name} matched it at ${d} ft — correct depth gets the bite. ${drag>.45?'Line was dragging, so mend sooner next cast.':'Line stayed in the zone.'} The shadow swam under the bobber in its lane.`;
+ let whyText=`${grade} in ${(ms/1000).toFixed(1)}s. That fish was at ${d} ft and your ${fly.name} matched it at ${d} ft — correct depth gets the bite. ${drag>.45?'Line was dragging, so mend sooner next cast.':'Line stayed in the zone.'} The shadow swam under the bobber in its lane.`;
  if(isTrophy)whyText='Trophy fish! '+whyText;
  let pb=JSON.parse(storeGet('ss-pb')||'null');if(!pb||+inches>pb.inches)storeSet('ss-pb',JSON.stringify({species,inches,fly:fly.name,depth:d,trophy:isTrophy}));
  $('ss104-fishCard').classList.toggle('trophy',isTrophy);
  $('ss104-fishEmoji').textContent=isTrophy?'🏆🐟':'🐟';
  $('ss104-fishTitle').textContent=(isTrophy?'TROPHY ':'')+species+' · '+inches+'"';
- $('ss104-fishMeta').textContent=`${isTrophy?'🏆 Trophy catch · ':''}${$('ss104-lakeSel').value} · ${fly.name} · ${d} ft · ${grade} (${Math.round(ms)} ms)`;
+ $('ss104-fishMeta').textContent=`${isTrophy?'🏆 Trophy catch · ':''}${$('ss104-lakeSel').value} · ${fly.name} · ${d} ft · ${grade} (${(ms/1000).toFixed(1)}s)`;
  $('ss104-fishWhy').textContent=whyText;state='idle';ind.visible=false;setButtons();why(whyText);
  if(isTrophy){buzz([90,50,90,50,160]);beep(880,.18,'triangle',.09);setTimeout(()=>beep(1174,.22,'triangle',.09),140)}
  msg(isTrophy?'🏆 TROPHY landed! One more cast?':'Fish on and landed. One more cast?');setTimeout(()=>{let d=$('ss104-fishDialog');if(d&&!d.open)try{d.showModal()}catch(e){}},650)};
 let pendingRound=null;
 function savedRounds(){try{let r=JSON.parse(storeGet('ss-rounds-v1')||'[]');return Array.isArray(r)?r:[]}catch(e){return[]}}
 function escHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderRecentRounds(){let ul=$('ss104-logRecent');if(!ul)return;let rounds=savedRounds().slice(0,5);ul.innerHTML=rounds.length?rounds.map(r=>`<li>${escHtml(r.name)}: ${r.landed} landed in ${r.casts} casts${r.fastest?`, fastest ${r.fastest} ms`:''} · ${escHtml(r.lake)}</li>`).join(''):'<li>No rounds logged on this browser yet.</li>'}
+function renderRecentRounds(){let ul=$('ss104-logRecent');if(!ul)return;let rounds=savedRounds().slice(0,5);ul.innerHTML=rounds.length?rounds.map(r=>`<li>${escHtml(r.name)}: ${r.landed} landed in ${r.casts} casts${r.fastest?`, fastest ${(r.fastest/1000).toFixed(1)}s`:''} · ${escHtml(r.lake)}</li>`).join(''):'<li>No rounds logged on this browser yet.</li>'}
 function canPostRound(round){return Boolean(round.id&&round.landed>0&&round.casts<=10000&&Number.isSafeInteger(round.fastest)&&round.fastest>=1&&round.fastest<=1700&&navigator.onLine&&window.stillwaterPublishLakeRound&&window.stillwaterLakeScoresAvailable?.())}
 function openLogRound(round){
  pendingRound={...round,id:globalThis.crypto?.randomUUID?.()};
  const publicOption=canPostRound(pendingRound),d=$('ss104-logDialog');
- $('ss104-logSummary').textContent=`${round.landed} landed in ${round.casts} ${round.casts===1?'cast':'casts'} at ${round.lake}${round.fastest!==null?` · fastest hook set ${round.fastest} ms`:''}.`;
+ $('ss104-logSummary').textContent=`${round.landed} landed in ${round.casts} ${round.casts===1?'cast':'casts'} at ${round.lake}${round.fastest!==null?` · fastest hook set ${(round.fastest/1000).toFixed(1)}s`:''}.`;
  $('ss104-logName').value=storeGet('ss-score-name-v1')||document.getElementById('ss-score-name')?.value||'';
  $('ss104-logBtn').disabled=false;$('ss104-logBtn').textContent=publicOption?'Log to High Scores':'Save round';
  $('ss104-logLocalBtn').disabled=false;$('ss104-logLocalBtn').hidden=!publicOption;
@@ -706,7 +707,7 @@ async function logLakeRound(wantsPublic){
  note.textContent='Saved on this device. Checking before posting to High Scores…';
  try{
   await window.stillwaterPublishLakeRound({round:round.id,name,casts:round.casts,catches:round.landed,fastest:round.fastest,archiveNotice:true},$('ss104-logDialog'));
-  finish(`Logged to High Scores as ${name}: ${round.landed} landed, fastest hook set ${round.fastest} ms. Top results appear on the board.`);
+  finish(`Logged to High Scores as ${name}: ${round.landed} landed, fastest hook set ${(round.fastest/1000).toFixed(1)}s. Top results appear on the board.`);
  }catch(e){note.textContent=`Saved on this device. ${e.message||'Could not post to High Scores.'}`;button.disabled=false;$('ss104-logLocalBtn').disabled=false;}
  finally{round.posting=false;$('ss104-logSkipBtn').disabled=false;input.disabled=false;}
 }
@@ -1076,8 +1077,8 @@ const after=(fn,ms)=>timers.push(window.setTimeout(fn,ms));
 function clear(){timers.forEach(window.clearTimeout);timers=[];clearTimeout(cueTimer);}
 function show(id,on){el(id).toggleAttribute('hidden',!on);}
 function put(id,text){const node=el(id);if(node.textContent!==String(text))node.textContent=text;}
-function render(){const dip=phase==='dip',done=phase==='finished';show('indicator',!dip&&!hit);show('ripple',ripple);show('dip',dip);show('fish',hit);el('ring').setAttribute('rx',dip||hit?'38':'25');put('lake-title',dip?'The indicator is under water':hit?'A trout broke the surface':ripple?'A ripple crossed the water; the indicator is still visible':'An orange fly fishing indicator floats on a mountain lake');put('casts',casts);put('catches',catches);put('best',best===null?'none yet':`${best} ms`);status.dataset.cue=String(dip);status.dataset.finished=String(done);put('note',note);put('round-best',done&&best!==null?`Fastest set: ${best} ms`:'');show('round-best',done&&best!==null);put('play',phase==='start'?'Cast':phase==='wait'||dip?'Set the hook':'Next cast');show('play',!done);show('finish',casts>0&&!done);show('reset',phase!=='start');put('reset',done?'Play again':'Reset game');document.dispatchEvent(new Event('stillwater:unranked-state'));}
-function end(which){clear();ripple=false;hit=which==='hit';phase='result';if(hit){const ms=Math.max(0,Math.round(performance.now()-tick));catches++;best=best===null?ms:Math.min(ms,best);note=`${wins[(casts-1)%wins.length]} ${ms} ms.`;}else{note=which==='quiet'?'No bite at this depth. Try another depth.':which==='early'?'Too early. The indicator was still up.':'Too slow. The indicator came back up.';}tackle.settle(catches);render();}
+function render(){const dip=phase==='dip',done=phase==='finished';show('indicator',!dip&&!hit);show('ripple',ripple);show('dip',dip);show('fish',hit);el('ring').setAttribute('rx',dip||hit?'38':'25');put('lake-title',dip?'The indicator is under water':hit?'A trout broke the surface':ripple?'A ripple crossed the water; the indicator is still visible':'An orange fly fishing indicator floats on a mountain lake');put('casts',casts);put('catches',catches);put('best',best===null?'none yet':`${(best/1000).toFixed(1)}s`);status.dataset.cue=String(dip);status.dataset.finished=String(done);put('note',note);put('round-best',done&&best!==null?`Fastest set: ${(best/1000).toFixed(1)}s`:'');show('round-best',done&&best!==null);put('play',phase==='start'?'Cast':phase==='wait'||dip?'Set the hook':'Next cast');show('play',!done);show('finish',casts>0&&!done);show('reset',phase!=='start');put('reset',done?'Play again':'Reset game');document.dispatchEvent(new Event('stillwater:unranked-state'));}
+function end(which){clear();ripple=false;hit=which==='hit';phase='result';if(hit){const ms=Math.max(0,Math.round(performance.now()-tick));catches++;best=best===null?ms:Math.min(ms,best);note=`${wins[(casts-1)%wins.length]} ${(ms/1000).toFixed(1)}s.`;}else{note=which==='quiet'?'No bite at this depth. Try another depth.':which==='early'?'Too early. The indicator was still up.':'Too slow. The indicator came back up.';}tackle.settle(catches);render();}
 function aimCue(){clearTimeout(cueTimer);cueTimer=setTimeout(()=>{if(phase!=='wait')return;if(dryCast){end('quiet');return;}ripple=false;phase='dip';tackle.bite();note='DIP! Set the hook.';tick=performance.now();render();after(()=>end('miss'),1400);},Math.max(0,cueAt-performance.now()));}
 function localMove(move){
  if(phase!=='wait')return;
