@@ -100,15 +100,22 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <script src="/js/stillwater-sdk.js?v=2" defer></script>
 <meta name="stillwater-api" content="https://stillwater-score-stage.trout-tricks-game-boards.workers.dev">
 <meta name="stillwater-turnstile" content="0x4AAAAAAG3UPCFyHw6xFCbk">
-<script src="/js/stillwater-boards-v8.js" defer></script>
+<script src="/js/stillwater-boards-v9.js" defer></script>
 <meta name="stillwater-counter" content="https://stillwater-round-counter.trout-tricks-game-boards.workers.dev/v1/finished-rounds">
+<style>
+.ss-release{margin:0 0 .7rem;color:#c8d7c9;font-size:.92rem}.ss-release summary{cursor:pointer;width:fit-content;min-height:32px;align-content:center;color:#f6cf92}.ss-release ul{margin:.2rem 0 .55rem;padding-inline-start:1.25rem}
+.ss-rig{margin:.65rem 0 .2rem;border:1px solid #526d5c;border-radius:8px;padding:0 .65rem;background:#14241c;color:#d7e2d4}.ss-rig summary{cursor:pointer;min-height:44px;align-content:center}.ss-rig summary b{color:#f6d696}.ss-rig a{font-size:.9rem}.ss-rig .ss-rig-note{margin:.3rem 0 .45rem;font-size:.91rem;color:#c9d9c9}.ss-rig-grid{min-width:0;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.75fr);gap:.35rem .6rem;margin:0 0 .55rem}.ss-rig-grid label{display:block;min-width:0;font-weight:600}.ss-rig-grid label:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.5rem}.ss-rig-grid select{display:block;min-width:0;width:100%;max-width:100%;min-height:44px;margin:.14rem 0;color:#fff0cb;background:#22372d;border:1px solid #658274;border-radius:6px;font:inherit;padding:.28rem .44rem}.ss-rig-grid label:last-child select{width:auto}.ss-rig-grid select:disabled{opacity:.66}
+.ss-water-label{margin:.25rem 0 0;color:#f4d99b;font-size:.93rem;font-weight:700}.ss-cast-tools{margin:.35rem 0 0;display:flex;flex-wrap:wrap;gap:.33rem}.ss-cast-tools button{font:inherit;font-size:.92rem;min-height:44px;color:#fff0c9;background:#22372d;border:1px solid #678173;border-radius:.5rem;padding:.35rem .58rem;cursor:pointer}.ss-cast-tools [hidden],.ss-cast-tools[hidden],.ss-water-label[hidden],.ss-rig[hidden]{display:none!important}.ss-cast-tools button:disabled{opacity:.56;cursor:default}.ss-cast-tools #ss-fish-whistle{border-style:dashed}.ss-cast-tools #ss-fish-whistle span{color:#ffdc93}.ss-cast-tools #ss-whistles-left{align-self:center;color:#c9d9c9;font-size:.83rem}.ss-lake #ss-marker-position{transition:transform .17s ease-out}.ss-lake[data-rig-move=slow] #ss-marker-position{transition-duration:.42s}.ss-lake[data-rig-move=quick] #ss-marker-position{transition-duration:.13s}
+@media(prefers-reduced-motion:reduce){.ss-lake #ss-marker-position{transition:none!important}}
+</style>
 </head>
 <body>
 <header><a class="logo" href="/">TROUT <span>TRICKS</span></a><a class="ss-shop" href="/#shop-browse">Shop</a></header>
 <main>
 <p class="ss-kicker">The Game</p>
 <h1>Stillwater Strike</h1>
-<p class="ss-intro">Cast as many times as you like. Ignore the ripples. Set the hook when the orange indicator goes under. Hit Finish when you’re done.</p>
+<p class="ss-intro">Choose a fly and depth, then cast as many times as you like. Ignore the ripples and bumps. Set the hook when the orange indicator goes under. Hit Finish when you’re done.</p>
+<details class="ss-release" id="ss-version"><summary>Version 100.03 · What’s new</summary><ul><li><strong>100.03:</strong> Choose a fly and depth. Fish flat water or chop, try a short cast and retrieve, and watch for false bumps.</li><li><strong>100.02:</strong> Home Screen install and offline fishing.</li></ul></details>
 <section class="ss-game" aria-label="Stillwater Strike fishing game">
 <div class="ss-playfield">
 <svg class="ss-lake" viewBox="0 0 540 294" role="img" aria-labelledby="ss-lake-title">
@@ -117,19 +124,40 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <path d="M0 0H540V294H0Z" fill="url(#ss-sky)"/><circle cx="422" cy="68" r="34" fill="#fff1c9"/>
 <path d="M0 120 59 75 103 98 164 37 228 91 296 49 389 118 464 78 540 105V174H0Z" fill="#79948b"/><path d="M0 140 61 107 128 124 172 83 245 135 326 88 397 132 474 101 540 127V168H0Z" fill="#4f746b"/><path d="M0 148Q127 135 258 148T540 147V294H0Z" fill="url(#ss-water)"/>
 <path d="M13 167h87m325 2h92M34 196h77m294 21h101M10 242h128m240 11h134M73 273h52m184 6h171" fill="none" stroke="#b4cbb3" opacity=".26" stroke-width="2" stroke-linecap="round"/>
+<path id="ss-water-chop" d="M13 173l11-3 14 4 10-3 22 4m36-7 8-2 13 3 15-2m252 17 17-4 19 3 19-4 23 4m-447 49 23-5 24 6 19-5 19 4m23 20 14-5 14 5 13-3 16 3m141-31 16-4 21 6 21-4 18 4m44 44 25-6 23 6 20-5 20 4" stroke="#bfd6c1" fill="none" stroke-width="2" stroke-linecap="round" opacity=".72" hidden/>
+<g id="ss-marker-position">
+<ellipse id="ss-v3-ripple" cx="270" cy="193" rx="54" ry="7" fill="none" stroke="#afc9af" stroke-width="2" opacity=".8" hidden/>
+<g id="ss-v3-puff" fill="#f6f2d0" opacity=".75" hidden><circle cx="291" cy="161" r="4"/><circle cx="301" cy="155" r="5"/><circle cx="313" cy="152" r="3"/><path d="M287 167q5-6 8-4" stroke="#f6f2d0" stroke-width="2" fill="none"/></g>
 <ellipse cx="270" cy="193" rx="59" ry="8" fill="none" stroke="#b6d2bb" opacity=".75" stroke-width="2" id="ss-ripple" hidden/>
 <ellipse cx="270" cy="193" rx="25" ry="5" fill="none" stroke="#d0dfc0" opacity=".82" id="ss-ring"/>
 <g id="ss-indicator"><path d="M257 189Q258 174 270 174T283 189Z" fill="#e77e49"/><path d="M260 184Q263 177 270 178" fill="none" stroke="#fff4bc" stroke-width="2" stroke-linecap="round"/><path d="M253 190h34" stroke="#193736" stroke-width="2"/></g>
 <g id="ss-dip" hidden><path d="M250 183 259 173M283 176l7 9M270 171v-9" stroke="#e9f6cc" stroke-width="3" stroke-linecap="round"/><ellipse cx="270" cy="200" rx="13" ry="4" fill="#c76340" opacity=".38"/></g>
+</g>
 <g id="ss-fish" transform="translate(270 155) rotate(-30)" hidden><path d="M-46 0-66-14l4 14-4 14 20-14c20-18 50-20 74-2-18 18-51 18-74 2z" fill="#aec48c" stroke="#274d40" stroke-width="2"/><path d="M-45 1Q-7 6 24-1" stroke="#d57b76" stroke-width="4" fill="none"/><circle cx="19" cy="-4" r="2.3" fill="#142a2b"/><path d="m-27-9 5 1m4-3 4 2m6-3 3 2m-5 3 5 1m6-6 4 2" stroke="#405647" stroke-width="2" fill="none" stroke-linecap="round"/></g>
 <path d="M0 294v-37l15 10-2-27 16 41 13-16-2 29zm540 0v-45l-16 24 1-21-17 31-8-12 3 23z" fill="#203d33"/>
 </svg>
+<p id="ss-water-label" class="ss-water-label" hidden>Water: flat</p>
 <div class="ss-score"><span><strong id="ss-casts">0</strong> casts</span><span><strong id="ss-catches">0</strong> landed</span><span>Fastest set: <strong id="ss-best">none yet</strong></span></div>
 <p class="ss-status" id="ss-status" aria-live="polite" aria-atomic="true"><span id="ss-note">Getting the game ready.</span> <strong class="ss-round-best" id="ss-round-best" hidden></strong></p>
 <div class="ss-actions"><button type="button" id="ss-play" disabled>Cast</button><button type="button" id="ss-finish" hidden>Finish</button><button type="button" id="ss-reset" hidden>Reset game</button></div>
+<div class="ss-cast-tools" id="ss-cast-tools" hidden aria-label="Move your fly">
+  <button type="button" id="ss-retrieve-slow" hidden>Slow retrieve</button><button type="button" id="ss-retrieve-quick" hidden>Quick retrieve</button><button type="button" id="ss-indicator-twitch">Twitch</button><button type="button" id="ss-fish-whistle"><span aria-hidden="true">♪</span> Fish whistle</button><span id="ss-whistles-left"></span>
+</div>
+<details class="ss-rig" id="ss-rig" hidden open>
+  <summary>Rig: <b id="ss-rig-setup">Balanced Leech · 5 ft</b></summary>
+  <div class="ss-rig-grid">
+    <label for="ss-rig-fly">Fly <select id="ss-rig-fly" aria-describedby="ss-rig-note">
+      <option value="balanced">Balanced Leech</option><option value="micro">Micro Leech</option><option value="ronnie">Frank’s Red Hot Ronnie 2.0</option><option value="scud">Bling Scud</option>
+    </select></label>
+    <label for="ss-rig-depth">Depth <select id="ss-rig-depth"><option value="2">2 ft</option><option value="5" selected>5 ft</option><option value="8">8 ft</option></select></label>
+    <label for="ss-rig-length">Cast length <select id="ss-rig-length"><option value="standard">Standard cast</option><option value="short">Short cast + retrieve</option></select></label>
+  </div>
+  <p id="ss-rig-note" class="ss-rig-note">Set your depth and fly. Land 3 fish to earn a fly change.</p>
+  <p class="ss-rig-note"><a id="ss-rig-shop" href="/flies/balanced-leech.html" target="_blank" rel="noopener">See this fly in the Trout Tricks shop</a></p>
+</details>
 <div class="ss-entry" id="ss-entry" hidden><label for="ss-score-name">Nickname or handle</label><div class="ss-entry-row"><input id="ss-score-name" autocomplete="off" maxlength="24" aria-describedby="ss-outing-note"><button type="button" id="ss-log">Log score</button></div><p id="ss-outing-note">If this score makes a final monthly top 10, your nickname, short player tag and score can stay in Past months unless you ask us to remove it.</p></div><p id="ss-mode-note" hidden class="ss-hint">Play unranked. No internet connection is needed after loading the page.</p>
 <noscript><p>Turn on JavaScript to play Stillwater Strike.</p></noscript>
-<p class="ss-hint">Tap the button or focus it and use Space or Enter. A ripple is a decoy.</p>
+<p class="ss-hint">Tap the button or focus it and use Space or Enter. Ripples and bumps aren’t bites. Hook when the orange indicator disappears.</p>
 <p class="ss-total" id="ss-total" hidden>Games played: <strong id="ss-total-count"></strong> <span>(approx. site-wide since counting began)</span></p>
 </div>
 <aside class="ss-logo-wall" aria-labelledby="ss-logo-heading">
@@ -154,7 +182,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
   </div>
   <p data-app-state>Open the new home screen icon once while online. After that, you can practice without a signal.</p>
   <p><a href="/the-game.html?practice=1" data-app-practice hidden>Start offline practice</a></p>
-  <small class="ss-app-version">v 100.02</small>
+  <small class="ss-app-version">v 100.03</small>
 </details>
 <section class="ss-boards" id="ss-board-panel" hidden aria-label="Stillwater Strike boards">
   <section class="ss-board-card" aria-labelledby="ss-ladder-title"><h2 id="ss-ladder-title">High scores</h2>
@@ -234,6 +262,85 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 </main>
 <footer>Trout Tricks · <a href="/">Shop hand-tied stillwater flies</a></footer>
 <script>
+(()=>{'use strict';
+const el=id=>document.getElementById('ss-'+id), rig=el('rig'), fly=el('rig-fly'), depth=el('rig-depth'), length=el('rig-length'), marker=el('marker-position'), lake=marker.ownerSVGElement;
+const controls={slow:el('retrieve-slow'),quick:el('retrieve-quick'),twitch:el('indicator-twitch'),whistle:el('fish-whistle')};
+const paths={balanced:'/flies/balanced-leech.html',micro:'/flies/micro-leech.html',ronnie:'/flies/franks-red-hot-ronnie-2-0.html',scud:'/flies/bling-scud.html'};
+const moves={slow:{dx:22},quick:{dx:33},twitch:{dx:9},whistle:{dx:0}};
+const fday=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'});
+const dayKey=()=>`ss-fish-whistle-v1-${fday.format(new Date())}`;
+const show=(id,yes)=>el(id).toggleAttribute('hidden',!yes);
+const text=(id,s)=>{const n=el(id);if(n.textContent!==String(s))n.textContent=s;};
+const now=()=>performance.now(), random=(min,max)=>min+Math.random()*(max-min);
+let current='ready', jobs=[], generation=0, next=0, toggles=0, strips=0, whistled=false, budget=5, moveMode='', gesture=0, travel=0, bump=false, puff=false, water='', short=false, note='', onMove=null;
+let remaining=3, lastFly=null, lastSwapAt=0, landed=0, localUsed=0, localDay='';
+function readRig(){return {fly:fly.value,depth:Number(depth.value),length:length.value};}
+function runAfter(fn,ms){const g=generation;jobs.push(setTimeout(()=>{if(g===generation)fn();},ms));}
+function cancel(){generation++;jobs.forEach(clearTimeout);jobs=[];}
+function display(){
+ const playing=current==='wait', moved=current==='wait'||current==='bite', block=current==='casting'||moved;
+ show('rig',true);show('water-label',Boolean(water));
+ show('water-chop',water==='chop');show('v3-ripple',playing&&gesture!==0&&!bump);show('v3-puff',playing&&puff);
+ text('water-label',`Water: ${water==='chop'?'choppy':'flat'}`);
+ marker.style.transform=`translate(${(short?38:0)+travel+gesture}px,${bump?6:0}px)`;
+ lake.dataset.rigMove=moveMode;
+ text('rig-setup',`${fly.selectedOptions[0].textContent} · ${depth.value} ft`);el('rig-shop').href=paths[fly.value];
+ fly.disabled=block||(lastFly!==null&&remaining>0);depth.disabled=length.disabled=block;
+ text('rig-note',remaining===0?'Fly change earned. Switch before the next cast.':lastFly===null?'Set your depth and fly. Land 3 fish to earn a fly change.':`${remaining} more fish to earn a fly change.`);
+ show('cast-tools',moved);show('retrieve-slow',short);show('retrieve-quick',short);
+ const pause=!playing||now()<next;
+ controls.slow.disabled=controls.quick.disabled=pause||strips>=3;
+ controls.twitch.disabled=pause||toggles>=2;controls.whistle.disabled=pause||whistled||budget<=0;
+ text('whistles-left',`${budget} ${budget===1?'whistle':'whistles'} left today`);
+}
+function falseCue(kind,ms,duration){
+ runAfter(()=>{if(current!=='wait')return;if(kind==='bump'){bump=true;el('lake-title').textContent='The indicator bumped but stayed above water';}else{gesture=-2;el('lake-title').textContent='A ripple crossed the water; the indicator is still visible';}display();
+  runAfter(()=>{if(current!=='wait')return;if(kind==='bump')bump=false;else if(gesture===-2)gesture=0;el('lake-title').textContent='The orange indicator is above water';display();},duration);
+ },ms);
+}
+function stage(){cancel();current='casting';gesture=0;bump=false;puff=false;display();}
+function begin(config){
+ cancel();current='wait';water=config.water;short=length.value==='short';travel=0;next=0;strips=0;toggles=0;whistled=false;gesture=0;bump=false;puff=false;moveMode='';
+ budget=config.whistlesLeft;onMove=config.onMove;
+ if(fly.value!==lastFly){lastFly=fly.value;lastSwapAt=landed;}
+ if(Number.isInteger(config.remaining))remaining=config.remaining;else remaining=Math.max(0,3-(landed-lastSwapAt));
+ rig.open=false;
+ falseCue('ripple',random(305,485),215);falseCue('bump',random(760,1000),270);
+ if(water==='chop')falseCue('bump',random(1230,1410),220);
+ display();
+}
+function synchronizeBudget(n){if(Number.isInteger(n)&&n>=0&&n<=5){budget=n;display();}}
+function bite(){cancel();current='bite';gesture=0;bump=false;puff=false;display();}
+function settle(count=landed){
+ cancel();current='result';gesture=0;bump=false;puff=false;if(count>landed){remaining=Math.max(0,remaining-(count-landed));if(remaining===0&&landed-lastSwapAt<3)rig.open=true;}landed=count;display();
+}
+function reset(){
+ cancel();current='ready';water='';short=false;gesture=0;travel=0;moveMode='';bump=false;puff=false;lastFly=null;lastSwapAt=0;landed=0;remaining=3;display();
+}
+function localAllowance(){
+ const key=dayKey();if(localDay!==key){localDay=key;localUsed=0;try{localUsed=Math.min(5,Math.max(0,Number(localStorage.getItem(key))||0));}catch{}}
+ return 5-localUsed;
+}
+function spendLocal(){
+ if(localAllowance()<=0)return 0;
+ localUsed++;try{for(const key of Object.keys(localStorage)){if(key.startsWith('ss-fish-whistle-v1-')&&key!==localDay)localStorage.removeItem(key);}localStorage.setItem(localDay,String(localUsed));}catch{}
+ return 5-localUsed;
+}
+function move(key){
+ if(current!=='wait'||now()<next||!onMove)return;
+ if(key==='whistle'){if(whistled||budget<=0)return;whistled=true;puff=true;budget--;}
+ else if(key==='twitch'){if(toggles>=2)return;toggles++;gesture=moves.twitch.dx;}
+ else{if(!short||strips>=3)return;strips++;travel+=moves[key].dx;gesture=3;}
+ next=now()+460;moveMode=key;display();
+ runAfter(()=>{gesture=0;puff=false;display();},key==='whistle'?420:260);runAfter(display,475);
+ onMove(key);
+}
+for(const key of Object.keys(controls))controls[key].addEventListener('click',()=>move(key));
+for(const s of [fly,depth,length])s.addEventListener('change',display);
+window.stillwaterTackle={readRig,stage,begin,bite,settle,reset,synchronizeBudget,localAllowance,spendLocal};display();
+})();
+</script>
+<script>
 (()=>{'use strict';const el=id=>document.getElementById('ss-'+id), play=el('play'),finish=el('finish'),reset=el('reset'),status=el('status');
 const biteProfiles=[
  {motion:'dunk',wait:[1500,2850],ripples:[[370,150]]},
@@ -246,6 +353,7 @@ window.stillwaterBiteProfile=()=>{
 };
 const decoys=['A little chop. Hold.','Just a ripple. Hold.','The indicator is still up.'], wins=['Fish on. Nice set.','Clean set. That one stuck.','Right on the dip.'];
 let phase='start',casts=0,catches=0,best=null,tick=0, timers=[],ripple=false,hit=false,note='Getting the game ready.';
+const tackle=window.stillwaterTackle;let cueTimer=0,cueAt=0,water='',sameWater=0;
 const totalMeta=document.querySelector('meta[name="stillwater-counter"]');
 const totalUrl=(()=>{try{const x=new URL(totalMeta?.content);return x.protocol==='https:'&&x.pathname==='/v1/finished-rounds'&&!x.username&&!x.password&&!x.search&&!x.hash?x.href:null;}catch{return null;}})();
 let shownTotal=-1;
@@ -260,19 +368,29 @@ async function updateTotal(method){
  }catch{/* An unavailable counter never changes or blocks the game. Do not retry a write. */}
 }
 const after=(fn,ms)=>timers.push(window.setTimeout(fn,ms));
-function clear(){timers.forEach(window.clearTimeout);timers=[];}
+function clear(){timers.forEach(window.clearTimeout);timers=[];clearTimeout(cueTimer);}
 function show(id,on){el(id).toggleAttribute('hidden',!on);}
 function put(id,text){const node=el(id);if(node.textContent!==String(text))node.textContent=text;}
 function render(){const dip=phase==='dip',done=phase==='finished';show('indicator',!dip&&!hit);show('ripple',ripple);show('dip',dip);show('fish',hit);el('ring').setAttribute('rx',dip||hit?'38':'25');put('lake-title',dip?'The indicator is under water':hit?'A trout broke the surface':ripple?'A ripple crossed the water; the indicator is still visible':'An orange fly fishing indicator floats on a mountain lake');put('casts',casts);put('catches',catches);put('best',best===null?'none yet':`${best} ms`);status.dataset.cue=String(dip);status.dataset.finished=String(done);put('note',note);put('round-best',done&&best!==null?`Fastest set: ${best} ms`:'');show('round-best',done&&best!==null);put('play',phase==='start'?'Cast':phase==='wait'||dip?'Set the hook':'Next cast');show('play',!done);show('finish',casts>0&&!done);show('reset',phase!=='start');put('reset',done?'Play again':'Reset game');document.dispatchEvent(new Event('stillwater:unranked-state'));}
-function end(which){clear();ripple=false;hit=which==='hit';phase='result';if(hit){const ms=Math.max(0,Math.round(performance.now()-tick));catches++;best=best===null?ms:Math.min(ms,best);note=`${wins[(casts-1)%wins.length]} ${ms} ms.`;}else{note=which==='early'?'Too early. The indicator was still up.':'Too slow. The indicator came back up.';}render();}
+function end(which){clear();ripple=false;hit=which==='hit';phase='result';if(hit){const ms=Math.max(0,Math.round(performance.now()-tick));catches++;best=best===null?ms:Math.min(ms,best);note=`${wins[(casts-1)%wins.length]} ${ms} ms.`;}else{note=which==='early'?'Too early. The indicator was still up.':'Too slow. The indicator came back up.';}tackle.settle(catches);render();}
+function aimCue(){clearTimeout(cueTimer);cueTimer=setTimeout(()=>{if(phase!=='wait')return;ripple=false;phase='dip';tackle.bite();note='DIP! Set the hook.';tick=performance.now();render();after(()=>end('miss'),1400);},Math.max(0,cueAt-performance.now()));}
+function localMove(move){
+ if(phase!=='wait')return;
+ const t=performance.now();
+ if(move==='whistle'){tackle.synchronizeBudget(tackle.spendLocal());cueAt=Math.min(cueAt,t+880);}
+ else{const amount=move==='slow'?240:move==='quick'?390:270;cueAt=Math.min(cueAt,Math.max(t+620,cueAt-amount));}
+ aimCue();
+}
 function cast(){
- clear();const bite=window.stillwaterBiteProfile();status.closest('.ss-playfield').querySelector('.ss-lake').dataset.bite=bite.motion;
- hit=false;ripple=false;casts++;note='Watch the orange indicator.';phase='wait';render();
- for(const [start,length] of bite.ripples){
-  after(()=>{if(phase!=='wait')return;ripple=true;note=decoys[(casts-1)%decoys.length];render();},start);
-  after(()=>{if(phase!=='wait')return;ripple=false;note='Watch the orange indicator.';render();},start+length);
- }
- after(()=>{ripple=false;phase='dip';note='DIP! Set the hook.';tick=performance.now();render();after(()=>end('miss'),1400);},bite.cue);
+ clear();const profile=window.stillwaterBiteProfile(),rig=tackle.readRig();
+ status.closest('.ss-playfield').querySelector('.ss-lake').dataset.bite=profile.motion;
+ const draw=Math.random()<.5?'flat':'chop',next=draw===water&&sameWater>=2?(water==='chop'?'flat':'chop'):draw;
+ sameWater=next===water?sameWater+1:1;water=next;
+ const profiles={balanced:[5,'chop'],micro:[2,'flat'],ronnie:[8,'flat'],scud:[5,'flat']};const [ideal,condition]=profiles[rig.fly];
+ const fit=(water===condition?220:0)+Math.max(0,310-110*Math.abs(ideal-rig.depth));
+ cueAt=performance.now()+Math.max(1720,profile.cue+710+(rig.length==='short'?180:0)-fit);
+ hit=false;ripple=false;casts++;note='Watch the orange indicator.';phase='wait';
+ tackle.begin({water,whistlesLeft:tackle.localAllowance(),onMove:localMove});render();aimCue();
 }
 const gameRoot=document.documentElement;
 function fallbackIfLoading(){
@@ -289,8 +407,8 @@ function delegateRanked(action){
  return action==='play'&&mode==='loading';
 }
 play.addEventListener('click',()=>{if(delegateRanked('play'))return;if(phase==='finished')return;if(phase==='wait')end('early');else if(phase==='dip')end(performance.now()-tick<=1400?'hit':'miss');else cast();});
-finish.addEventListener('click',()=>{if(delegateRanked('finish'))return;if(!casts||phase==='finished')return;clear();phase='finished';hit=false;ripple=false;note=`Round finished: ${catches} landed in ${casts} ${casts===1?'cast':'casts'}.`;render();reset.focus();void updateTotal('POST');document.dispatchEvent(new Event('stillwater:unranked-finished'));});
-function resetUnranked(){clear();phase='start';casts=0;catches=0;best=null;hit=false;ripple=false;note='Wait for the indicator to vanish.';render();play.focus();}
+finish.addEventListener('click',()=>{if(delegateRanked('finish'))return;if(!casts||phase==='finished')return;clear();phase='finished';hit=false;ripple=false;tackle.settle(catches);note=`Round finished: ${catches} landed in ${casts} ${casts===1?'cast':'casts'}.`;render();reset.focus();void updateTotal('POST');document.dispatchEvent(new Event('stillwater:unranked-finished'));});
+function resetUnranked(){clear();tackle.reset();water='';sameWater=0;phase='start';casts=0;catches=0;best=null;hit=false;ripple=false;note='Wait for the indicator to vanish.';render();play.focus();}
 reset.addEventListener('click',()=>{if(!delegateRanked('reset'))resetUnranked();});
 document.addEventListener('stillwater:unranked-reset',resetUnranked);
 document.addEventListener('stillwater:ranked-finished',()=>void updateTotal('POST'));
