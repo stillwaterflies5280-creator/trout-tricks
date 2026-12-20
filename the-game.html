@@ -255,6 +255,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <li><strong>Trophies:</strong> Carter Lake holds only the occasional trophy, about 1 in 100 landed fish. Lake John and Delaney Butte hold rare trophies, about 1 in 50. Eleven Mile and Spinney are trophy-only — every fish landed there is a trophy, with a gold trophy card. Horsetooth holds rare trophy rainbows and cutbows, about 1 in 50. KOA does not roll trophies.</li>
 <li><strong>Species depth bands:</strong> Trout stay 4–10 ft. Walleye are the deepest fish where they live, below the trout at 12–14 ft, and lake trout use those same deep settings; if a lake has walleye and lake trout together, only those two are deep. The depth finder marks deep fish so you know a 12 or 14 ft fly is fishing for walleye or lake trout, not trout.</li>
 <li><strong>Fly rules that matter:</strong> Walleye only hit leeches. Northern pike at Eleven Mile and Spinney only hit leeches and chironomids. Kokanee are rare at Carter Lake. Fish sizes now match the species, so panfish no longer show up at trout size.</li>
+<li><strong>Wider bite lanes:</strong> The bobber no longer has to sit in a perfect spot. The lane is now about the size of the fish on screen — a shaded band roughly a fish tall — so when a depth-matching shadow swims over the bobber, it bites reliably.</li>
 <li><strong>Dock / finder fix:</strong> On Carter Lake and KOA the depth finder now sits upper-right, clear of the dock and message bar, and is drawn on top of the pier so it is always readable.</li>
 <li><strong>Docks and shoreline:</strong> Carter Lake and KOA are fished from a wooden dock in the foreground — rod, line, cast, bucket, rope, and dock sign included. Horsetooth, Lake John, and Delaney Butte stay shore-cast.</li>
 <li><strong>Glass water and chop:</strong> Glass is the new default, with a smooth mountain reflection and a bobber that barely sways. Light ripple rocks and tilts the bobber much more. Rising fish, ripples, and big readable fish shadows keep the water alive.</li>
@@ -759,7 +760,9 @@ function draw(now){let W=cv.width,H=cv.height,t=(now-t0)/1000;ctx.clearRect(0,0,
   for(let i=0;i<16;i++){let y=H*(.53+i*.029),off=Math.sin(t*1.7+i)*22;ctx.beginPath();
    for(let x=-40;x<W+40;x+=32)ctx.lineTo(x+off,y+Math.sin(x*.025+t*2.6+i)*5);ctx.stroke()}}
  // fish shadows: big, dark, easy to read; faint lane guide while fishing
- if(state==='waiting'||state==='take'){ctx.save();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;ctx.setLineDash([8,10]);
+ if(state==='waiting'||state==='take'){ctx.save();ctx.fillStyle='rgba(255,255,255,.10)';
+  ctx.fillRect(W*.06,(ind.y-.052)*H,W*.88,.104*H); // visible bite lane, about a fish tall
+  ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;ctx.setLineDash([8,10]);
   ctx.beginPath();ctx.moveTo(W*.06,ind.y*H);ctx.lineTo(W*.94,ind.y*H);ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle='rgba(255,255,255,.9)';ctx.font='700 20px system-ui';ctx.textAlign='left';ctx.fillText('bobber lane',W*.07,ind.y*H-12);ctx.restore()}
  ensureShadows();fishShadow.forEach(f=>{if(f.x>1.12){f.x=-.1;f.v=Math.abs(f.v)}if(f.x<-.12){f.x=1.1;f.v=-Math.abs(f.v)}
@@ -878,7 +881,14 @@ function gameTick(){let now=performance.now();let dt=Math.min(.25,(now-lastRetri
   if(retrieving)drag=Math.max(0,drag-dt*.03);
   else drag=Math.min(1,drag+dt*($('ss104-water').value==='chop'?1/15:1/30)); // full bow ~15s chop, ~30s glass
   if(Math.random()<($('ss104-water').value==='chop'?.035:.004))addRipple(ind.x+(Math.random()-.5)*.05,ind.y+(Math.random()-.5)*.03);
-   let under=fishShadow.find(f=>Math.abs(f.x-ind.x)<.075&&Math.abs(f.y-ind.y)<.038);
+   // Bite lane about the size of the fish on screen (Thomas): a shadow is
+   // ~174px long and ~52px tall on the 800x1000 canvas (scaled by f.s), so
+   // the bobber counts as in the lane within ~half a fish length side to
+   // side and a fish-height band top to bottom — no perfect-spot needed.
+   // A depth-matching fish is checked first so a wrong-depth shadow passing
+   // over the bobber can never mask a real bite.
+   let inLane=f=>Math.abs(f.x-ind.x)<.115*(f.s||1)&&Math.abs(f.y-ind.y)<.052;
+   let under=fishShadow.find(f=>inLane(f)&&depthMatch(f))||fishShadow.find(inLane);
    if(under&&!spooked&&depthMatch(under)){state='take';biteFish=under;takeAt=now;takeType='shadow under bobber';retrieving=false;
     msg(`Fish at ${under.depthFt} ft under the bobber — fly matches. It goes down. SET THE HOOK!`);buzz(55);plop();addRipple(ind.x,ind.y,true);setButtons()}
    else if(under&&!spooked&&now-(under.wrongPassAt||0)>3500){under.wrongPassAt=now;
