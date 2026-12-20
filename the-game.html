@@ -162,6 +162,41 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 }
 @media(max-width:560px) and (max-height:700px){#ss104-game{min-height:520px}.ss104-title{font-size:20px}}
 
+/* v100.04 layout polish (Thomas screenshot Dec 20): taller lake, compact controls, one screen */
+@media(max-width:560px){
+ header{min-height:50px;padding:4px 10px}
+ #ss104-game{height:calc(100dvh - 56px);min-height:0}
+ .ss104-wrap{gap:5px;padding:5px 7px calc(5px + env(safe-area-inset-bottom))}
+ .ss104-header{min-height:26px}
+ .ss104-title{font-size:21px;letter-spacing:.02em}
+ .ss104-soundBtn{font-size:14px;padding:3px 9px;line-height:1.2}
+ .ss104-stats{gap:0;background:rgba(255,255,255,.85);border:1px solid #cfe3e8;border-radius:999px;padding:3px 6px}
+ .ss104-stat{background:none;border:0;border-radius:0;padding:0 2px;display:flex;align-items:baseline;justify-content:center;gap:4px;min-width:0}
+ .ss104-stat+.ss104-stat{border-left:1px solid #d7e6ea}
+ .ss104-stat b{font-size:15px}
+ .ss104-stat span{font-size:8.5px;white-space:nowrap}
+ .ss104-stage{flex:1 1 auto;min-height:200px}
+ .ss104-msg{font-size:12px;line-height:1.22;padding:6px 9px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .ss104-panel{padding:6px}
+ .ss104-panel label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .ss104-chips{margin:0 0 5px;gap:5px}
+ .ss104-chip{height:36px;padding:0 2px;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:10px}
+ .ss104-grid{gap:5px}
+ .ss104-grid select{height:38px;padding:0 4px;margin:0;font-size:13px;border-radius:10px}
+ .ss104-actions{margin-top:6px;gap:6px}
+ .ss104-big{min-height:52px;padding:4px 2px;font-size:15px;border-radius:12px;white-space:nowrap}
+ .ss104-row{margin-top:6px;gap:5px}
+ .ss104-small{height:40px;padding:0 2px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;border-radius:10px}
+ .ss104-why{display:none}
+}
+@media(max-width:560px) and (max-height:640px){
+ .ss104-stage{min-height:180px}
+ .ss104-big{min-height:46px}
+ .ss104-small{height:36px}
+ .ss104-chip{height:32px}
+ .ss104-grid select{height:34px}
+}
+
 </style>
 </head>
 <body>
@@ -172,7 +207,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <p class="ss-intro">Pick a lake and a fly, cast far past the fish shadows, then hold Retrieve to pull the bobber into a shadow’s lane. Let go to stop in line, wait for the fish to swim under the bobber, and set the hook when it goes down.</p>
 <section id="ss104-game" class="ss-game" aria-label="Stillwater Strike fishing game">
 <div class="ss104-wrap">
-<div class="ss104-header"><div><h2 class="ss104-title">Stillwater Strike</h2><p class="ss104-sub">Read the indicator, not the ripples around it.</p></div><div class="ss104-headBtns"><button class="ss104-soundBtn" id="ss104-soundBtn" aria-pressed="true">🔊 Sound</button><div class="ss104-ver">v100.04</div></div></div>
+<div class="ss104-header"><div><h2 class="ss104-title">Stillwater Strike</h2><p class="ss104-sub">Read the indicator, not the ripples around it.</p></div><div class="ss104-headBtns"><button class="ss104-soundBtn" id="ss104-soundBtn" aria-pressed="true" aria-label="Toggle sound">🔊</button><div class="ss104-ver">v100.04</div></div></div>
 <section class="ss104-stats" aria-label="Score">
 <div class="ss104-stat"><b id="ss104-casts">0</b><span>Casts</span></div><div class="ss104-stat"><b id="ss104-landed">0</b><span>Landed</span></div>
 <div class="ss104-stat"><b id="ss104-fastest">—</b><span>Fastest set</span></div><div class="ss104-stat"><b id="ss104-streak">0</b><span>Streak</span></div></section>
@@ -180,23 +215,23 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <section class="ss104-stage" aria-label="Lake game">
 <canvas id="ss104-lake" width="800" height="1000"></canvas>
 <div class="ss104-hud"><div class="ss104-pill" id="ss104-cond">☀️ Glass calm · Carter dock</div><div class="ss104-pill" id="ss104-depthHud">Fly at 8 ft</div></div>
-<div class="ss104-msg" id="ss104-msg">You’re casting from the Carter Lake dock. Cast far, then hold Retrieve to pull the bobber down into a fish shadow’s lane. Let go to stop in line, wait for the fish to swim under it, then set the hook.</div>
+<div class="ss104-msg" id="ss104-msg">Carter dock. Cast far, hold Retrieve into a shadow lane, let go, set the hook when a fish swims under the bobber.</div>
 </section>
 
 <section class="ss104-panel">
 <label>Fly</label><div class="ss104-chips" id="ss104-flies"></div>
-<div class="ss104-grid"><div><label for="ss104-depth">Depth</label><select id="ss104-depth"></select></div>
-<div><label for="ss104-water">Water</label><select id="ss104-water"><option value="flat" selected>Glass</option><option value="chop">Light ripple</option></select></div>
-<div><label for="ss104-lakeSel">Lake</label><select id="ss104-lakeSel"><option>Carter Lake</option><option>Horsetooth</option><option>Lake John</option><option>Delaney Butte</option><option>KOA</option><option>Eleven Mile</option><option>Spinney</option></select></div></div>
+<div class="ss104-grid"><div><label for="ss104-depth">Depth</label><select id="ss104-depth" aria-label="Depth"></select></div>
+<div><label for="ss104-water">Water</label><select id="ss104-water" aria-label="Water"><option value="flat" selected>Glass</option><option value="chop">Light ripple</option></select></div>
+<div><label for="ss104-lakeSel">Lake</label><select id="ss104-lakeSel" aria-label="Lake"><option>Carter Lake</option><option>Horsetooth</option><option>Lake John</option><option>Delaney Butte</option><option>KOA</option><option>Eleven Mile</option><option>Spinney</option></select></div></div>
 <div class="ss104-actions">
 <button class="ss104-big ss104-cast" id="ss104-castBtn">🎣 Cast far</button>
 <button class="ss104-big ss104-hook" id="ss104-hookBtn">Set the hook!</button>
 <button class="ss104-big ss104-retrieveBtn" id="ss104-retrieveBtn" aria-pressed="false">Hold to Retrieve</button></div>
 <div class="ss104-row">
-<button class="ss104-small" id="ss104-mendBtn">〰️ Mend line</button>
-<button class="ss104-small" id="ss104-twitchBtn">✨ Twitch fly</button>
-<button class="ss104-small" id="ss104-whistleBtn">🐟 Fish whistle ×5</button>
-<button class="ss104-small" id="ss104-finishBtn">Finish outing</button>
+<button class="ss104-small" id="ss104-mendBtn">〰️ Mend</button>
+<button class="ss104-small" id="ss104-twitchBtn">✨ Twitch</button>
+<button class="ss104-small" id="ss104-whistleBtn">🐟 Whistle ×5</button>
+<button class="ss104-small" id="ss104-finishBtn">Finish</button>
 </div>
 <div class="ss104-why" id="ss104-why"><strong>Why that worked:</strong> cast far, hold Retrieve to bring the bobber into a shadow’s lane, let go to stop in line, and set when that fish swims under the bobber.</div>
 </section>
@@ -222,7 +257,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <li><strong>Mend and Twitch:</strong> Both buttons are always tappable. After the cast, the fishing line slowly bows and bends with drag; tap Mend and watch it straighten without pulling the bobber out of its lane. Twitch is now unmistakable — amber pulse rings, a bobber hop, splash, buzz, and the nearest shadow flashes and turns toward the fly. Over-twitching a chironomid can still spook fish.</li>
 <li><strong>Fish whistle:</strong> Five whistles per outing. A whistle puts a fish right in the bobber’s lane for an almost immediate bite, with a puff of smoke drifting up from the fisherman at the bottom of the screen.</li>
 <li><strong>Fish cards and feedback:</strong> Landed fish show species, size, lake, fly, depth, hook-set grade, reaction time, and why that cast worked. Share the fish, chase streaks, and beat your personal best. Sound and phone vibration are included where supported.</li>
-<li><strong>Phone-first:</strong> Every game control fits on one phone screen without scrolling — flies, depth, water, lake, Cast far, Set the hook, Hold to Retrieve, Mend, Twitch, Fish whistle, Finish outing, and sound.</li>
+<li><strong>Phone-first:</strong> Every game control fits on one phone screen without scrolling — flies, depth, water, lake, Cast far, Set the hook, Hold to Retrieve, Mend, Twitch, Whistle, Finish, and sound. Layout polish after launch: the lake is taller, stats sit in one slim strip, fly and action buttons are compact one-line buttons, and the selected fly now highlights properly.</li>
 <li><strong>Boards, Dock Talk, install, and offline:</strong> High scores, Dock Talk, Home Screen install, app notifications, and offline practice remain on this page below the game. Finish an outing to save your personal result on this browser and add to the games-played counter.</li>
 <li><strong>100.03:</strong> Fly and depth choices, flat water or chop, long cast with slow or quick retrieve, false bumps, fish biting at two depths, 12-to-25-second waits, and five fish whistles per outing.</li>
 <li><strong>100.02:</strong> Home Screen install and offline fishing.</li>
@@ -349,9 +384,9 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 const $=id=>document.getElementById(id), cv=$('ss104-lake'), ctx=cv.getContext('2d');
 const FLIES=[
  {id:'chironomid',name:'Chironomid',emoji:'🪰',note:'dead-drift, slow'},
- {id:'leech',name:'Balanced Leech',emoji:'🪱',note:'twitch helps — walleye only hit leeches'},
+ {id:'leech',name:'Balanced Leech',short:'Leech',emoji:'🪱',note:'twitch helps — walleye only hit leeches'},
  {id:'scud',name:'Scud',emoji:'🦐',note:'small twitches'},
- {id:'damsel',name:'Damsel Nymph',emoji:'🦟',note:'slow swim'}];
+ {id:'damsel',name:'Damsel Nymph',short:'Damsel',emoji:'🦟',note:'slow swim'}];
 const DEPTHS=[4,6,8,10,12,14];
 let fly=FLIES[1], biting=[8,12], state='idle', t0=performance.now();
 let casts=0,landed=0,fastest=null,streak=0,whistles=5,sound=true;
@@ -368,9 +403,9 @@ function msg(s){$('ss104-msg').textContent=s}
 function why(s){$('ss104-why').innerHTML='<strong>Why that worked:</strong> '+s}
 function syncProductionHooks(){let c=document.getElementById('ss-casts'),l=document.getElementById('ss-catches'),b=document.getElementById('ss-best');if(c)c.textContent=casts;if(l)l.textContent=landed;if(b)b.textContent=fastest?Math.round(fastest)+' ms':'none yet';document.dispatchEvent(new Event('stillwater:unranked-state'))}
 function stats(){syncProductionHooks();$('ss104-casts').textContent=casts;$('ss104-landed').textContent=landed;$('ss104-fastest').textContent=fastest?Math.round(fastest)+' ms':'—';$('ss104-streak').textContent=streak;
- $('ss104-whistleBtn').textContent='🐟 Fish whistle ×'+whistles;$('ss104-depthHud').textContent='Fly at '+$('ss104-depth').value+' ft';
+ $('ss104-whistleBtn').textContent='🐟 Whistle ×'+whistles;$('ss104-depthHud').textContent='Fly at '+$('ss104-depth').value+' ft';
  let pb=JSON.parse(storeGet('ss-pb')||'null');$('pb').textContent=pb?`Personal best: ${pb.trophy?'🏆 Trophy ':''}${pb.species}, ${pb.inches}" on a ${pb.fly} at ${pb.depth} ft.`:'Personal best: none yet.'}
-FLIES.forEach(f=>{let b=document.createElement('button');b.className='chip';b.textContent=f.emoji+' '+f.name;b.title=f.note;b.setAttribute('aria-pressed',f===fly);
+FLIES.forEach(f=>{let b=document.createElement('button');b.className='ss104-chip';b.textContent=f.emoji+' '+(f.short||f.name);b.setAttribute('aria-label',f.name);b.title=f.note;b.setAttribute('aria-pressed',f===fly);
  b.onclick=()=>{fly=f;[...$('ss104-flies').children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');msg(f.name+': '+f.note+'. Cast when ready.')};$('ss104-flies').appendChild(b)});
 DEPTHS.forEach(d=>{let o=document.createElement('option');o.value=d;o.textContent=d+' ft';if(d===8)o.selected=true;$('ss104-depth').appendChild(o)});
 function newOuting(){biting=[...DEPTHS].sort(()=>Math.random()-.5).slice(0,2).sort((a,b)=>a-b);
@@ -398,7 +433,7 @@ function matchScore(){let d=+$('ss104-depth').value,score=biting.includes(d)?1:M
 function setButtons(){let live=state==='waiting'||state==='take'||state==='casting';$('ss104-castBtn').disabled=live;
  // Hook, Mend, Twitch, and Retrieve are never greyed out: Thomas can tap them anytime and gets plain feedback.
  $('ss104-hookBtn').disabled=false;$('ss104-mendBtn').disabled=false;$('ss104-twitchBtn').disabled=false;$('ss104-retrieveBtn').disabled=false;
- $('ss104-mendBtn').textContent='〰️ Mend line';$('ss104-twitchBtn').textContent='✨ Twitch fly';
+ $('ss104-mendBtn').textContent='〰️ Mend';$('ss104-twitchBtn').textContent='✨ Twitch';
  $('ss104-retrieveBtn').textContent=retrieving?'Retrieving…':'Hold to Retrieve';$('ss104-retrieveBtn').setAttribute('aria-pressed',retrieving);stats()}
 function addSplash(x,y,n=22){for(let i=0;i<n;i++)splash.push({x,y,vx:(Math.random()-.5)*.012,vy:-Math.random()*.014-.004,life:1})}
 function addRipple(x,y,big=false){ripples.push({x,y,r:big?.015:.008,a:.65,big})}
