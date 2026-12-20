@@ -25,16 +25,6 @@
       ]
     },
     {
-      label: 'Shop by Lake',
-      items: [
-        { label: 'Spinney Mountain Flies', href: '/flies/spinney-mountain-flies.html' },
-        { label: 'Eleven Mile Flies', href: '/flies/eleven-mile-reservoir-flies.html' },
-        { label: 'Delaney & Lake John Flies', href: '/flies/delaney-buttes-lake-john-flies.html' },
-        { label: 'Local Pickup (Fairmount)', href: '/flies/hand-tied-flies-golden-denver-pickup.html' },
-        { label: 'Ice-Off Chironomids', href: '/blog/ice-off-chironomids-colorado.html' }
-      ]
-    },
-    {
       label: 'Trip',
       items: [
         { label: 'Book a Trip', href: '/trip.html' }   // verb phrase — kept as-is
