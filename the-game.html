@@ -258,7 +258,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <li><strong>Docks and shoreline:</strong> Carter Lake and KOA are fished from a wooden dock in the foreground — rod, line, cast, bucket, rope, and dock sign included. Horsetooth, Lake John, and Delaney Butte stay shore-cast.</li>
 <li><strong>Glass water and chop:</strong> Glass is the new default, with a smooth mountain reflection and a bobber that barely sways. Light ripple rocks and tilts the bobber much more. Rising fish, ripples, and big readable fish shadows keep the water alive.</li>
 <li><strong>Change lake or fly, recast:</strong> If you change lakes or switch flies after casting, that cast is reeled in and you have to cast far again with the new setup. Depth is different — you can still change Depth mid-cast to match a fish on the finder.</li>
-<li><strong>Mend and Twitch:</strong> Both buttons are always tappable. After the cast, the fishing line slowly bows and bends with drag (now at half speed); tap Mend and watch it straighten without pulling the bobber out of its lane. Twitch is now unmistakable — amber pulse rings, a bobber hop, splash, buzz, and the nearest shadow flashes and turns toward the fly. Over-twitching a chironomid can still spook fish.</li>
+<li><strong>Mend and Twitch:</strong> Both buttons are always tappable. After the cast, the fishing line slowly bows and bends with drag (about 30 seconds to full bow on glass, about 15 seconds in chop); tap Mend and watch it straighten without pulling the bobber out of its lane. Twitch is now unmistakable — amber pulse rings, a bobber hop, splash, buzz, and the nearest shadow flashes and turns toward the fly. Over-twitching a chironomid can still spook fish.</li>
 <li><strong>Fish whistle:</strong> Three fish-calling whistles per outing. A successful whistle brings a fish to your fly depth, right in the bobber’s lane, for an almost immediate bite. You can puff the smoke whenever you want — unlimited puffs, even before casting or after the three fish calls are used up.</li>
 <li><strong>Fish cards and feedback:</strong> Landed fish show species, size, lake, fly, depth, hook-set grade, reaction time, and why that cast worked. Share the fish, chase streaks, and beat your personal best. Sound and phone vibration are included where supported.</li>
 <li><strong>Phone-first:</strong> Every game control fits on one phone screen without scrolling — flies, depth, water, lake, Cast far, Set the hook, Hold to Retrieve, Mend, Twitch, Whistle, Finish, and sound. Layout polish after launch: the lake is taller, stats sit in one slim strip, fly and action buttons are compact one-line buttons, and the selected fly now highlights properly.</li>
@@ -865,11 +865,11 @@ function gameTick(){let now=performance.now();let dt=Math.min(.25,(now-lastRetri
    ind.y=Math.min(.86,ind.y+speed*dt);
    if(now-lastWake>180){lastWake=now;addRipple(ind.x,ind.y-.012)}
    if(ind.y>=.86){retrieving=false;msg('Bobber is all the way in. Cast far again and let go in a shadow lane sooner.');setButtons()}}
-  // Line bends after time on the water at half speed (Thomas): 'line bowing'
-  // warning around 10s on glass, full bow ~29s (faster in light ripple/chop).
+  // Line bends after time on the water (Thomas): full bow in ~30s on glass,
+  // ~15s in light ripple/chop; 'line bowing' warning at 35% (~10.5s glass, ~5.3s chop).
   // Holding Retrieve tensions the line and eases drag back down.
   if(retrieving)drag=Math.max(0,drag-dt*.03);
-  else drag=Math.min(1,drag+dt*($('ss104-water').value==='chop'?.05:.035)); // half the prior .10/.07 bend speed
+  else drag=Math.min(1,drag+dt*($('ss104-water').value==='chop'?1/15:1/30)); // full bow ~15s chop, ~30s glass
   if(Math.random()<($('ss104-water').value==='chop'?.035:.004))addRipple(ind.x+(Math.random()-.5)*.05,ind.y+(Math.random()-.5)*.03);
    let under=fishShadow.find(f=>Math.abs(f.x-ind.x)<.075&&Math.abs(f.y-ind.y)<.038);
    if(under&&!spooked&&depthMatch(under)){state='take';biteFish=under;takeAt=now;takeType='shadow under bobber';retrieving=false;
