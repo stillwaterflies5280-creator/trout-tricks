@@ -66,6 +66,15 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 .ss-archive h3{margin:10px 0 0;font-size:1.08rem;color:#f0d89c}
 .ss-post-list p{white-space:pre-wrap}
 .ss-post-list button{font-size:.9rem}
+.ss-reactions{display:flex;flex-wrap:wrap;gap:6px;margin:.55rem 0}
+.ss-reactions button{min-width:48px;padding:5px 9px;font-variant-numeric:tabular-nums}
+.ss-reactions button[aria-pressed="true"]{background:#64512c;border-color:#f0d89c}
+.ss-reactions button:disabled{opacity:.67}
+.ss-dock-actions{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
+.ss-reply-list{list-style:none;padding:0 0 0 12px;margin:10px 0 3px;border-inline-start:2px solid #536f60}
+.ss-reply-list>li{padding:7px 0;border-top:1px solid #35493f;overflow-wrap:anywhere}
+.ss-reply-ed{margin:10px 0;padding:8px;border:1px solid #456357;border-radius:6px}
+.ss-reply-ed p{margin:5px 0}
 .ss-board-rules summary{cursor:pointer;min-height:44px;align-content:center}
 .ss-challenge{position:fixed;z-index:4;inset:0;background:#000b;display:grid;place-items:center;padding:14px}
 .ss-challenge>div{max-width:390px;width:100%;padding:14px;background:#14271d;color:#fff;border-radius:9px}
@@ -90,7 +99,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <script src="/js/stillwater-sdk.js?v=2" defer></script>
 <meta name="stillwater-api" content="https://stillwater-score-stage.trout-tricks-game-boards.workers.dev">
 <meta name="stillwater-turnstile" content="0x4AAAAAAG3UPCFyHw6xFCbk">
-<script src="/js/stillwater-boards-v6.js" defer></script>
+<script src="/js/stillwater-boards-v7.js" defer></script>
 <meta name="stillwater-counter" content="https://stillwater-round-counter.trout-tricks-game-boards.workers.dev/v1/finished-rounds">
 </head>
 <body>
@@ -167,11 +176,11 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
     <div id="ss-compose-fields" hidden><label for="ss-dock-name">Nickname or handle</label><input id="ss-dock-name" maxlength="24" autocomplete="off"><label for="ss-dock-message">Message</label><textarea id="ss-dock-message" maxlength="240" rows="3"></textarea><button type="button" id="ss-dock-send">Send for review</button></div>
     <p id="ss-dock-status" role="status"></p><ul class="ss-post-list" id="ss-dock-posts"></ul>
     <details class="ss-board-rules"><summary>Stillwater Strike: Posting rules and privacy</summary>
-<p>Roast the fishing, not the angler. No threats, slurs, harassment, spam, links, or personal information. Recognized swear words are bleeped in public. We review Dock Talk posts before they appear. You can report a post, but review is not instant. New posts pause after 24 hours without a completed moderation check.</p>
+<p>Roast the fishing, not the angler. No threats, slurs, harassment, spam, links, or personal information. Recognized swear words are bleeped in public. We review Dock Talk posts and replies before they appear. You can report a post, but review is not instant. New posts pause after 24 hours without a completed moderation check.</p>
 <p>Use a nickname, not your real name. Ranked scores can appear without Dock Talk review. The monthly boards show each qualifying outing’s handle, a short player tag, fastest hook set, and fish caught. Rankings reset at midnight Denver time on the first day of each month. Approved posts show your handle, tag, public message, and posting time. The original message stays private for moderation.</p>
-<p>You don't need a player account or email. Your browser creates a random player credential and sends it with board submissions. We store a hash of that credential, your handle, timing and scores for ranked outings, submitted messages, reports, review status, and timestamps. Unranked scores stay in your browser. The site-wide game counter counts completed rounds, not player scores. Cloudflare Turnstile checks for bots and can process your IP address, browser information, and other connection and site signals. See Cloudflare's Turnstile Privacy Policy: <a href="https://www.cloudflare.com/turnstile-privacy-policy/">https://www.cloudflare.com/turnstile-privacy-policy/</a>.</p>
+<p>You don't need a player account or email. Your browser creates a random player credential and sends it with board submissions. We store a hash of that credential, your handle, timing and scores for ranked outings, submitted messages and replies, reactions, reports, review status, and timestamps. Reaction counts are public; who reacted is not. You can choose one reaction per browser for each post. Unranked scores stay in your browser. The site-wide game counter counts completed rounds, not player scores. Cloudflare Turnstile checks for bots and can process your IP address, browser information, and other connection and site signals. See Cloudflare's Turnstile Privacy Policy: <a href="https://www.cloudflare.com/turnstile-privacy-policy/">https://www.cloudflare.com/turnstile-privacy-policy/</a>.</p>
 <p>We don't save raw Turnstile tokens. To prevent repeat submissions, we briefly save a hash of a verified token. It expires after 10 minutes. Expired hashes are removed when a later verified submission runs or during daily cleanup.</p>
-<p>Finished outing records and approved posts are kept for about 90 days. Final monthly rankings are kept in Past months. Those rankings can keep your nickname, short player tag, fastest hook set and fish count indefinitely if you logged the score after seeing the archive notice or separately agreed. Older scores can stay in the archive without the nickname or tag once their original retention period ends. Other posts and reports are kept for about 30 days. Post age is counted from submission. Unfinished outings and cast records are kept for about a day. Cleanup runs daily, and backups can keep deleted records for up to seven more days. Hiding a score or removing a post from the board doesn't delete the underlying record right away.</p>
+<p>Finished outing records and approved posts are kept for about 90 days. Final monthly rankings are kept in Past months. Those rankings can keep your nickname, short player tag, fastest hook set and fish count indefinitely if you logged the score after seeing the archive notice or separately agreed. Older scores can stay in the archive without the nickname or tag once their original retention period ends. Other posts and reports are kept for about 30 days. Post age is counted from submission. Replies are shown with their parent post only after review. Reactions and replies stay with the thread and are no longer visible if the parent post is removed. Temporary bot-check status for reacting expires after 30 minutes. Unfinished outings and cast records are kept for about a day. Cleanup runs daily, and backups can keep deleted records for up to seven more days. Hiding a score or removing a post from the board doesn't delete the underlying record right away.</p>
 <p>To request removal from display, use the email link on the Trout Tricks contact page: <a href="https://trouttricks.com/contact.html">https://trouttricks.com/contact.html</a>. Include your public handle or short player tag and a rough date or description. For an entry in Past months, include the month and placement if you know them. Never send your browser credential.</p>
 </details>
   </section>
