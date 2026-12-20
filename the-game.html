@@ -249,10 +249,11 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <p><strong>100.04 is the big lake update.</strong> Stillwater Strike now fishes like a real Colorado stillwater outing: pick the lake, read the shadows, work the bobber into their lane, and set the hook when a fish swims under it.</p>
 <ul>
 <li><strong>Bug fix:</strong> A missing personal-best element was throwing an error that stranded casts mid-air, which disabled Retrieve, Twitch, Mend, the whistle bite, and line bend. Fixed and hardened so a cast always lands; every button was audited.</li>
-<li><strong>Depth finder — correct depth or no bite:</strong> Fish now cruise at different depths (4–14 ft). Every shadow is tagged with its depth, green ✓ when it matches your fly, and the 📡 depth finder on the right of the lake shows fish marks by depth with your fly depth highlighted. A fish swimming under the bobber only bites when your fly depth exactly matches that fish — wrong depth, it passes under with no bite and the game tells you what depth to change to. You can change Depth mid-cast. Twitch draws the nearest matching-depth fish; the whistle brings a fish up to your fly depth in your lane for the almost-immediate bite.</li>
+<li><strong>Depth finder — correct depth or no bite:</strong> Trout and the other shallow fish cruise at 4–10 ft. Only walleye and lake trout live deep, at 12–14 ft — where a lake has both, both are deep together, and no other species goes below 10 ft. Every shadow is tagged with its depth, green ✓ when it matches your fly, and the 📡 depth finder on the right of the lake shows fish marks by depth with your fly depth highlighted. A fish swimming under the bobber only bites when your fly depth exactly matches that fish — wrong depth, it passes under with no bite and the game tells you what depth to change to. You can change Depth mid-cast. Twitch draws the nearest matching-depth fish; the whistle puts a fish at your fly depth in your lane for the almost-immediate bite — deep whistle bites are walleye or lake trout only. Fish shadows also cruise slower now, including the twitch-reacting fish.</li>
 <li><strong>New cast-and-retrieve loop:</strong> Cast far, past the cruising fish shadows. Push and hold <strong>Hold to Retrieve</strong> to bring the bobber toward you at one slow speed; let go and it stops right there. Line it up with a shadow’s lane, wait for that fish to swim under the bobber, and set the hook when it goes down. You can set the hook whenever you choose — early sets spook the fish.</li>
 <li><strong>Seven lakes, real species:</strong> Carter Lake, Horsetooth, Lake John, Delaney Butte, KOA, Eleven Mile, and Spinney each draw from that lake’s actual fish. Lake John is rainbow, cutbow, and Snake River cutthroat. Delaney Butte is brown-heavy. KOA is rainbow, cutbow, and bass. Carter and Horsetooth mix trout with walleye, bass, and panfish. Brook trout are gone — none of these lakes list them.</li>
 <li><strong>Trophies:</strong> Carter Lake holds only the occasional trophy, about 1 in 100 landed fish. Lake John and Delaney Butte hold rare trophies, about 1 in 50. Eleven Mile and Spinney are trophy-only — every fish landed there is a trophy, with a gold trophy card. Horsetooth and KOA do not roll trophies.</li>
+<li><strong>Species depth bands:</strong> Trout stay 4–10 ft. Walleye are the deepest fish where they live, below the trout at 12–14 ft, and lake trout use those same deep settings; if a lake has walleye and lake trout together, only those two are deep. The depth finder marks deep fish so you know a 12 or 14 ft fly is fishing for walleye or lake trout, not trout.</li>
 <li><strong>Fly rules that matter:</strong> Walleye only hit leeches. Northern pike at Eleven Mile and Spinney only hit leeches and chironomids. Kokanee are rare at Carter Lake. Fish sizes now match the species, so panfish no longer show up at trout size.</li>
 <li><strong>Docks and shoreline:</strong> Carter Lake and KOA are fished from a wooden dock in the foreground — rod, line, cast, bucket, rope, and dock sign included. Horsetooth, Lake John, and Delaney Butte stay shore-cast.</li>
 <li><strong>Glass water and chop:</strong> Glass is the new default, with a smooth mountain reflection and a bobber that barely sways. Light ripple rocks and tilts the bobber much more. Rising fish, ripples, and big readable fish shadows keep the water alive.</li>
@@ -391,6 +392,40 @@ const FLIES=[
  {id:'scud',name:'Scud',emoji:'🦐',note:'small twitches'},
  {id:'damsel',name:'Damsel Nymph',short:'Damsel',emoji:'🦟',note:'slow swim'}];
 const DEPTHS=[4,6,8,10,12,14];
+const SHALLOW_DEPTHS=[4,6,8,10],DEEP_DEPTHS=[12,14];
+// Species depth bands (Thomas): trout and every other shallow species stay
+// 4-10 ft. ONLY walleye and lake trout live deep at 12-14 ft; where a lake
+// has both, both are deep together. No occasional deep trout.
+const DEEP_SPECIES=['Walleye','Lake trout'];
+const SHADOW_SPECIES={
+ 'Carter Lake':{shallow:[['Rainbow trout',42],['Cutthroat trout',13],['Splake',13],['Brown trout',9],['Kokanee salmon',1],['Yellow perch',5],['Largemouth bass',5],['Bluegill',4]],deep:['Walleye']},
+ 'Horsetooth':{shallow:[['Rainbow trout',25],['Cutbow trout',15],['Brown trout',15],['Smallmouth bass',10],['Cutthroat trout',8],['Splake',7],['Largemouth bass',5],['Yellow perch',3],['Bluegill',2],['Black crappie',2],['Common carp',1]],deep:['Walleye']},
+ 'Lake John':{shallow:[['Rainbow trout',45],['Cutbow trout',30],['Snake River cutthroat trout',25]],deep:[]},
+ 'Delaney Butte':{shallow:[['Brown trout',40],['Rainbow trout',30],['Cutbow trout',15],['Snake River cutthroat trout',15]],deep:[]},
+ 'KOA':{shallow:[['Rainbow trout',45],['Cutbow trout',35],['Largemouth bass',20]],deep:[]},
+ 'Eleven Mile':{shallow:[['Rainbow trout',30],['Brown trout',25],['Cutbow trout',15],['Cutthroat trout',15],['Northern pike',10],['Kokanee salmon',5]],deep:[]},
+ 'Spinney':{shallow:[['Rainbow trout',30],['Cutbow trout',30],['Brown trout',20],['Cutthroat trout',10],['Northern pike',10]],deep:[]}};
+function isDeepSpecies(name){return DEEP_SPECIES.includes(name)}
+function deepSpeciesHere(){let lake=document.getElementById('ss104-lakeSel')?.value||'Carter Lake';
+ // Walleye only hit leeches, so a deep walleye shadow only shows on a leech.
+ // Lake trout use the same deep settings on any fly.
+ return (SHADOW_SPECIES[lake]?.deep||[]).filter(n=>n!=='Walleye'||fly.id==='leech')}
+function pickWeighted(list){let roll=Math.random()*list.reduce((a,f)=>a+f[1],0);
+ for(let f of list){if((roll-=f[1])<0)return f[0]}return list[0][0]}
+function assignShadowDepths(){ensureShadows();
+ let lake=document.getElementById('ss104-lakeSel')?.value||'Carter Lake';
+ let deep=deepSpeciesHere();
+ // One deep shadow per deep species present: walleye + lake trout together
+ // means one of each down deep, and nobody else below 10 ft.
+ let order=[...fishShadow].sort(()=>Math.random()-.5);
+ fishShadow.forEach(f=>{f.wrongPassAt=0;
+  // Slow cruise (Thomas): cap every shadow, including the formerly fast one.
+  f.v=(f.v<0?-1:1)*(.00026+Math.random()*.0002)});
+ order.forEach((f,i)=>{
+  if(i<deep.length){f.species=deep[i];f.depthFt=DEEP_DEPTHS[Math.floor(Math.random()*DEEP_DEPTHS.length)]}
+  else{f.species=pickWeighted(SHADOW_SPECIES[lake]?.shallow||SHADOW_SPECIES['Carter Lake'].shallow);
+   f.depthFt=SHALLOW_DEPTHS[Math.floor(Math.random()*SHALLOW_DEPTHS.length)]}});
+ newOuting();updateFinder()}
 let fly=FLIES[1], biting=[8,12], state='idle', t0=performance.now();
 let casts=0,landed=0,fastest=null,streak=0,whistles=5,sound=true;
 let castStart=0,castToken=0,biteAt=0,takeAt=0,takeType='',drag=0,lineBendShown=0,mendAt=0,twitchAt=0,twitches=0,mends=0,spooked=false,rodBend=0,splash=[],ripples=[],twitchPulses=[],fishShadow=[],rises=[],smoke=[]; // drag = line bow 0..1; lineBendShown eases toward it so Mend visibly straightens
@@ -418,13 +453,14 @@ function stats(){syncProductionHooks();$('ss104-casts').textContent=casts;$('ss1
  $('ss104-whistleBtn').textContent='🐟 Whistle ×'+whistles;updateFinder();
  let pb=null;try{pb=JSON.parse(storeGet('ss-pb')||'null')}catch(e){pb=null}let pbEl=$('pb');if(pbEl)pbEl.textContent=pb?`Personal best: ${pb.trophy?'🏆 Trophy ':''}${pb.species}, ${pb.inches}" on a ${pb.fly} at ${pb.depth} ft.`:'Personal best: none yet.'}
 FLIES.forEach(f=>{let b=document.createElement('button');b.type='button';b.className='ss104-chip';b.textContent=f.emoji+' '+(f.short||f.name);b.setAttribute('aria-label',f.name);b.title=f.note;b.setAttribute('aria-pressed',f===fly);
- b.onclick=()=>{let changed=fly!==f;fly=f;[...$('ss104-flies').children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');if(!(changed&&invalidateCast('Fly changed to '+f.name)))msg(f.name+': '+f.note+'. Cast when ready.')};$('ss104-flies').appendChild(b)});
+ b.onclick=()=>{let changed=fly!==f;fly=f;assignShadowDepths();[...$('ss104-flies').children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');if(!(changed&&invalidateCast('Fly changed to '+f.name)))msg(f.name+': '+f.note+'. Cast when ready.')};$('ss104-flies').appendChild(b)});
 DEPTHS.forEach(d=>{let o=document.createElement('option');o.value=d;o.textContent=d+' ft';if(d===8)o.selected=true;$('ss104-depth').appendChild(o)});
 function flyDepth(){return +$('ss104-depth').value}
 function depthMatch(f){return f&&f.depthFt===flyDepth()}
 function updateFinder(){let ds=[...new Set(fishShadow.map(f=>f.depthFt).filter(Boolean))].sort((a,b)=>a-b);
  let el=$('ss104-depthHud');if(!el)return;
- el.textContent='📡 Fish '+(ds.length?ds.join('/')+' ft':'—')+' · Fly '+flyDepth()+' ft'+(ds.includes(flyDepth())?' ✓':' ✗');
+ let deepNames=[...new Set(fishShadow.filter(f=>f.depthFt>10).map(f=>f.species).filter(Boolean))];
+ el.textContent='📡 Fish '+(ds.length?ds.join('/')+' ft':'—')+(deepNames.length?' · deep: '+deepNames.join(' + '):'')+' · Fly '+flyDepth()+' ft'+(ds.includes(flyDepth())?' ✓':' ✗');
  el.style.background=ds.includes(flyDepth())?'rgba(6,95,70,.88)':'rgba(120,53,15,.88)'}
 function newOuting(){biting=[...new Set(fishShadow.map(f=>f.depthFt).filter(Boolean))].sort((a,b)=>a-b);if(!biting.length)biting=[8,12];
  let chop=$('ss104-water').value==='chop';$('ss104-cond').textContent=(chop?'〰️ Light ripple':'☀️ Glass calm')+(isDockLake()?' · '+dockLabel():' · watch shadows');}
@@ -432,13 +468,13 @@ newOuting();
 $('ss104-water').onchange=newOuting;
 $('ss104-depth').onchange=()=>{stats();let d=flyDepth(),hit=fishShadow.some(f=>f.depthFt===d);
  msg(hit?`Fly now at ${d} ft — finder shows fish at ${d} ft. Line the bobber up with a ${d} ft shadow and wait for it to swim under.`
-        :`Fly now at ${d} ft — finder shows no fish at ${d} ft, so no bite at this depth. Match a fish depth on the finder.`)};
+        :`Fly now at ${d} ft — finder shows no fish at ${d} ft, so no bite at this depth.${d>10?' Only walleye and lake trout live that deep; trout stay 4–10 ft.':''} Match a fish depth on the finder.`)};
 // Carter Lake and KOA are dock lakes (Thomas): cast from a wooden dock.
 // Horsetooth, Lake John, and Delaney Butte keep the original shore-cast view.
 function isDockLake(){return $('ss104-lakeSel').value==='Carter Lake'||$('ss104-lakeSel').value==='KOA'}
 function dockLabel(){return $('ss104-lakeSel').value==='KOA'?'KOA dock':'Carter dock'}
 function rodTip(){return isDockLake()?{x:.735-rodBend*.02,y:.705-rodBend*.06}:{x:.84,y:.80}}
-$('ss104-lakeSel').onchange=()=>{let chop=$('ss104-water').value==='chop';
+$('ss104-lakeSel').onchange=()=>{assignShadowDepths();let chop=$('ss104-water').value==='chop';
  $('ss104-cond').textContent=(chop?'〰️ Light ripple':'☀️ Glass calm')+(isDockLake()?' · '+dockLabel():' · watch shadows');
  if(invalidateCast('Lake changed to '+$('ss104-lakeSel').value))return;
  if(state==='idle')msg(($('ss104-lakeSel').value==='Eleven Mile'||$('ss104-lakeSel').value==='Spinney')
@@ -475,7 +511,7 @@ function puffSmoke(big=true){let n=big?26:14;
    vx:(Math.random()-.62)*.0016,vy:-(.0026+Math.random()*.0022),
    r:.035+Math.random()*.05,life:1,delay,spin:Math.random()*6.28})}}
 $('ss104-castBtn').onclick=()=>{casts++;state='casting';retrieving=false;biteFish=null;castStart=performance.now();ind.visible=true;ind.sink=0;ind.slide=0;drag=0;lineBendShown=0;mendAt=0;twitchAt=0;twitchPulses=[];twitches=0;mends=0;spooked=false;rodBend=.25;
- ind.x=.50;ind.y=.53;ensureShadows();let _pool=[...DEPTHS].sort(()=>Math.random()-.5);fishShadow.forEach((f,i)=>{f.depthFt=_pool[i%_pool.length];f.wrongPassAt=0});newOuting();
+ ind.x=.50;ind.y=.53;assignShadowDepths();
  // Schedule landing FIRST so no later UI error can strand the game in 'casting'
  // (that bug disabled Retrieve/Twitch/Mend/whistle-bite/line-bend: all need 'waiting').
  let _tok=++castToken;setTimeout(()=>landCast(_tok),950);
@@ -488,10 +524,8 @@ function ensureShadows(){let lanes=[.59,.65,.71,.77,.83];
  // Fish cruise at different depths (Thomas): each shadow carries a depthFt
  // from the depth choices, shown on the shadow and the depth finder.
  // A bite only happens when fly depth exactly matches that fish's depth.
- let pool=[...DEPTHS].sort(()=>Math.random()-.5);
  while(fishShadow.length<5){let i=fishShadow.length,dir=i%2? -1:1;
-  fishShadow.push({x:dir>0?.08+Math.random()*.25:.92-Math.random()*.25,y:lanes[i%lanes.length],v:dir*(.00045+Math.random()*.00035),s:1+Math.random()*.45,lane:lanes[i%lanes.length],depthFt:pool[i%pool.length],wrongPassAt:0})}
- fishShadow.forEach((f,i)=>{if(!f.depthFt)f.depthFt=pool[i%pool.length]})}
+  fishShadow.push({x:dir>0?.08+Math.random()*.25:.92-Math.random()*.25,y:lanes[i%lanes.length],v:dir*(.00026+Math.random()*.0002),s:1+Math.random()*.45,lane:lanes[i%lanes.length],depthFt:8,species:'Rainbow trout',wrongPassAt:0})}}
 function startRetrieve(){if(retrieving)return;retrieving=true;lastRetrieveTick=performance.now();lastWake=0;
  msg('Retrieving… keep holding to pull the bobber toward you. Let go to stop in a shadow lane.');beep(480,.08,'triangle',.05);setButtons()}
 function stopRetrieve(announce=true){if(!retrieving)return;retrieving=false;
@@ -527,20 +561,26 @@ $('ss104-twitchBtn').onclick=()=>{if(state==='idle'){msg('Cast far first. After 
  if(state==='take'){msg('That shadow is under the bobber — set the hook!');return}
  twitches++;twitchPulse();addRipple(ind.x,ind.y,true);ensureShadows();
  let _cand=fishShadow.filter(f=>depthMatch(f));let _pool2=_cand.length?_cand:fishShadow;let near=_pool2.reduce((a,f)=>Math.abs(f.y-ind.y)+Math.abs(f.x-ind.x)<Math.abs(a.y-ind.y)+Math.abs(a.x-ind.x)?f:a,_pool2[0]);
- if(near){near.y+=(ind.y-near.y)*.55;near.lane=near.y;near.v=(ind.x>=near.x?1:-1)*Math.max(Math.abs(near.v)*1.6,.00115);
+ if(near){near.y+=(ind.y-near.y)*.55;near.lane=near.y;near.v=(ind.x>=near.x?1:-1)*Math.min(.00062,Math.max(Math.abs(near.v)*1.35,.0005));
   near.reactUntil=performance.now()+1400} // shadow visibly turns, speeds up, flashes amber
  if(fly.id==='chironomid'&&twitches>3){spooked=true;msg('Easy — too many twitches can spook a chironomid fish. Hold still now.')}
  else msg(depthMatch(near)?`Fly twitched. The ${near.depthFt} ft shadow turns toward the bobber — your fly matches at ${flyDepth()} ft. Keep it in that lane.`:`Fly twitched, but that fish is at ${near?near.depthFt:'?'} ft and your fly is at ${flyDepth()} ft — no bite until depths match. Change Depth.`);
  beep(660,.09,'triangle',.07);setTimeout(()=>beep(880,.08,'triangle',.05),70);setButtons()};
 $('ss104-whistleBtn').onclick=()=>{if(whistles<=0){puffSmoke(false);msg('No whistles left this outing. Change depth or fly.');return}
  if(state!=='waiting'){puffSmoke(false);msg('Cast first, then whistle — no whistle used.');return}
+ let _deep=deepSpeciesHere();
+ if(flyDepth()>10&&!_deep.length){puffSmoke(false);
+  msg('Whistle held — only walleye and lake trout live at '+flyDepth()+' ft, and none can hit this fly here. Trout stay 4–10 ft: change Depth to 10 ft or shallower'+(fly.id!=='leech'?', or switch to a Balanced Leech for deep walleye':'')+', then whistle. No whistle used.');return}
  whistles--;puffSmoke(true);beep(1250,.35,'sine',.06);buzz(30);
  // Whistle guarantee: nearest shadow is placed just beside the bobber, in the bobber's exact lane,
  // swimming straight under it for an almost immediate bite (~0.7s). Retrieve stops so the lane holds.
  retrieving=false;spooked=false;ensureShadows();
  let near=fishShadow.reduce((a,f)=>Math.abs(f.x-ind.x)+Math.abs(f.y-ind.y)<Math.abs(a.x-ind.x)+Math.abs(a.y-ind.y)?f:a,fishShadow[0]);
- let side=near.x<=ind.x?-1:1;near.x=Math.max(.06,Math.min(.94,ind.x+side*.16));near.y=ind.y;near.lane=ind.y;near.v=-side*.0023;near.depthFt=flyDepth();newOuting();stats();
- addRipple(near.x,near.y);msg('Whistle… fish rises to your fly at '+flyDepth()+' ft, in your lane, swimming under the bobber. Get ready — set the hook when it goes down!');stats();setButtons()};
+ let side=near.x<=ind.x?-1:1;near.x=Math.max(.06,Math.min(.94,ind.x+side*.16));near.y=ind.y;near.lane=ind.y;near.v=-side*.00155;
+ if(flyDepth()>10){near.species=_deep[Math.floor(Math.random()*_deep.length)]}
+ else if(isDeepSpecies(near.species)){near.species=pickWeighted(SHADOW_SPECIES[$('ss104-lakeSel').value]?.shallow||SHADOW_SPECIES['Carter Lake'].shallow)}
+ near.depthFt=flyDepth();newOuting();stats();
+ addRipple(near.x,near.y);msg('Whistle… '+(near.species?near.species+' ':'fish ')+'at your fly depth '+flyDepth()+' ft, in your lane, swimming under the bobber. Get ready — set the hook when it goes down!');stats();setButtons()};
 function endCast(text,whyText){state='idle';retrieving=false;biteFish=null;ind.visible=false;rodBend=0;drag=0;lineBendShown=0;msg(text);why(whyText);setButtons()}
 $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast far first, retrieve into a shadow lane, and set when the fish swims under the bobber.');buzz(25);return}
  if(state==='casting'){streak=0;buzz([40,40,40]);endCast('Set in mid-cast — rig pulled back. Cast far again.','Let the bobber land far, retrieve it into a shadow lane, then set on the bite.');return}
@@ -581,8 +621,13 @@ $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast
  const TROPHY_ONLY=new Set(['Eleven Mile','Spinney']);
  let lakeName=$('ss104-lakeSel').value;
  let trophyPool=TROPHY_SPECIES[lakeName]||null;
- let isTrophy=TROPHY_ONLY.has(lakeName)||(!!trophyPool&&Math.random()<(TROPHY_RATES[lakeName]||0));
+ let biteSpecies=biteFish?.species||null;
+ let isTrophy=TROPHY_ONLY.has(lakeName)||(!!trophyPool&&trophyPool.some(f=>f[0]===biteSpecies)&&Math.random()<(TROPHY_RATES[lakeName]||0));
  let pool=isTrophy?trophyPool:(LAKE_SPECIES[lakeName]||LAKE_SPECIES['Carter Lake']);
+ // Depth bands at landing too: below 10 ft only walleye/lake trout can be
+ // landed; at 10 ft or shallower, deep species are excluded.
+ pool=pool.filter(f=>flyDepth()>10?isDeepSpecies(f[0]):!isDeepSpecies(f[0]));
+ if(!pool.length)pool=(LAKE_SPECIES[lakeName]||LAKE_SPECIES['Carter Lake']).filter(f=>!isDeepSpecies(f[0]));
  // Species-fly gating (Thomas): walleye only hit leeches — trophy walleye too.
  // On any other fly, walleye are removed from the pool entirely, so they can
  // never be landed; their weight redistributes across the remaining species.
@@ -591,8 +636,9 @@ $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast
  // hit leeches and chironomids. On scud or damsel, pike are removed entirely.
  if((lakeName==='Eleven Mile'||lakeName==='Spinney')&&fly.id!=='leech'&&fly.id!=='chironomid')
   pool=pool.filter(f=>f[0]!=='Northern pike');
- let roll=Math.random()*pool.reduce((a,f)=>a+f[1],0),pick=pool[0];
- for(let f of pool){if((roll-=f[1])<0){pick=f;break}}
+ let pick=pool.find(f=>f[0]===biteSpecies)||null;
+ if(!pick){let roll=Math.random()*pool.reduce((a,f)=>a+f[1],0);pick=pool[0];
+  for(let f of pool){if((roll-=f[1])<0){pick=f;break}}}
  let species=pick[0];
  let inches=(pick[2]+Math.random()*(pick[3]-pick[2])+(+$('ss104-depth').value>=10?.7:0)).toFixed(1),d=$('ss104-depth').value;
  let whyText=`${grade} in ${Math.round(ms)} ms. That fish was at ${d} ft and your ${fly.name} matched it at ${d} ft — correct depth gets the bite. ${drag>.45?'Line was dragging, so mend sooner next cast.':'Line stayed in the zone.'} The shadow swam under the bobber in its lane.`;
@@ -611,7 +657,7 @@ $('ss104-shareBtn').onclick=async()=>{let text=$('ss104-fishTitle').textContent+
  try{if(navigator.share)await navigator.share({title:'Stillwater Strike',text,url:location.href});else{await navigator.clipboard.writeText(text+' '+location.href);$('ss104-shareBtn').textContent='Copied!'}}catch(e){}};
 $('ss104-soundBtn').onclick=e=>{sound=!sound;e.currentTarget.textContent=sound?'🔊':'🔇';e.currentTarget.setAttribute('aria-pressed',sound)};
 // ambient life: keep clearly visible shadows cruising set lanes
-ensureShadows();
+assignShadowDepths();
 setInterval(()=>{ensureShadows();
  if(Math.random()<.35)addRipple(.12+Math.random()*.76,.52+Math.random()*.36);
  if(Math.random()<.25)rises.push({x:.15+Math.random()*.7,y:.54+Math.random()*.3,life:1});
@@ -678,6 +724,7 @@ function drawFinder(W,H){let x=W*.865,y=H*.515,w=W*.125,h=H*.30;ctx.save();
   ctx.fillStyle=d===flyDepth()?'#fbbf24':'rgba(255,255,255,.75)';ctx.font='800 17px system-ui';ctx.textAlign='left';
   ctx.fillText(d+'ft',x+10,ry-4);
   fishShadow.filter(f=>f.depthFt===d).forEach(f=>{ctx.fillStyle=d===flyDepth()?'#34d399':'#e2e8f0';
+   if(d>10&&f.species){ctx.font='900 15px system-ui';ctx.textAlign='right';ctx.fillText(f.species==='Walleye'?'W':'LT',x+w-6,ry-14);ctx.textAlign='left'}
    ctx.beginPath();ctx.ellipse(x+w*.62,ry-6,13,5,0,0,7);ctx.fill();
    ctx.beginPath();ctx.moveTo(x+w*.62-13,ry-6);ctx.lineTo(x+w*.62-22,ry-12);ctx.lineTo(x+w*.62-22,ry);ctx.closePath();ctx.fill()})});
  ctx.fillStyle='#fbbf24';ctx.font='900 16px system-ui';ctx.textAlign='center';
@@ -709,7 +756,7 @@ function draw(now){let W=cv.width,H=cv.height,t=(now-t0)/1000;ctx.clearRect(0,0,
   ctx.beginPath();ctx.moveTo(W*.06,ind.y*H);ctx.lineTo(W*.94,ind.y*H);ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle='rgba(255,255,255,.9)';ctx.font='700 20px system-ui';ctx.textAlign='left';ctx.fillText('bobber lane',W*.07,ind.y*H-12);ctx.restore()}
  ensureShadows();fishShadow.forEach(f=>{if(f.x>1.12){f.x=-.1;f.v=Math.abs(f.v)}if(f.x<-.12){f.x=1.1;f.v=-Math.abs(f.v)}
-  f.x+=f.v*(state==='waiting'?1.35:1);
+  f.x+=f.v;
   if(f.reactUntil&&now<f.reactUntil){let rp=1-(f.reactUntil-now)/1400;
    ctx.save();ctx.strokeStyle=`rgba(245,158,11,${.95-rp*.55})`;ctx.lineWidth=5;
    ctx.beginPath();ctx.ellipse(f.x*W,f.y*H,(86+rp*36)*f.s,(30+rp*14)*f.s,0,0,7);ctx.stroke();
@@ -721,7 +768,7 @@ function draw(now){let W=cv.width,H=cv.height,t=(now-t0)/1000;ctx.clearRect(0,0,
   ctx.beginPath();ctx.moveTo(-8,-15);ctx.lineTo(18,-30);ctx.lineTo(28,-12);ctx.closePath();ctx.fill();
   ctx.fillStyle='rgba(255,255,255,.16)';ctx.beginPath();ctx.ellipse(18,-6,34,6,-.08,0,7);ctx.fill();ctx.restore();
    if(f.depthFt){ctx.save();ctx.font='900 21px system-ui';ctx.textAlign='center';
-    let lab=f.depthFt+' ft'+(depthMatch(f)?' ✓':''),lw=ctx.measureText(lab).width+18;
+    let lab=f.depthFt+' ft'+(f.depthFt>10&&f.species?' '+f.species:'')+(depthMatch(f)?' ✓':''),lw=ctx.measureText(lab).width+18;
     ctx.fillStyle=depthMatch(f)?'rgba(6,95,70,.88)':'rgba(8,35,45,.78)';
     ctx.beginPath();if(ctx.roundRect)ctx.roundRect(f.x*W-lw/2,f.y*H-58,lw,30,15);else ctx.rect(f.x*W-lw/2,f.y*H-58,lw,30);ctx.fill();
     ctx.fillStyle='#fff';ctx.fillText(lab,f.x*W,f.y*H-36);ctx.restore()}});
