@@ -215,9 +215,9 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <section id="ss104-game" class="ss-game" aria-label="Stillwater Strike fishing game">
 <div class="ss104-wrap">
 <div class="ss104-header"><div><h2 class="ss104-title">Stillwater Strike</h2><p class="ss104-sub">Read the indicator, not the ripples around it.</p></div><div class="ss104-headBtns"><button type="button" class="ss104-soundBtn" id="ss104-soundBtn" aria-pressed="true" aria-label="Toggle sound">🔊</button><div class="ss104-ver">v100.04</div></div></div>
-<section class="ss104-stats" aria-label="Score">
+<section class="ss104-stats" aria-label="Score" style="grid-template-columns:repeat(5,1fr)">
 <div class="ss104-stat"><b id="ss104-casts">0</b><span>Casts</span></div><div class="ss104-stat"><b id="ss104-landed">0</b><span>Landed</span></div>
-<div class="ss104-stat"><b id="ss104-fastest">—</b><span>Fastest set</span></div><div class="ss104-stat"><b id="ss104-streak">0</b><span>Streak</span></div></section>
+<div class="ss104-stat"><b id="ss104-fastest">—</b><span>Fastest set</span></div><div class="ss104-stat"><b id="ss104-streak">0</b><span>Streak</span></div><div class="ss104-stat" id="ss-total" hidden><b id="ss-total-count">—</b><span>Games played</span></div></section>
 
 <section class="ss104-stage" aria-label="Lake game">
 <canvas id="ss104-lake" width="800" height="1000"></canvas>
@@ -262,6 +262,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <details class="ss-release" id="ss-version"><summary>Version 100.04 · What’s new</summary>
 <p><strong>100.04 is the big lake update.</strong> Stillwater Strike now fishes like a real Colorado stillwater outing: pick the lake, read the shadows, work the bobber into their lane, and set the hook when a fish swims under it.</p>
 <ul>
+<li><strong>Games-played counter restored:</strong> The site-wide counter was still counting finished rounds but was hidden inside the old game container after the 100.04 merge. It is back in the stats strip at the top of the game and updates when you tap Finish.</li>
 <li><strong>Hook timing in seconds:</strong> Fastest set, fish cards, and logged rounds now show seconds like 1.9s instead of milliseconds.</li>
 <li><strong>Bug fix:</strong> A missing personal-best element was throwing an error that stranded casts mid-air, which disabled Retrieve, Twitch, Mend, the whistle bite, and line bend. Fixed and hardened so a cast always lands; every button was audited.</li>
 <li><strong>Depth finder — correct depth or no bite:</strong> Trout and the other shallow fish cruise at 4–10 ft. Only walleye and lake trout live deep, at 12–14 ft — where a lake has both, both are deep together, and no other species goes below 10 ft. Every shadow is tagged with its depth, green ✓ when it matches your fly, and the 📡 depth finder on the right of the lake shows fish marks by depth with your fly depth highlighted. A fish swimming under the bobber only bites when your fly depth exactly matches that fish — wrong depth, it passes under with no bite and the game tells you what depth to change to. You can change Depth mid-cast. Twitch draws the nearest matching-depth fish; the whistle puts a fish at your fly depth in your lane for the almost-immediate bite — deep whistle bites are walleye or lake trout only. Fish shadows also cruise slower now, including the twitch-reacting fish.</li>
@@ -301,7 +302,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <div id="ss-cast-tools" hidden><button type="button" id="ss-retrieve-slow" hidden>Slow retrieve</button><button type="button" id="ss-retrieve-quick" hidden>Quick retrieve</button><button type="button" id="ss-indicator-twitch">Twitch</button><button type="button" id="ss-fish-whistle">Fish whistle</button><span id="ss-whistles-left"></span></div>
 <details id="ss-rig" hidden open><summary>Rig: <b id="ss-rig-setup">Balanced Leech · 5 ft</b></summary><label>Fly <select id="ss-rig-fly"><option value="balanced">Balanced Leech</option><option value="micro">Micro Leech</option><option value="ronnie">Frank’s Red Hot Ronnie 2.0</option><option value="scud">Bling Scud</option></select></label><label>Depth <select id="ss-rig-depth"><option value="2">2 ft</option><option value="5" selected>5 ft</option><option value="8">8 ft</option></select></label><p id="ss-rig-note"></p><a id="ss-rig-shop" href="/flies/balanced-leech.html">See this fly</a></details>
 <div id="ss-entry" hidden><label for="ss-score-name">Nickname or handle</label><input id="ss-score-name" maxlength="24"><button type="button" id="ss-log">Log score</button><p id="ss-outing-note"></p></div>
-<p id="ss-mode-note" hidden></p><p id="ss-total" hidden>Games played: <strong id="ss-total-count"></strong></p>
+<p id="ss-mode-note" hidden></p>
 </div>
 
 <details id="ss-app-install">
@@ -689,7 +690,7 @@ function openLogRound(round){
  $('ss104-logNote').textContent=publicOption?'Logging also saves this round to your history on this device.':round.landed===0?'Land a fish to qualify for High Scores. You can still save this round on this device.':'High Scores is not available for this round. You can still save it on this device.';
  renderRecentRounds();if(d&&!d.open)try{d.showModal()}catch(e){}setTimeout(()=>$('ss104-logName')?.focus(),50);
 }
-function countFinishedRound(){try{let u=new URL(document.querySelector('meta[name="stillwater-counter"]')?.content);if(u.protocol!=='https:'||u.pathname!=='/v1/finished-rounds')return;fetch(u.href,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})}catch(e){}}
+function countFinishedRound(){try{let u=new URL(document.querySelector('meta[name="stillwater-counter"]')?.content);if(u.protocol!=='https:'||u.pathname!=='/v1/finished-rounds')return;fetch(u.href,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Number.isSafeInteger(d.total)){let c=document.getElementById('ss-total-count'),w=document.getElementById('ss-total');if(c)c.textContent=d.total.toLocaleString();if(w)w.hidden=false}}).catch(()=>{})}catch(e){}}
 async function logLakeRound(wantsPublic){
  const round=pendingRound;if(!round||round.posting)return;
  const input=$('ss104-logName'),name=input.value.trim(),note=$('ss104-logNote'),button=$('ss104-logBtn');
