@@ -238,7 +238,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <button type="button" class="ss104-small" id="ss104-mendBtn">〰️ Mend</button>
 <button type="button" class="ss104-small" id="ss104-twitchBtn">✨ Twitch</button>
 <button type="button" class="ss104-small" id="ss104-whistleBtn">🐟 Whistle ×3</button>
-<button type="button" class="ss104-small" id="ss104-finishBtn">Finish</button>
+<button type="button" class="ss104-small" id="ss104-finishBtn">Log score</button>
 </div>
 <p class="ss104-pb" id="pb">Personal best: none yet.</p><div class="ss104-why" id="ss104-why"><strong>Why that worked:</strong> cast far, hold Retrieve to bring the bobber into a shadow’s lane, let go to stop in line, and set when that fish swims under the bobber.</div>
 </section>
@@ -266,13 +266,13 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <span><strong id="ss-all-casts">—</strong> casts</span>
 <span><strong id="ss-all-fish">—</strong> fish caught</span>
 </div>
-<div id="ss-all-note" style="font-size:.82rem;opacity:.8;margin-top:.35rem">Casts and fish totals start counting for everyone once the counter update is live.</div>
+<div id="ss-all-note" style="font-size:.82rem;opacity:.8;margin-top:.35rem">Casts and fish record live for everyone — no Finish needed — once the counter update is live. Until then they queue on this device and send when it is.</div>
 </section>
 <details class="ss-release" id="ss-version"><summary>Version 100.04 · What’s new</summary>
 <p><strong>100.04 is the big lake update.</strong> Stillwater Strike now fishes like a real Colorado stillwater outing: pick the lake, read the shadows, work the bobber into their lane, and set the hook when a fish swims under it.</p>
 <ul>
-<li><strong>All-time totals:</strong> the counter is historical, not your session — all-players games, casts, and fish totals live below the game, not in the play area. The top strip says Outing casts / Outing fish for the current outing only.</li>
-<li><strong>Games-played counter restored:</strong> The site-wide counter was still counting finished rounds but was hidden inside the old game container after the 100.04 merge. It is back in the stats strip at the top of the game and updates when you tap Finish.</li>
+<li><strong>All-time totals:</strong> the counter is historical, not your session — all-players games, casts, and fish totals live below the game, not in the play area. Casts and fish record live as they happen, so an outing you never finish still counts; a game counts when its first cast is made. The top strip says Outing casts / Outing fish for the current outing only.</li>
+<li><strong>Games-played counter restored:</strong> The site-wide counter was still counting finished rounds but was hidden inside the old game container after the 100.04 merge. It is back in the stats strip at the top of the game and updates live as you play.</li>
 <li><strong>Hook timing in seconds:</strong> Fastest set, fish cards, and logged rounds now show seconds like 1.9s instead of milliseconds.</li>
 <li><strong>Bug fix:</strong> A missing personal-best element was throwing an error that stranded casts mid-air, which disabled Retrieve, Twitch, Mend, the whistle bite, and line bend. Fixed and hardened so a cast always lands; every button was audited.</li>
 <li><strong>Depth finder — correct depth or no bite:</strong> Trout and the other shallow fish cruise at 4–10 ft. Only walleye and lake trout live deep, at 12–14 ft — where a lake has both, both are deep together, and no other species goes below 10 ft. Every shadow is tagged with its depth, green ✓ when it matches your fly, and the 📡 depth finder on the right of the lake shows fish marks by depth with your fly depth highlighted. A fish swimming under the bobber only bites when your fly depth exactly matches that fish — wrong depth, it passes under with no bite and the game tells you what depth to change to. You can change Depth mid-cast. Twitch draws the nearest matching-depth fish; the whistle puts a fish at your fly depth in your lane for the almost-immediate bite — deep whistle bites are walleye or lake trout only. Fish shadows also cruise slower now, including the twitch-reacting fish.</li>
@@ -289,8 +289,8 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <li><strong>Mend and Twitch:</strong> Both buttons are always tappable. After the cast, the fishing line slowly bows and bends with drag (about 30 seconds to full bow on glass, about 15 seconds in chop); tap Mend and watch it straighten without pulling the bobber out of its lane. Twitch is now unmistakable — amber pulse rings, a bobber hop, splash, buzz, and the nearest shadow flashes and turns toward the fly. Over-twitching a chironomid can still spook fish.</li>
 <li><strong>Fish whistle:</strong> Three fish-calling whistles per outing. A successful whistle brings a fish to your fly depth, right in the bobber’s lane, for an almost immediate bite. You can puff the smoke whenever you want — unlimited puffs, even before casting or after the three fish calls are used up.</li>
 <li><strong>Fish cards and feedback:</strong> Landed fish show species, size, lake, fly, depth, hook-set grade, reaction time, and why that cast worked. Share the fish, chase streaks, and beat your personal best. Sound and phone vibration are included where supported.</li>
-<li><strong>Phone-first:</strong> Every game control fits on one phone screen without scrolling — flies, depth, water, lake, Cast far, Set the hook, Hold to Retrieve, Mend, Twitch, Whistle, Finish, and sound. Layout polish after launch: the lake is taller, stats sit in one slim strip, fly and action buttons are compact one-line buttons, and the selected fly now highlights properly.</li>
-<li><strong>Boards, Dock Talk, install, and offline:</strong> High scores, Dock Talk, Home Screen install, app notifications, and offline practice remain on this page below the game. Tap Finish and the log-round form opens like the first versions: add your handle and tap Log round to save the round to your personal history on this browser, update your personal best, and add to the games-played counter. When online, rounds with a catch can also be posted to High Scores with a public nickname, fish count, and fastest hook set.</li>
+<li><strong>Phone-first:</strong> Every game control fits on one phone screen without scrolling — flies, depth, water, lake, Cast far, Set the hook, Hold to Retrieve, Mend, Twitch, Whistle, Log score, and sound. Layout polish after launch: the lake is taller, stats sit in one slim strip, fly and action buttons are compact one-line buttons, and the selected fly now highlights properly.</li>
+<li><strong>Boards, Dock Talk, install, and offline:</strong> High scores, Dock Talk, Home Screen install, app notifications, and offline practice remain on this page below the game. Tap Log score and the log-round form opens like the first versions: add your handle and tap Log round to save the round to your personal history on this browser, update your personal best, and add to the games-played counter. When online, rounds with a catch can also be posted to High Scores with a public nickname, fish count, and fastest hook set.</li>
 <li><strong>100.03:</strong> Fly and depth choices, flat water or chop, long cast with slow or quick retrieve, false bumps, fish biting at two depths, 12-to-25-second waits, and five fish whistles per outing.</li>
 <li><strong>100.02:</strong> Home Screen install and offline fishing.</li>
 </ul>
@@ -466,11 +466,25 @@ let allTime=(()=>{try{let a=JSON.parse(storeGet('ss104-alltime-v1')||'null');if(
  let seed={casts:0,fish:0,outings:0};try{let r=JSON.parse(storeGet('ss-rounds-v1')||'[]');if(Array.isArray(r))r.forEach(x=>{seed.casts+=+x.casts||0;seed.fish+=+x.landed||0;seed.outings++})}catch(e){}
  try{localStorage.setItem('ss104-alltime-v1',JSON.stringify(seed))}catch(e){}return seed})();
 let allGamesLoaded=false;
-function renderAllTime(){if(!allGamesLoaded){allGamesLoaded=true;loadAllGames()}let c=$('ss104-allCasts'),f=$('ss104-allFish'),o=$('ss104-allOutings');if(c)c.textContent=allTime.casts.toLocaleString();if(f)f.textContent=allTime.fish.toLocaleString();if(o)o.textContent=allTime.outings.toLocaleString();
+function renderAllTime(){if(!allGamesLoaded){allGamesLoaded=true;loadAllGames();flushEvents()}let c=$('ss104-allCasts'),f=$('ss104-allFish'),o=$('ss104-allOutings');if(c)c.textContent=allTime.casts.toLocaleString();if(f)f.textContent=allTime.fish.toLocaleString();if(o)o.textContent=allTime.outings.toLocaleString();
  let g=document.getElementById('ss-total-count'),ag=$('ss104-allGames');if(ag&&g&&g.textContent&&g.textContent!=='—')ag.textContent=g.textContent}
 function bumpAllTime(k){allTime[k]=(allTime[k]|0)+1;storeSet('ss104-alltime-v1',JSON.stringify(allTime));renderAllTime()}
 function renderAllPlayers(d){if(!d||!Number.isSafeInteger(d.total))return;let c=document.getElementById('ss-total-count'),w=document.getElementById('ss-total');if(c)c.textContent=d.total.toLocaleString();if(w)w.hidden=false;let ac=document.getElementById('ss-all-casts'),af=document.getElementById('ss-all-fish'),note=document.getElementById('ss-all-note');if(Number.isSafeInteger(d.casts)&&ac)ac.textContent=d.casts.toLocaleString();if(Number.isSafeInteger(d.fish)&&af)af.textContent=d.fish.toLocaleString();if(Number.isSafeInteger(d.casts)&&Number.isSafeInteger(d.fish)&&note)note.hidden=true}
 function loadAllGames(){try{let u=new URL(document.querySelector('meta[name="stillwater-counter"]')?.content);if(u.protocol!=='https:'||u.pathname!=='/v1/finished-rounds')return;fetch(u.href,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():null).then(d=>renderAllPlayers(d)).catch(()=>{})}catch(e){}}
+// Live all-players events (Thomas): casts/fish/games record as they happen,
+// no Finish required. Events POST to /v1/events on the counter worker; until
+// that endpoint is deployed they queue in localStorage and flush later, so
+// nothing is lost and no total is faked. A game counts on its first cast.
+let pendingEvents=(()=>{try{let a=JSON.parse(storeGet('ss104-pending-events-v1')||'null');if(a)return{games:a.games|0,casts:a.casts|0,fish:a.fish|0}}catch(e){}return{games:0,casts:0,fish:0}})();
+let flushingEvents=false;
+function savePendingEvents(){storeSet('ss104-pending-events-v1',JSON.stringify(pendingEvents))}
+function flushEvents(){if(flushingEvents)return;let batch={...pendingEvents};if(!batch.games&&!batch.casts&&!batch.fish)return;
+ try{let u=new URL(document.querySelector('meta[name="stillwater-counter"]')?.content);if(u.protocol!=='https:'||u.pathname!=='/v1/finished-rounds')return;u.pathname='/v1/events';flushingEvents=true;
+  fetch(u.href,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(batch)})
+   .then(r=>r.ok?r.json():null).then(d=>{flushingEvents=false;if(d&&Number.isSafeInteger(d.total)){pendingEvents.games=Math.max(0,pendingEvents.games-batch.games);pendingEvents.casts=Math.max(0,pendingEvents.casts-batch.casts);pendingEvents.fish=Math.max(0,pendingEvents.fish-batch.fish);savePendingEvents();renderAllPlayers(d);flushEvents()}})
+   .catch(()=>{flushingEvents=false})}catch(e){flushingEvents=false}}
+function recordEvent(kind){if(kind==='game')pendingEvents.games++;else if(kind==='cast')pendingEvents.casts++;else if(kind==='fish')pendingEvents.fish++;else return;savePendingEvents();flushEvents()}
+window.addEventListener('online',flushEvents);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushEvents()});
 let audio=null;
 function beep(f,d=.12,type='sine',g=.08){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),gn=audio.createGain();o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(g,audio.currentTime);gn.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(gn).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
 function plop(){beep(180,.18,'sine',.12);setTimeout(()=>beep(90,.22,'sine',.08),60)}
@@ -548,7 +562,7 @@ function puffSmoke(big=true){let n=big?26:14;
   smoke.push({x:.44+Math.random()*.16,y:1.03+Math.random()*.03,
    vx:(Math.random()-.62)*.0016,vy:-(.0026+Math.random()*.0022),
    r:.035+Math.random()*.05,life:1,delay,spin:Math.random()*6.28})}}
-$('ss104-castBtn').onclick=()=>{casts++;bumpAllTime('casts');state='casting';retrieving=false;biteFish=null;castStart=performance.now();ind.visible=true;ind.sink=0;ind.slide=0;drag=0;lineBendShown=0;mendAt=0;twitchAt=0;twitchPulses=[];twitches=0;mends=0;spooked=false;rodBend=.25;
+$('ss104-castBtn').onclick=()=>{if(casts===0)recordEvent('game');recordEvent('cast');casts++;bumpAllTime('casts');state='casting';retrieving=false;biteFish=null;castStart=performance.now();ind.visible=true;ind.sink=0;ind.slide=0;drag=0;lineBendShown=0;mendAt=0;twitchAt=0;twitchPulses=[];twitches=0;mends=0;spooked=false;rodBend=.25;
  ind.x=.50;ind.y=.53;assignShadowDepths();
  // Schedule landing FIRST so no later UI error can strand the game in 'casting'
  // (that bug disabled Retrieve/Twitch/Mend/whistle-bite/line-bend: all need 'waiting').
@@ -627,7 +641,7 @@ $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast
  if(state!=='take')return;retrieving=false;let ms=performance.now()-takeAt;rodBend=1;addSplash(ind.x,ind.y,34);buzz([60,40,90]);plop();
  let grade=ms<450?'Perfect set':ms<900?'Good set':ms<1500?'Late, but hooked':'Very late';
  if(ms>=1700){streak=0;endCast('Missed — indicator was gone too long.','That take gave you about a second and a half. Lift on the sink, not after the splash settles.');return}
- landed++;bumpAllTime('fish');streak++;fastest=fastest?Math.min(fastest,ms):ms;
+ landed++;recordEvent('fish');bumpAllTime('fish');streak++;fastest=fastest?Math.min(fastest,ms):ms;
  // Species pools match each lake's documented fish (CPW Fishing Atlas / Larimer County /
  // Recreation.gov lists, checked Dec 20, 2026). Weights favor what an indicator fly
  // actually catches; sizes are realistic per species. No brook trout: none of these
@@ -710,7 +724,7 @@ function openLogRound(round){
  $('ss104-logNote').textContent=publicOption?'Logging also saves this round to your history on this device.':round.landed===0?'Land a fish to qualify for High Scores. You can still save this round on this device.':'High Scores is not available for this round. You can still save it on this device.';
  renderRecentRounds();if(d&&!d.open)try{d.showModal()}catch(e){}setTimeout(()=>$('ss104-logName')?.focus(),50);
 }
-function countFinishedRound(doneCasts,doneFish){try{let u=new URL(document.querySelector('meta[name="stillwater-counter"]')?.content);if(u.protocol!=='https:'||u.pathname!=='/v1/finished-rounds')return;fetch(u.href,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({casts:doneCasts|0,fish:doneFish|0})}).then(r=>r.ok?r.json():null).then(d=>renderAllPlayers(d)).catch(()=>{})}catch(e){}}
+function countFinishedRound(doneCasts,doneFish){try{let u=new URL(document.querySelector('meta[name="stillwater-counter"]')?.content);if(u.protocol!=='https:'||u.pathname!=='/v1/finished-rounds')return;fetch(u.href,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({gameCounted:true,casts:0,fish:0})}).then(r=>r.ok?r.json():null).then(d=>renderAllPlayers(d)).catch(()=>{})}catch(e){}}
 async function logLakeRound(wantsPublic){
  const round=pendingRound;if(!round||round.posting)return;
  const input=$('ss104-logName'),name=input.value.trim(),note=$('ss104-logNote'),button=$('ss104-logBtn');
@@ -737,7 +751,7 @@ $('ss104-logLocalBtn').onclick=()=>void logLakeRound(false);
 $('ss104-logSkipBtn').onclick=()=>{if(!pendingRound?.posting){pendingRound=null;$('ss104-logDialog').close()}};
 $('ss104-logDialog').addEventListener('cancel',e=>{if(pendingRound?.posting)e.preventDefault();else pendingRound=null});
 $('ss104-logName').addEventListener('keydown',e=>{if(e.key==='Enter')$('ss104-logBtn').click()});
-$('ss104-finishBtn').onclick=()=>{if(!casts){msg('Cast far first, then Finish outing when you are done.');return}state='idle';retrieving=false;ind.visible=false;drag=0;lineBendShown=0;let doneCasts=casts,doneLanded=landed,doneDepths=biting.join(' and '),doneFastest=fastest?Math.round(fastest):null,doneLake=$('ss104-lakeSel').value;syncProductionHooks();document.dispatchEvent(new Event('stillwater:unranked-finished'));countFinishedRound(doneCasts,doneLanded);casts=0;landed=0;fastest=null;streak=0;whistles=3;newOuting();msg(`Outing done: ${doneLanded} landed in ${doneCasts} casts. Finder fish were at ${doneDepths} ft — matching fly depth got the bites. Personal best, high scores and Dock Talk are below. Cast again anytime — unlimited.`);why('Pattern: cast far, hold Retrieve to bring it slowly into a shadow lane, let go in line, twitch once to draw the fish, and set when it swims under the bobber.');setButtons();openLogRound({casts:doneCasts,landed:doneLanded,fastest:doneFastest,lake:doneLake})};
+$('ss104-finishBtn').onclick=()=>{if(!casts){msg('Cast far first, then tap Log score when you are done.');return}state='idle';retrieving=false;ind.visible=false;drag=0;lineBendShown=0;let doneCasts=casts,doneLanded=landed,doneDepths=biting.join(' and '),doneFastest=fastest?Math.round(fastest):null,doneLake=$('ss104-lakeSel').value;syncProductionHooks();document.dispatchEvent(new Event('stillwater:unranked-finished'));countFinishedRound(doneCasts,doneLanded);casts=0;landed=0;fastest=null;streak=0;whistles=3;newOuting();msg(`Outing done: ${doneLanded} landed in ${doneCasts} casts. Finder fish were at ${doneDepths} ft — matching fly depth got the bites. Personal best, high scores and Dock Talk are below. Cast again anytime — unlimited.`);why('Pattern: cast far, hold Retrieve to bring it slowly into a shadow lane, let go in line, twitch once to draw the fish, and set when it swims under the bobber.');setButtons();openLogRound({casts:doneCasts,landed:doneLanded,fastest:doneFastest,lake:doneLake})};
 $('ss104-closeBtn').onclick=()=>$('ss104-fishDialog').close();
 $('ss104-shareBtn').onclick=async()=>{let text=$('ss104-fishTitle').textContent+' — '+$('ss104-fishMeta').textContent+' · Stillwater Strike, Trout Tricks';
  try{if(navigator.share)await navigator.share({title:'Stillwater Strike',text,url:location.href});else{await navigator.clipboard.writeText(text+' '+location.href);$('ss104-shareBtn').textContent='Copied!'}}catch(e){}};
