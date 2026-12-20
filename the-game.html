@@ -303,8 +303,9 @@ function begin(config){
  if(fly.value!==lastFly){lastFly=fly.value;lastSwapAt=landed;}
  if(Number.isInteger(config.remaining))remaining=config.remaining;else remaining=Math.max(0,3-(landed-lastSwapAt));
  rig.open=false;
- falseCue('ripple',random(305,485),215);falseCue('bump',random(760,1000),270);
- if(water==='chop')falseCue('bump',random(1230,1410),220);
+ falseCue('ripple',random(460,660),215);falseCue('bump',random(1270,1640),270);
+ if(water==='chop')falseCue('bump',random(2820,3440),240);
+ if(Math.random()<.55)falseCue('ripple',random(4110,4600),200);
  display();
 }
 function synchronizeBudget(n){if(Number.isInteger(n)&&n>=0&&n<=5){budget=n;display();}}
@@ -369,7 +370,7 @@ function localMove(move){
  if(phase!=='wait')return;
  const t=performance.now();
  if(move==='whistle'){tackle.synchronizeBudget(tackle.spendLocal());cueAt=Math.min(cueAt,t+1600+Math.random()*330);}
- else{const amount=move==='slow'?300:move==='quick'?480:380;cueAt=Math.min(cueAt,Math.max(t+920,cueAt-amount));}
+ else{const amount=move==='slow'?120:move==='quick'?620:445;cueAt=Math.min(cueAt,Math.max(t+1500,cueAt-amount));}
  aimCue();
 }
 function cast(){
@@ -379,7 +380,7 @@ function cast(){
  sameWater=next===water?sameWater+1:1;water=next;
  const profiles={balanced:[5,'chop'],micro:[2,'flat'],ronnie:[8,'flat'],scud:[5,'flat']};const [ideal,condition]=profiles[rig.fly];
  const fit=(water===condition?220:0)+Math.max(0,310-110*Math.abs(ideal-rig.depth));
- cueAt=performance.now()+Math.max(2800,profile.cue+1860+(rig.length==='short'?180:0)-fit);
+ cueAt=performance.now()+Math.min(8650,Math.max(5800,profile.cue+4760+(rig.length==='short'?340:0)-fit));
  hit=false;ripple=false;casts++;note='Watch the orange indicator.';phase='wait';
  tackle.begin({water,whistlesLeft:tackle.localAllowance(),onMove:localMove});render();aimCue();
 }
