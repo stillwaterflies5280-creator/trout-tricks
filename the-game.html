@@ -268,7 +268,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <li><strong>Trophies:</strong> Carter Lake holds only the occasional trophy, about 1 in 100 landed fish. Lake John and Delaney Butte hold rare trophies, about 1 in 50. Eleven Mile and Spinney are trophy-only — every fish landed there is a trophy, with a gold trophy card. Horsetooth holds rare trophy rainbows and cutbows, about 1 in 50. KOA does not roll trophies.</li>
 <li><strong>Species depth bands:</strong> Trout stay 4–10 ft. Walleye are the deepest fish where they live, below the trout at 12–14 ft, and lake trout use those same deep settings; if a lake has walleye and lake trout together, only those two are deep. The depth finder marks deep fish so you know a 12 or 14 ft fly is fishing for walleye or lake trout, not trout.</li>
 <li><strong>Fly rules that matter:</strong> Walleye only hit leeches. Northern pike at Eleven Mile and Spinney only hit leeches and chironomids. Kokanee are rare at Carter Lake. Fish sizes now match the species, so panfish no longer show up at trout size.</li>
-<li><strong>Wider bite lanes:</strong> The bobber no longer has to sit in a perfect spot. The lane is now about the size of the fish on screen — a shaded band roughly a fish tall — so when a depth-matching shadow swims over the bobber, it bites reliably.</li>
+<li><strong>Wider bite lanes:</strong> The bobber no longer has to sit in a perfect spot. The lane is now about the size of the fish on screen — a shaded band roughly a fish tall — so when a depth-matching shadow swims over the bobber, it bites reliably.</li> <li><strong>Glass vs. chop:</strong> Fish are a little less likely to bite on glassy water than in light ripple/chop — on glass they inspect and sometimes refuse, while chop makes them more willing. Correct depth still matters, and a fish-whistle call still brings an almost-immediate bite.</li>
 <li><strong>Dock / finder fix:</strong> On Carter Lake and KOA the depth finder now sits upper-right, clear of the dock and message bar, and is drawn on top of the pier so it is always readable.</li>
 <li><strong>Docks and shoreline:</strong> Carter Lake and KOA are fished from a wooden dock in the foreground — rod, line, cast, bucket, rope, and dock sign included. Horsetooth, Lake John, and Delaney Butte stay shore-cast.</li>
 <li><strong>Glass water and chop:</strong> Glass is the new default, with a smooth mountain reflection and a bobber that barely sways. Light ripple rocks and tilts the bobber much more. Rising fish, ripples, and big readable fish shadows keep the water alive.</li>
@@ -433,7 +433,7 @@ function assignShadowDepths(){ensureShadows();
  // One deep shadow per deep species present: walleye + lake trout together
  // means one of each down deep, and nobody else below 10 ft.
  let order=[...fishShadow].sort(()=>Math.random()-.5);
- fishShadow.forEach(f=>{f.wrongPassAt=0;
+ fishShadow.forEach(f=>{f.wrongPassAt=0;f.biteRollPass=false;f.refusedPass=false;f.guaranteedBite=false;
   // Slow cruise (Thomas): cap every shadow, including the formerly fast one.
   f.v=(f.v<0?-1:1)*(.00026+Math.random()*.0002)});
  order.forEach((f,i)=>{
@@ -540,7 +540,7 @@ function ensureShadows(){let lanes=[.59,.65,.71,.77,.83];
  // from the depth choices, shown on the shadow and the depth finder.
  // A bite only happens when fly depth exactly matches that fish's depth.
  while(fishShadow.length<5){let i=fishShadow.length,dir=i%2? -1:1;
-  fishShadow.push({x:dir>0?.08+Math.random()*.25:.92-Math.random()*.25,y:lanes[i%lanes.length],v:dir*(.00026+Math.random()*.0002),s:1+Math.random()*.45,lane:lanes[i%lanes.length],depthFt:8,species:'Rainbow trout',wrongPassAt:0})}}
+  fishShadow.push({x:dir>0?.08+Math.random()*.25:.92-Math.random()*.25,y:lanes[i%lanes.length],v:dir*(.00026+Math.random()*.0002),s:1+Math.random()*.45,lane:lanes[i%lanes.length],depthFt:8,species:'Rainbow trout',wrongPassAt:0,biteRollPass:false,refusedPass:false,guaranteedBite:false})}}
 function startRetrieve(){if(retrieving)return;retrieving=true;lastRetrieveTick=performance.now();lastWake=0;
  msg('Retrieving… keep holding to pull the bobber toward you. Let go to stop in a shadow lane.');beep(480,.08,'triangle',.05);setButtons()}
 function stopRetrieve(announce=true){if(!retrieving)return;retrieving=false;
@@ -594,7 +594,7 @@ $('ss104-whistleBtn').onclick=()=>{if(whistles<=0){puffSmoke(false);msg('No fish
  let side=near.x<=ind.x?-1:1;near.x=Math.max(.06,Math.min(.94,ind.x+side*.16));near.y=ind.y;near.lane=ind.y;near.v=-side*.00155;
  if(flyDepth()>10){near.species=_deep[Math.floor(Math.random()*_deep.length)]}
  else if(isDeepSpecies(near.species)){near.species=pickWeighted(SHADOW_SPECIES[$('ss104-lakeSel').value]?.shallow||SHADOW_SPECIES['Carter Lake'].shallow)}
- near.depthFt=flyDepth();newOuting();stats();
+ near.depthFt=flyDepth();near.guaranteedBite=true;near.biteRollPass=false;near.refusedPass=false;newOuting();stats();
  addRipple(near.x,near.y);msg('Whistle… '+(near.species?near.species+' ':'fish ')+'at your fly depth '+flyDepth()+' ft, in your lane, swimming under the bobber. Get ready — set the hook when it goes down!');stats();setButtons()};
 function endCast(text,whyText){state='idle';retrieving=false;biteFish=null;ind.visible=false;rodBend=0;drag=0;lineBendShown=0;msg(text);why(whyText);setButtons()}
 $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast far first, retrieve into a shadow lane, and set when the fish swims under the bobber.');buzz(25);return}
@@ -910,8 +910,22 @@ function gameTick(){let now=performance.now();let dt=Math.min(.25,(now-lastRetri
    // A depth-matching fish is checked first so a wrong-depth shadow passing
    // over the bobber can never mask a real bite.
    let inLane=f=>Math.abs(f.x-ind.x)<.115*(f.s||1)&&Math.abs(f.y-ind.y)<.052;
+   fishShadow.forEach(f=>{if(!inLane(f)){f.biteRollPass=false;f.refusedPass=false}});
    let under=fishShadow.find(f=>inLane(f)&&depthMatch(f))||fishShadow.find(inLane);
-   if(under&&!spooked&&depthMatch(under)){state='take';biteFish=under;takeAt=now;takeType='shadow under bobber';retrieving=false;
+   // Glass vs chop (Thomas): fish are a little less likely to bite on glassy
+   // water than in chop. One roll per matching-depth pass (not per tick):
+   // about 60% on glass, 88% in light ripple/chop. A whistle-called fish is
+   // guaranteed, preserving its almost-immediate bite.
+   let biteNow=false;
+   if(under&&!spooked&&depthMatch(under)){
+    if(under.guaranteedBite)biteNow=true;
+    else if(!under.biteRollPass){under.biteRollPass=true;
+     let chop=$('ss104-water').value==='chop';
+     biteNow=Math.random()<(chop?.88:.60);
+     if(!biteNow&&!under.refusedPass){under.refusedPass=true;
+      msg(chop?`That ${under.depthFt} ft fish looked at the fly and refused. Hold the lane for the next shadow, or twitch once.`:`Glassy water makes them picky — that ${under.depthFt} ft fish inspected the fly and refused. Hold the lane for the next shadow; light ripple makes fish a little more willing.`);
+      addRipple(ind.x,ind.y);beep(260,.12,'sine',.05)}}}
+   if(biteNow){state='take';biteFish=under;under.guaranteedBite=false;takeAt=now;takeType='shadow under bobber';retrieving=false;
     msg(`Fish at ${under.depthFt} ft under the bobber — fly matches. It goes down. SET THE HOOK!`);buzz(55);plop();addRipple(ind.x,ind.y,true);setButtons()}
    else if(under&&!spooked&&now-(under.wrongPassAt||0)>3500){under.wrongPassAt=now;
     msg(`That fish swam under at ${under.depthFt} ft — your fly is at ${flyDepth()} ft. Wrong depth, no bite. Change Depth to ${under.depthFt} ft or line up a ${flyDepth()} ft shadow.`);
