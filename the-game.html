@@ -100,7 +100,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <script src="/js/stillwater-sdk.js?v=2" defer></script>
 <meta name="stillwater-api" content="https://stillwater-score-stage.trout-tricks-game-boards.workers.dev">
 <meta name="stillwater-turnstile" content="0x4AAAAAAG3UPCFyHw6xFCbk">
-<script src="/js/stillwater-boards-v10.js" defer></script>
+<script src="/js/stillwater-boards-v11.js" defer></script>
 <meta name="stillwater-counter" content="https://stillwater-round-counter.trout-tricks-game-boards.workers.dev/v1/finished-rounds">
 <style>
 .ss-release{margin:0 0 .7rem;color:#c8d7c9;font-size:.92rem}.ss-release summary{cursor:pointer;width:fit-content;min-height:32px;align-content:center;color:#f6cf92}.ss-release ul{margin:.2rem 0 .55rem;padding-inline-start:1.25rem}
@@ -115,7 +115,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <p class="ss-kicker">The Game</p>
 <h1>Stillwater Strike</h1>
 <p class="ss-intro">Choose a fly and depth, then cast as many times as you like. Ignore the ripples and bumps. Set the hook when the orange indicator goes under. Hit Finish when you’re done.</p>
-<details class="ss-release" id="ss-version"><summary>Version 100.03 · What’s new</summary><ul><li><strong>100.03:</strong> Choose a fly and depth. Fish flat water or chop, make a long cast with a slow or quick retrieve, and watch for false bumps. Fish are biting at two depths each outing. When the bite is slow, try the fish whistle. You get five per outing.</li><li><strong>100.02:</strong> Home Screen install and offline fishing.</li></ul></details>
+<details class="ss-release" id="ss-version"><summary>Version 100.03 · What’s new</summary><ul><li><strong>100.03:</strong> Choose a fly and depth. Fish flat water or chop, make a long cast with a slow or quick retrieve, and watch for false bumps. Fish are biting at two depths each outing. An ordinary wait varies from 12 to 25 seconds. When the bite is slow, try the fish whistle. You get five per outing.</li><li><strong>100.02:</strong> Home Screen install and offline fishing.</li></ul></details>
 <section class="ss-game" aria-label="Stillwater Strike fishing game">
 <div class="ss-playfield">
 <svg class="ss-lake" viewBox="0 0 540 294" role="img" aria-labelledby="ss-lake-title">
@@ -156,7 +156,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 </details>
 <div class="ss-entry" id="ss-entry" hidden><label for="ss-score-name">Nickname or handle</label><div class="ss-entry-row"><input id="ss-score-name" autocomplete="off" maxlength="24" aria-describedby="ss-outing-note"><button type="button" id="ss-log">Log score</button></div><p id="ss-outing-note">If this score makes a final monthly top 10, your nickname, short player tag and score can stay in Past months unless you ask us to remove it.</p></div><p id="ss-mode-note" hidden class="ss-hint">Play unranked. No internet connection is needed after loading the page.</p>
 <noscript><p>Turn on JavaScript to play Stillwater Strike.</p></noscript>
-<p class="ss-hint">Tap Cast, then use Slow retrieve or Quick retrieve while the orange indicator is up. Twitch to move the fly. Ripples and bumps aren’t bites. Set the hook when the indicator disappears. No bite? Try another depth. Use Space or Enter on a focused button.</p>
+<p class="ss-hint">Tap Cast. Slow retrieve gives you more time; Quick retrieve moves things along. Twitch to move the fly while the orange indicator is still up. Ripples and bumps aren’t bites. Set the hook when the indicator disappears. No bite? Try another depth. Use Space or Enter on a focused button.</p>
 <p class="ss-total" id="ss-total" hidden>Games played: <strong id="ss-total-count"></strong> <span>(approx. site-wide since counting began)</span></p>
 </div>
 <aside class="ss-logo-wall" aria-labelledby="ss-logo-heading">
@@ -306,6 +306,9 @@ function begin(config){
  falseCue('ripple',random(460,660),215);falseCue('bump',random(1270,1640),270);
  if(water==='chop')falseCue('bump',random(2820,3440),240);
  if(Math.random()<.55)falseCue('ripple',random(4110,4600),200);
+ if(Math.random()<.75)falseCue('bump',random(6800,8750),265);
+ if(water==='chop')falseCue('ripple',random(11000,13400),210);
+ if(Math.random()<.55)falseCue('bump',random(15100,17750),235);
  display();
 }
 function synchronizeBudget(n){if(Number.isInteger(n)&&n>=0&&n<=5){budget=n;display();}}
@@ -370,7 +373,7 @@ function localMove(move){
  if(phase!=='wait')return;
  const t=performance.now();
  if(move==='whistle'){tackle.synchronizeBudget(tackle.spendLocal());if(dryCast)return;cueAt=Math.min(cueAt,t+1600+Math.random()*330);}
- else{if(dryCast)return;const amount=move==='slow'?120:move==='quick'?620:445;cueAt=Math.min(cueAt,Math.max(t+1500,cueAt-amount));}
+ else if(move==='slow'){cueAt+=1800;}else{if(dryCast&&move==='twitch')return;const quick=move==='quick',advance=quick?4400:1650,lead=quick?2000:1800;cueAt=Math.min(cueAt,Math.max(t+lead,cueAt-advance));}
  aimCue();
 }
 function cast(){
@@ -381,7 +384,7 @@ function cast(){
  const profiles={balanced:[5,'chop'],micro:[2,'flat'],ronnie:[8,'flat'],scud:[5,'flat']};const [ideal,condition]=profiles[rig.fly];
  if(!quietDepth)quietDepth=[2,5,8][Math.floor(Math.random()*3)];dryCast=rig.depth===quietDepth;
  const fit=(water===condition?220:0)+Math.max(0,310-110*Math.abs(ideal-rig.depth));
- cueAt=performance.now()+Math.min(8650,Math.max(5800,profile.cue+4760+(rig.length==='short'?340:0)-fit));
+ cueAt=performance.now()+Math.min(25000,Math.max(12000,12400+Math.floor(Math.random()*12801)-fit));
  hit=false;ripple=false;casts++;note='Watch the orange indicator.';phase='wait';
  tackle.begin({water,whistlesLeft:tackle.localAllowance(),onMove:localMove});render();aimCue();
 }
