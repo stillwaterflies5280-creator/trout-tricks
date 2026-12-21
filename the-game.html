@@ -693,7 +693,7 @@ $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast
  // hold rare trophies at about 2% (roughly 1 in 50). Horsetooth trophies
  // are rainbow and cutbow only (Thomas); KOA never rolls a trophy.
  // Carter trophies are cutbows (Thomas). Trophy sizes start above normal max.
- const TROPHY_RATES={'Carter Lake':.01,'Horsetooth':.02,'Lake John':.02,'Delaney Butte':.02,'Eleven Mile':.18,'Spinney':.18};
+ const TROPHY_RATES={'Carter Lake':.01,'Horsetooth':.02,'Lake John':.02,'Delaney Butte':.02,'Eleven Mile':.19765,'Spinney':.19765};
  const TROPHY_SPECIES={
  'Carter Lake':[['Cutbow trout',100,24,29]],
  'Horsetooth':[['Rainbow trout',50,24,28],['Cutbow trout',50,24,29]],
@@ -701,8 +701,9 @@ $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast
  'Delaney Butte':[['Brown trout',50,26,31],['Rainbow trout',25,24,28],['Cutbow trout',15,24,27],['Snake River cutthroat trout',10,24,27]],
  'Eleven Mile':LAKE_SPECIES['Eleven Mile'],
  'Spinney':LAKE_SPECIES['Spinney']};
- // Cumulative shares within the trophy roll, from the 23-inch class through 30.
- const TROPHY_INCH_CDF=[.63,.88,.96,.997,.9992,.9998,.99995,1];
+ // Cumulative weights per 100,000 eligible landings, 23 through 30 inches.
+ // Keep the 23/24 odds intact; spend the extra trophy chance on 25–30.
+ const TROPHY_INCH_WEIGHTS=[11340,15840,17840,18840,19340,19590,19715,19765];
  let lakeName=$('ss104-lakeSel').value;
  const bigTroutWater=lakeName==='Eleven Mile'||lakeName==='Spinney';
  let trophyPool=TROPHY_SPECIES[lakeName]||null;
@@ -728,7 +729,7 @@ $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast
  const commonTrout=bigTroutWater&&!isTrophy&&species.endsWith(' trout')&&Math.random()<.75;
  let inchesNum;
  if(bigTroutWater&&isTrophy&&species!=='Kokanee salmon'){
-  const roll=Math.random(),tier=TROPHY_INCH_CDF.findIndex(cutoff=>roll<cutoff);
+  const roll=Math.random()*TROPHY_INCH_WEIGHTS.at(-1),tier=TROPHY_INCH_WEIGHTS.findIndex(cutoff=>roll<cutoff);
   inchesNum=23+tier+Math.floor(Math.random()*10)/10;
  }else if(bigTroutWater&&species==='Northern pike'){
   // Ordinary pike stay on the non-trophy side of the same size ladder.
@@ -740,7 +741,7 @@ $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast
  let inches=inchesNum.toFixed(1),d=$('ss104-depth').value;
  if(bigTroutWater)isTrophy=+inches>22; // Match the measurement on the card.
  const trophyTier=bigTroutWater&&isTrophy?Math.floor(+inches):0;
- const trophyLabel=trophyTier>=27?'LEGENDARY CATCH':trophyTier===26?'FREAKING BADASS':trophyTier===25?'SUPER BADASS':'TROPHY CATCH';
+ const trophyLabel=trophyTier>=27?'LEGENDARY CATCH':trophyTier===26?'TANK':trophyTier===25?'STUD':'TROPHY CATCH';
  let whyText=`${grade} in ${(ms/1000).toFixed(1)}s. That fish was at ${d} ft and your ${fly.name} matched it at ${d} ft — correct depth gets the bite. ${drag>.45?'Line was dragging, so mend sooner next cast.':'Line stayed in the zone.'} The shadow swam under the bobber in its lane.`;
  if(isTrophy)whyText='Trophy fish! '+whyText;
  let pb=JSON.parse(storeGet('ss-pb')||'null');if(!pb||+inches>pb.inches)storeSet('ss-pb',JSON.stringify({species,inches,fly:fly.name,depth:d,trophy:isTrophy}));
