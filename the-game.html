@@ -14,6 +14,22 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/tt-home-192-v2.png">
 <link rel="manifest" href="/tt-home-stillwater.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/tt-home-180-v2.png">
+<!-- Google Analytics (same Trout Tricks property as the rest of the site) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JXQVHF0V3Q"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());gtag('config','G-JXQVHF0V3Q');
+window.ssTrack=function(name,params){try{gtag('event',name,Object.assign({game:'stillwater_strike',game_version:'100.04'},params||{}))}catch(e){}};
+document.addEventListener('DOMContentLoaded',function(){
+  var ib=document.getElementById('ss-install-btn');
+  if(ib)ib.addEventListener('click',function(){window.ssTrack('game_install_click')});
+  var fb=document.getElementById('ss104-finishBtn');
+  if(fb)fb.addEventListener('click',function(){window.ssTrack('game_log_score_open')});
+  var lb=document.getElementById('ss104-logBtn');
+  if(lb)lb.addEventListener('click',function(){window.ssTrack('game_log_score_submit')});
+});
+window.addEventListener('appinstalled',function(){window.ssTrack('game_app_installed')});
+</script>
 <meta name="theme-color" content="#132820">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Stillwater Strike">
@@ -314,6 +330,7 @@ body.ss104-scroll-locked{overflow:hidden!important}
 <li><strong>Fish whistle:</strong> Three fish-calling whistles per outing. A successful whistle brings a fish to your fly depth, right in the bobber’s lane, for an almost immediate bite. You can puff the smoke whenever you want — unlimited puffs, even before casting or after the three fish calls are used up.</li>
 <li><strong>Fish cards and feedback:</strong> Landed fish show species, size, lake, fly, depth, hook-set grade, reaction time, and why that cast worked. Share the fish, chase streaks, and beat your personal best. Sound and phone vibration are included where supported.</li>
 <li><strong>Phone-first:</strong> Every game control fits on one phone screen without scrolling — flies, depth, water, lake, Cast, Set the hook, Hold to Retrieve, Mend, Twitch, Whistle, Log score, and sound. Layout polish after launch: the lake is taller, stats sit in one slim strip, fly and action buttons are compact one-line buttons, and the selected fly now highlights properly.</li>
+<li><strong>Analytics:</strong> Google Analytics now runs on the game page (same Trout Tricks property as the rest of the site), counting page views plus game starts, casts, fish caught, Log score, and install taps, so traffic to the game is visible.</li>
 <li><strong>Install button:</strong> A big “Install Stillwater Strike” button now sits right below the game. On Android Chrome it opens the real install prompt when Chrome offers it (no Google Play listing needed); if Chrome has not offered it yet, the button opens the step-by-step instructions. On iPhone the button opens the Add to Home Screen steps, since Apple does not allow a direct download button. The button hides itself once the game is installed.</li>
 <li><strong>Boards, Dock Talk, install, and offline:</strong> High scores, Dock Talk, Home Screen install, app notifications, and offline practice remain on this page below the game. Tap Log score and the log-round form opens like the first versions: add your handle and tap Log round to save the round to your personal history on this browser, update your personal best, and add to the games-played counter. When online, rounds with a catch can also be posted to High Scores with a public nickname, fish count, and fastest hook set.</li>
 <li><strong>100.03:</strong> Fly and depth choices, flat water or chop, long cast with slow or quick retrieve, false bumps, fish biting at two depths, 12-to-25-second waits, and five fish whistles per outing.</li>
@@ -507,7 +524,7 @@ function flushEvents(){if(flushingEvents)return;let batch={...pendingEvents};if(
   fetch(u.href,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(batch)})
    .then(r=>r.ok?r.json():null).then(d=>{flushingEvents=false;if(d&&Number.isSafeInteger(d.total)){pendingEvents.games=Math.max(0,pendingEvents.games-batch.games);pendingEvents.casts=Math.max(0,pendingEvents.casts-batch.casts);pendingEvents.fish=Math.max(0,pendingEvents.fish-batch.fish);savePendingEvents();renderAllPlayers(d);flushEvents()}})
    .catch(()=>{flushingEvents=false})}catch(e){flushingEvents=false}}
-function recordEvent(kind){if(kind==='game')pendingEvents.games++;else if(kind==='cast')pendingEvents.casts++;else if(kind==='fish')pendingEvents.fish++;else return;savePendingEvents();flushEvents()}
+function recordEvent(kind){if(kind==='game')pendingEvents.games++;else if(kind==='cast')pendingEvents.casts++;else if(kind==='fish')pendingEvents.fish++;else return;savePendingEvents();flushEvents();if(window.ssTrack)window.ssTrack(kind==='game'?'game_start':kind==='cast'?'game_cast':'game_fish_caught')}
 window.addEventListener('online',flushEvents);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushEvents()});
 let audio=null;
 function beep(f,d=.12,type='sine',g=.08){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),gn=audio.createGain();o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(g,audio.currentTime);gn.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(gn).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
