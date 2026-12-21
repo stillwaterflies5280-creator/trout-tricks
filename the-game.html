@@ -100,7 +100,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 <script src="/js/stillwater-sdk.js?v=2" defer></script>
 <meta name="stillwater-api" content="https://stillwater-score-stage.trout-tricks-game-boards.workers.dev">
 <meta name="stillwater-turnstile" content="0x4AAAAAAG3UPCFyHw6xFCbk">
-<script src="/js/stillwater-boards-v13.js" defer></script>
+<script src="/js/stillwater-boards-v14.js" defer></script>
 <meta name="stillwater-counter" content="https://stillwater-round-counter.trout-tricks-game-boards.workers.dev/v1/finished-rounds">
 <style>
 .ss-release{margin:0 0 .7rem;color:#c8d7c9;font-size:.92rem}.ss-release summary{cursor:pointer;width:fit-content;min-height:32px;align-content:center;color:#f6cf92}.ss-release ul{margin:.2rem 0 .55rem;padding-inline-start:1.25rem}
@@ -130,6 +130,7 @@ main{max-width:1040px}.ss-game{display:grid;grid-template-columns:minmax(0,1fr) 
 .ss104-logcard p{margin:6px 0;color:#41616b;line-height:1.4}
 .ss104-logcard label{font-weight:800;display:block;margin-top:12px}
 .ss104-logcard input{display:block;width:100%;min-height:48px;margin-top:5px;padding:10px 12px;border:2px solid #9fc6cf;border-radius:12px;font:inherit;font-size:17px;background:#fff;color:var(--ink)}
+.ss104-logcard .ss104-trophy-option{display:flex;align-items:center;gap:8px;margin:8px 0}.ss104-logcard .ss104-trophy-option[hidden]{display:none}.ss104-logcard .ss104-trophy-option input{width:18px;min-height:18px;margin:0;flex:none;accent-color:var(--teal)}
 .ss104-logcard ul{margin:8px 0;padding-left:20px;color:#41616b;line-height:1.45}
 .ss104-logbtns{text-align:center}.ss104-logbtns [hidden],#ss104-logPrivacy[hidden]{display:none}.ss-rank-source{display:block;font-size:.78em;font-weight:400;color:#c2d3c7}
 .ss104-fishcard{padding:22px;text-align:center;background:linear-gradient(160deg,#e0f4f8,#fff8e7)}.ss104-fishcard.trophy{background:linear-gradient(160deg,#fff3c4,#ffe08a 55%,#fff8e7);border:4px solid #d9a400;box-shadow:0 0 0 4px #fff3c4,0 12px 40px rgba(217,164,0,.45)}.ss104-fishcard.trophy h2{color:#7a5200}.ss104-trophylabel{display:none;font-weight:900;letter-spacing:.18em;color:#8a5d00}.ss104-fishcard.trophy .ss104-trophylabel{display:block}.ss104-fish{font-size:76px;line-height:1}.ss104-fishcard h2{margin:8px 0 4px;font-size:32px}.ss104-fishcard p{margin:6px 0;color:#41616b}
@@ -260,11 +261,14 @@ body.ss104-scroll-locked{overflow:hidden!important}
 
 <dialog id="ss104-fishDialog"><div class="ss104-fishcard" id="ss104-fishCard"><div class="ss104-trophylabel" id="ss104-trophyLabel">🏆 TROPHY CATCH 🏆</div><div class="ss104-fish" id="ss104-fishEmoji">🐟</div><h2 id="ss104-fishTitle">Rainbow trout</h2>
 <p id="ss104-fishMeta"></p><p id="ss104-fishWhy"></p>
+<p id="ss104-trophyPrompt" hidden>This trophy could make the monthly board. Finish this outing to log it, or keep fishing.</p>
+<button type="button" class="ss104-share" id="ss104-trophyLog" hidden>Finish &amp; log trophy</button>
 <button type="button" class="ss104-share" id="ss104-shareBtn">Share this fish</button><button type="button" class="ss104-close" id="ss104-closeBtn">One more cast</button></div></dialog>
 <dialog id="ss104-logDialog" aria-labelledby="ss104-logTitle"><div class="ss104-logcard"><h2 id="ss104-logTitle">Log this round</h2>
 <p id="ss104-logSummary"></p>
 <label for="ss104-logName">Nickname or handle</label><input id="ss104-logName" maxlength="24" autocomplete="nickname" placeholder="At least 3 characters">
-<p id="ss104-logPrivacy" hidden>Use a nickname, not your real name. High Scores shows your handle, short player tag, and stats publicly as browser-reported. If you make the monthly top 10, they can stay in Past months until you ask us to remove them.</p>
+<label class="ss104-trophy-option" id="ss104-trophyOption" hidden><input type="checkbox" id="ss104-includeTrophy"><span id="ss104-trophyOptionText"></span></label>
+<p id="ss104-logPrivacy" hidden>Use a nickname, not your real name. High Scores shows your handle, short player tag, fish count, and any trophy size you choose to include as Browser-reported. If you make the monthly top 10, your entry can stay in Past months until you ask us to remove it.</p>
 <p id="ss104-logNote" role="status" aria-live="polite"></p>
 <ul id="ss104-logRecent"></ul>
 <div class="ss104-logbtns"><button type="button" class="ss104-share" id="ss104-logBtn">Log round</button><button type="button" class="ss104-close" id="ss104-logLocalBtn" hidden>Save on this device</button><button type="button" class="ss104-close" id="ss104-logSkipBtn">Not now</button></div></div></dialog>
@@ -359,15 +363,14 @@ body.ss104-scroll-locked{overflow:hidden!important}
   <section class="ss-board-card" aria-labelledby="ss-ladder-title"><h2 id="ss-ladder-title">High scores</h2>
     <p id="ss-ladder-state" aria-live="polite">Shared rankings are currently closed. You can still play.</p>
     <p class="ss-personal" id="ss-personal-fallback" hidden>Personal best: <strong id="ss-personal-best">No catch yet</strong> · Most in an outing: <strong id="ss-personal-count">0</strong></p>
-    <div class="ss-tabs" hidden id="ss-board-tabs"><button type="button" id="ss-by-time" aria-pressed="true">Best hook set time</button><button type="button" id="ss-by-count" aria-pressed="false">Most catches</button></div><ol class="ss-rank-list" id="ss-board-scores"></ol>
-    <p id="ss-rank-description" class="ss-board-note" hidden>Rankings reset at midnight Denver time on the first day of each month. Each view shows up to three outings per player. Colorado lake results are labeled Browser-reported. Older scores were timed on the server.</p>
+    <ol class="ss-rank-list" id="ss-board-scores" aria-label="Biggest trophies and fish caught"></ol>
+    <p id="ss-rank-description" class="ss-board-note" hidden>Ranked by biggest logged trophy, then fish caught. If both match, the earlier outing places higher. Up to three outings per player. Rankings reset at midnight Denver time on the first. Colorado lake results are labeled Browser-reported.</p>
     <details id="ss-archive" class="ss-archive">
       <summary>Past months</summary>
       <p id="ss-archive-status" class="ss-board-note" aria-live="polite"></p>
       <div id="ss-archive-controls" hidden><label for="ss-archive-month">Month</label><select id="ss-archive-month"></select></div>
       <div id="ss-archive-results" hidden>
-        <h3>Best hook set time</h3><ol id="ss-archive-fastest" class="ss-rank-list" aria-label="Archived best hook set times"></ol>
-        <h3>Most catches</h3><ol id="ss-archive-most" class="ss-rank-list" aria-label="Archived most catches"></ol>
+        <h3>Final rankings</h3><ol id="ss-archive-most" class="ss-rank-list" aria-label="Archived rankings"></ol>
       </div>
     </details>
   </section>
@@ -387,10 +390,10 @@ body.ss104-scroll-locked{overflow:hidden!important}
     <details class="ss-archive" id="ss-dock-blocks" hidden><summary>Blocked players</summary><p class="ss-board-note" id="ss-blocks-status" role="status"></p><ul id="ss-block-list" class="ss-post-list"></ul></details>
     <details class="ss-board-rules" id="ss-dock-rules"><summary>Stillwater Strike: Posting rules and privacy</summary>
 <p>Roast the fishing, not the angler. No threats, slurs, harassment, spam, links, or personal information. Recognized swear words are bleeped in public. Dock Talk posts and replies appear after a bot check. Report a post or a player if they break these rules. Moderators can remove posts and replies. Block a player to hide their Dock Talk activity in this browser, and use Blocked players to undo it. You can report a post, but review is not instant. New posts pause after 24 hours without a completed moderation check.</p>
-<p>Use a nickname, not your real name. Ranked scores can appear without Dock Talk review. The monthly boards show each qualifying outing’s handle, a short player tag, fastest hook set, and fish caught. Rankings reset at midnight Denver time on the first day of each month. Approved posts show your handle, tag, public message, and posting time. The original message stays private for moderation.</p>
+<p>Use a nickname, not your real name. Ranked scores can appear without Dock Talk review. The monthly boards show each qualifying outing’s handle, a short player tag, fish caught, and any trophy size the player chose to log. Rankings reset at midnight Denver time on the first day of each month. Approved posts show your handle, tag, public message, and posting time. The original message stays private for moderation.</p>
 <p>You don't need a player account or email. Your browser creates a random player credential and sends it with board submissions. We store a hash of that credential, your handle, timing and scores for ranked outings, submitted messages and replies, reactions, reports, review status, and timestamps. Reaction counts are public; who reacted is not. Your rules acceptance and blocked-player choices are stored privately for this browser. You can choose one reaction per browser for each post. Colorado lake scores you submit to High Scores are browser-reported. Rounds you only save to this device stay in your browser. The site-wide game counter counts completed rounds, not player scores. Cloudflare Turnstile checks for bots and can process your IP address, browser information, and other connection and site signals. See Cloudflare's Turnstile Privacy Policy: <a href="https://www.cloudflare.com/turnstile-privacy-policy/">https://www.cloudflare.com/turnstile-privacy-policy/</a>.</p>
 <p>We don't save raw Turnstile tokens. To prevent repeat submissions, we briefly save a hash of a verified token. It expires after 10 minutes. Expired hashes are removed when a later verified submission runs or during daily cleanup.</p>
-<p>Finished outing records and approved posts are kept for about 90 days. Final monthly rankings are kept in Past months. Those rankings can keep your nickname, short player tag, fastest hook set and fish count indefinitely if you logged the score after seeing the archive notice or separately agreed. Older scores can stay in the archive without the nickname or tag once their original retention period ends. Other posts and reports are kept for about 30 days. Post age is counted from submission. Replies are shown with their parent post when published. Reactions and replies stay with the thread and are no longer visible if the parent post is removed. Temporary bot-check status for reacting expires after 30 minutes. App notifications are optional. If you turn them on in the installed app, we keep the device subscription needed to deliver alerts until you turn them off or the subscription expires. We do not ask for an email address. Notifications do not show a reply or nickname on the lock screen. Unfinished outings and cast records are kept for about a day. Cleanup runs daily, and backups can keep deleted records for up to seven more days. Hiding a score or removing a post from the board doesn't delete the underlying record right away.</p>
+<p>Finished outing records and approved posts are kept for about 90 days. Final monthly rankings are kept in Past months. Those rankings can keep your nickname, short player tag, logged trophy size and fish count indefinitely if you logged the score after seeing the archive notice or separately agreed. Older scores can stay in the archive without the nickname or tag once their original retention period ends. Other posts and reports are kept for about 30 days. Post age is counted from submission. Replies are shown with their parent post when published. Reactions and replies stay with the thread and are no longer visible if the parent post is removed. Temporary bot-check status for reacting expires after 30 minutes. App notifications are optional. If you turn them on in the installed app, we keep the device subscription needed to deliver alerts until you turn them off or the subscription expires. We do not ask for an email address. Notifications do not show a reply or nickname on the lock screen. Unfinished outings and cast records are kept for about a day. Cleanup runs daily, and backups can keep deleted records for up to seven more days. Hiding a score or removing a post from the board doesn't delete the underlying record right away.</p>
 <p>To request removal from display, use the email link on the Trout Tricks contact page: <a href="https://trouttricks.com/contact.html">https://trouttricks.com/contact.html</a>. Include your public handle or short player tag and a rough date or description. For an entry in Past months, include the month and placement if you know them. Never send your browser credential.</p>
 </details>
   </section>
@@ -476,7 +479,7 @@ function assignShadowDepths(){ensureShadows();
    f.depthFt=SHALLOW_DEPTHS[Math.floor(Math.random()*SHALLOW_DEPTHS.length)]}});
  newOuting();updateFinder()}
 let fly=FLIES[1], biting=[8,12], state='idle', t0=performance.now();
-let casts=0,landed=0,fastest=null,streak=0,whistles=3,sound=true;
+let casts=0,landed=0,fastest=null,streak=0,whistles=3,sound=true,outingTrophy=null;
 let castStart=0,castToken=0,biteAt=0,takeAt=0,takeType='',drag=0,lineBendShown=0,mendAt=0,twitchAt=0,twitches=0,mends=0,spooked=false,rodBend=0,splash=[],ripples=[],twitchPulses=[],fishShadow=[],rises=[],smoke=[]; // drag = line bow 0..1; lineBendShown eases toward it so Mend visibly straightens
 let ind={x:.50,y:.53,visible:false,sink:0,slide:0}; // cast lands far; retrieve pulls it down into a shadow lane
 let retrieving=false,holdPointer=null,holdKey=false,lastFrame=performance.now(),lastRetrieveTick=performance.now(),lastWake=0,biteFish=null;
@@ -751,14 +754,32 @@ $('ss104-hookBtn').onclick=()=>{if(state==='idle'){msg('Set anytime — but cast
  $('ss104-fishTitle').textContent=(isTrophy?'TROPHY ':'')+species+' · '+inches+'"';
  $('ss104-fishMeta').textContent=`${isTrophy?'🏆 Trophy catch · ':''}${$('ss104-lakeSel').value} · ${fly.name} · ${d} ft · ${grade} (${(ms/1000).toFixed(1)}s)`;
  $('ss104-fishWhy').textContent=whyText;state='idle';ind.visible=false;setButtons();why(whyText);
+ const caughtTrophy=isTrophy&&+inches>22?{size:Math.round(+inches*10),lake:lakeName}:null;
+ if(caughtTrophy&&(!outingTrophy||caughtTrophy.size>outingTrophy.size))outingTrophy=caughtTrophy;
+ void previewTrophy(caughtTrophy);
  if(isTrophy){buzz([90,50,90,50,160]);beep(880,.18,'triangle',.09);setTimeout(()=>beep(1174,.22,'triangle',.09),140)}
  msg(isTrophy?'🏆 TROPHY landed! One more cast?':'Fish on and landed. One more cast?');setTimeout(()=>{let d=$('ss104-fishDialog');if(d&&!d.open)try{d.showModal()}catch(e){}},650)};
-let pendingRound=null;
+let pendingRound=null, trophyCheck=0, currentOffer=null;
+const trophySize=t=>`${(t.size/10).toFixed(1)} in`;
+async function previewTrophy(caught){
+ const preview=++trophyCheck; currentOffer=null;
+ $('ss104-trophyPrompt').hidden=true;$('ss104-trophyLog').hidden=true;
+ if(!caught||!casts||!navigator.onLine||caught.size!==outingTrophy?.size)return;
+ const qualifies=await window.stillwaterTrophyQualifies?.(caught.size,landed,true);
+ if(preview!==trophyCheck||!qualifies)return;
+ currentOffer=caught;$('ss104-trophyPrompt').hidden=false;$('ss104-trophyLog').hidden=false;
+}
+function dismissTrophyOffer(){++trophyCheck;currentOffer=null;}
+$('ss104-fishDialog').addEventListener('cancel',dismissTrophyOffer);
+$('ss104-trophyLog').onclick=()=>{
+ if(!currentOffer||!casts||!$('ss104-fishDialog').open)return;
+ dismissTrophyOffer();$('ss104-fishDialog').close();finishLakeRound(true);
+};
 function savedRounds(){try{let r=JSON.parse(storeGet('ss-rounds-v1')||'[]');return Array.isArray(r)?r:[]}catch(e){return[]}}
 function escHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderRecentRounds(){let ul=$('ss104-logRecent');if(!ul)return;let rounds=savedRounds().slice(0,5);ul.innerHTML=rounds.length?rounds.map(r=>`<li>${escHtml(r.name)}: ${r.landed} landed in ${r.casts} casts${r.fastest?`, fastest ${(r.fastest/1000).toFixed(1)}s`:''} · ${escHtml(r.lake)}</li>`).join(''):'<li>No rounds logged on this browser yet.</li>'}
 function canPostRound(round){return Boolean(round.id&&round.landed>0&&round.casts<=10000&&Number.isSafeInteger(round.fastest)&&round.fastest>=1&&round.fastest<=1700&&navigator.onLine&&window.stillwaterPublishLakeRound&&window.stillwaterLakeScoresAvailable?.())}
-function openLogRound(round){
+function openLogRound(round,offerTrophy=false){
  pendingRound={...round,id:globalThis.crypto?.randomUUID?.()};
  const publicOption=canPostRound(pendingRound),d=$('ss104-logDialog');
  $('ss104-logSummary').textContent=`${round.landed} landed in ${round.casts} ${round.casts===1?'cast':'casts'} at ${round.lake}${round.fastest!==null?` · fastest hook set ${(round.fastest/1000).toFixed(1)}s`:''}.`;
@@ -768,6 +789,18 @@ function openLogRound(round){
  $('ss104-logSkipBtn').disabled=false;$('ss104-logSkipBtn').textContent='Not now';$('ss104-logName').disabled=false;
  $('ss104-logPrivacy').hidden=!publicOption;
  $('ss104-logNote').textContent=publicOption?'Logging also saves this round to your history on this device.':round.landed===0?'Land a fish to qualify for High Scores. You can still save this round on this device.':'High Scores is not available for this round. You can still save it on this device.';
+ const option=$('ss104-trophyOption'), pick=$('ss104-includeTrophy');
+ option.hidden=true;pick.checked=false;pick.disabled=false;
+ const pending=pendingRound;
+ const showTrophy=qualifies=>{
+  if(pendingRound!==pending||pending.posting||!qualifies)return;
+  $('ss104-trophyOptionText').textContent=`Include ${trophySize(pending.trophy)} trophy on High Scores`;
+  option.hidden=false;pick.checked=offerTrophy;
+ };
+ if(publicOption&&pending.trophy){
+  if(offerTrophy)showTrophy(true);
+  else void window.stillwaterTrophyQualifies?.(pending.trophy.size,pending.landed,true).then(showTrophy);
+ }
  renderRecentRounds();if(d&&!d.open)try{d.showModal()}catch(e){}setTimeout(()=>$('ss104-logName')?.focus(),50);
 }
 function countFinishedRound(doneCasts,doneFish){try{let u=new URL(document.querySelector('meta[name="stillwater-counter"]')?.content);if(u.protocol!=='https:'||u.pathname!=='/v1/finished-rounds')return;fetch(u.href,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({gameCounted:true,casts:0,fish:0})}).then(r=>r.ok?r.json():null).then(d=>renderAllPlayers(d)).catch(()=>{})}catch(e){}}
@@ -776,29 +809,33 @@ async function logLakeRound(wantsPublic){
  const input=$('ss104-logName'),name=input.value.trim(),note=$('ss104-logNote'),button=$('ss104-logBtn');
  if(name.length<3){note.textContent='Enter a handle with at least three characters.';input.focus();return}
  if(wantsPublic&&(!/^[a-z0-9][a-z0-9 _-]{1,22}[a-z0-9]$/i.test(name)||/(?:\+?\d[ .()-]*){10,}/.test(name))){note.textContent='For High Scores, use 3–24 letters, numbers, spaces, hyphens or underscores, starting and ending with a letter or number. No phone numbers.';input.focus();return}
- const local={id:round.id,name,casts:round.casts,landed:round.landed,fastest:round.fastest,lake:round.lake,at:round.at||new Date().toISOString()};
+ const local={id:round.id,name,casts:round.casts,landed:round.landed,fastest:round.fastest,lake:round.lake,trophy:round.trophy??null,at:round.at||new Date().toISOString()};
  round.at=local.at;
  storeSet('ss-rounds-v1',JSON.stringify([local,...savedRounds().filter(r=>!local.id||r.id!==local.id)].slice(0,50)));
  storeSet('ss-score-name-v1',name);let below=document.getElementById('ss-score-name');if(below)below.value=name;
  renderRecentRounds();
- const finish=(text)=>{pendingRound=null;button.disabled=true;button.textContent='Logged ✓';$('ss104-logLocalBtn').hidden=true;$('ss104-logSkipBtn').textContent='Done';note.textContent=text;msg(text)};
+ const finish=(text)=>{pendingRound=null;button.disabled=true;button.textContent='Logged ✓';$('ss104-logLocalBtn').hidden=true;$('ss104-trophyOption').hidden=true;$('ss104-logSkipBtn').textContent='Done';note.textContent=text;msg(text)};
  if(!wantsPublic){finish(`Round saved on this device as ${name}: ${round.landed} landed in ${round.casts} casts at ${round.lake}.`);return}
  if(!canPostRound(round)){note.textContent='Saved on this device. High Scores is unavailable right now. Try again when you are online.';return}
- round.posting=true;button.disabled=true;$('ss104-logLocalBtn').disabled=true;$('ss104-logSkipBtn').disabled=true;input.disabled=true;
+ const pick=$('ss104-includeTrophy'), trophy=round.trophy&&!$('ss104-trophyOption').hidden&&pick.checked?round.trophy:null;
+ pick.disabled=true;round.posting=true;button.disabled=true;$('ss104-logLocalBtn').disabled=true;$('ss104-logSkipBtn').disabled=true;input.disabled=true;
  note.textContent='Saved on this device. Checking before posting to High Scores…';
  try{
-  await window.stillwaterPublishLakeRound({round:round.id,name,casts:round.casts,catches:round.landed,fastest:round.fastest,archiveNotice:true},$('ss104-logDialog'));
-  finish(`Logged to High Scores as ${name}: ${round.landed} landed, fastest hook set ${(round.fastest/1000).toFixed(1)}s. Top results appear on the board.`);
- }catch(e){note.textContent=`Saved on this device. ${e.message||'Could not post to High Scores.'}`;button.disabled=false;$('ss104-logLocalBtn').disabled=false;}
- finally{round.posting=false;$('ss104-logSkipBtn').disabled=false;input.disabled=false;}
+  await window.stillwaterPublishLakeRound({round:round.id,name,casts:round.casts,catches:round.landed,fastest:round.fastest,archiveNotice:true,...(trophy?{trophyInches:trophy.size,trophyLake:trophy.lake}:{})},$('ss104-logDialog'));
+  finish(`Logged to High Scores as ${name}: ${round.landed} landed${trophy?`, ${trophySize(trophy)} trophy`:''}. Top results appear on the board.`);
+ }catch(e){
+  if(e.code==='trophy_not_qualified'){pick.checked=false;$('ss104-trophyOption').hidden=true;button.textContent='Log fish count';}
+  note.textContent=`Saved on this device. ${e.message||'Could not post to High Scores.'}`;button.disabled=false;$('ss104-logLocalBtn').disabled=false;
+ }finally{round.posting=false;$('ss104-logSkipBtn').disabled=false;input.disabled=false;pick.disabled=false;}
 }
 $('ss104-logBtn').onclick=()=>void logLakeRound(!$('ss104-logPrivacy').hidden);
 $('ss104-logLocalBtn').onclick=()=>void logLakeRound(false);
 $('ss104-logSkipBtn').onclick=()=>{if(!pendingRound?.posting){pendingRound=null;$('ss104-logDialog').close()}};
 $('ss104-logDialog').addEventListener('cancel',e=>{if(pendingRound?.posting)e.preventDefault();else pendingRound=null});
 $('ss104-logName').addEventListener('keydown',e=>{if(e.key==='Enter')$('ss104-logBtn').click()});
-$('ss104-finishBtn').onclick=()=>{if(!casts){msg('Cast far first, then tap Log score when you are done.');return}state='idle';retrieving=false;ind.visible=false;drag=0;lineBendShown=0;let doneCasts=casts,doneLanded=landed,doneDepths=biting.join(' and '),doneFastest=fastest?Math.round(fastest):null,doneLake=$('ss104-lakeSel').value;syncProductionHooks();document.dispatchEvent(new Event('stillwater:unranked-finished'));countFinishedRound(doneCasts,doneLanded);casts=0;landed=0;fastest=null;streak=0;whistles=3;newOuting();msg(`Outing done: ${doneLanded} landed in ${doneCasts} casts. Finder fish were at ${doneDepths} ft — matching fly depth got the bites. Personal best, high scores and Dock Talk are below. Cast again anytime — unlimited.`);why('Pattern: cast far, hold Retrieve to bring it slowly into a shadow lane, let go in line, twitch once to draw the fish, and set when it swims under the bobber.');setButtons();openLogRound({casts:doneCasts,landed:doneLanded,fastest:doneFastest,lake:doneLake})};
-$('ss104-closeBtn').onclick=()=>$('ss104-fishDialog').close();
+function finishLakeRound(offerTrophy=false){if(!casts){msg('Cast far first, then tap Log score when you are done.');return}state='idle';retrieving=false;ind.visible=false;drag=0;lineBendShown=0;let doneCasts=casts,doneLanded=landed,doneDepths=biting.join(' and '),doneFastest=fastest?Math.round(fastest):null,doneLake=$('ss104-lakeSel').value,doneTrophy=outingTrophy;outingTrophy=null;syncProductionHooks();document.dispatchEvent(new Event('stillwater:unranked-finished'));countFinishedRound(doneCasts,doneLanded);casts=0;landed=0;fastest=null;streak=0;whistles=3;newOuting();msg(`Outing done: ${doneLanded} landed in ${doneCasts} casts. Finder fish were at ${doneDepths} ft — matching fly depth got the bites. Personal best, high scores and Dock Talk are below. Cast again anytime — unlimited.`);why('Pattern: cast far, hold Retrieve to bring it slowly into a shadow lane, let go in line, twitch once to draw the fish, and set when it swims under the bobber.');setButtons();openLogRound({casts:doneCasts,landed:doneLanded,fastest:doneFastest,lake:doneLake,trophy:doneTrophy},offerTrophy)}
+$('ss104-finishBtn').onclick=()=>finishLakeRound();
+$('ss104-closeBtn').onclick=()=>{dismissTrophyOffer();$('ss104-fishDialog').close()};
 $('ss104-shareBtn').onclick=async()=>{let text=$('ss104-fishTitle').textContent+' — '+$('ss104-fishMeta').textContent+' · Stillwater Strike, Trout Tricks';
  try{if(navigator.share)await navigator.share({title:'Stillwater Strike',text,url:location.href});else{await navigator.clipboard.writeText(text+' '+location.href);$('ss104-shareBtn').textContent='Copied!'}}catch(e){}};
 $('ss104-soundBtn').onclick=e=>{sound=!sound;e.currentTarget.textContent=sound?'🔊':'🔇';e.currentTarget.setAttribute('aria-pressed',sound)};
