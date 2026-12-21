@@ -271,3 +271,141 @@
     init();
   }
 })();
+
+// Shopping analytics (GA4) — instrumentation only, no cart/checkout logic.
+// Product/category/homepage add_to_cart, begin_checkout, purchase,
+// email_signup and drop_waitlist_signup already fire inline on those pages;
+// this adds the missing pieces: view_item on product pages, view_item_list
+// on category pages, and add_to_cart/view_cart on the stripped cart pages
+// whose inline addToCart/openCart only sent Klaviyo events. Every call is
+// guarded so analytics can never break shopping.
+(function () {
+  'use strict';
+  if (window.__ttShoppingAnalytics) return;
+  window.__ttShoppingAnalytics = true;
+
+  function track(name, params) {
+    try {
+      if (typeof gtag === 'function') gtag('event', name, params || {});
+    } catch (e) { /* never break shopping on analytics */ }
+  }
+
+  function flyById(id) {
+    try {
+      var list = (typeof flies !== 'undefined') ? flies : null;
+      if (Array.isArray(list)) {
+        for (var i = 0; i < list.length; i++) {
+          if (list[i] && list[i].id === id) return list[i];
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function cartValue() {
+    try {
+      var c = (typeof cart !== 'undefined') ? cart : null;
+      if (Array.isArray(c)) {
+        var total = 0;
+        for (var i = 0; i < c.length; i++) {
+          var f = c[i].fly || flyById(c[i].flyId);
+          if (f && f.price) total += f.price * (c[i].qty || 1);
+        }
+        return total;
+      }
+    } catch (e) {}
+    return undefined;
+  }
+
+  function init() {
+    var path = window.location.pathname || '/';
+    var isHome = (path === '/' || path === '/index.html');
+    // stickers.html already fires GA add_to_cart inline, like the homepage.
+    var addAlreadyTracked = isHome || path === '/stickers.html';
+
+    // view_item — product pages carry og:type=product + Product JSON-LD.
+    try {
+      var og = document.querySelector('meta[property="og:type"]');
+      if (og && og.getAttribute('content') === 'product') {
+        var name = document.title.replace(/\s*\|\s*Trout Tricks\s*$/, '');
+        var price;
+        var scripts = document.querySelectorAll('script[type="application/ld+json"]');
+        for (var i = 0; i < scripts.length; i++) {
+          try {
+            var data = JSON.parse(scripts[i].textContent);
+            if (data && data['@type'] === 'Product') {
+              if (data.name) name = data.name;
+              if (data.offers && data.offers.price != null) price = parseFloat(data.offers.price);
+              break;
+            }
+          } catch (e) {}
+        }
+        var item = { item_name: name };
+        if (!isNaN(price)) item.price = price;
+        track('view_item', {
+          currency: 'USD',
+          value: isNaN(price) ? undefined : price,
+          items: [item]
+        });
+      }
+    } catch (e) {}
+
+    // view_item_list — category / lake / sticker listing pages.
+    var listPages = {
+      '/flies/chironomids.html': 'Chironomids',
+      '/flies/leeches.html': 'Leeches',
+      '/flies/scuds.html': 'Scuds',
+      '/flies/spinney-mountain-flies.html': 'Spinney Mountain Flies',
+      '/flies/eleven-mile-reservoir-flies.html': 'Eleven Mile Reservoir Flies',
+      '/flies/delaney-buttes-lake-john-flies.html': 'Delaney Buttes / Lake John Flies',
+      '/flies/hand-tied-flies-golden-denver-pickup.html': 'Golden / Denver Pickup Flies',
+      '/stickers.html': 'Stickers'
+    };
+    if (listPages[path]) {
+      track('view_item_list', { item_list_name: listPages[path] });
+    }
+
+    // Stripped cart pages: inline addToCart/openCart sent Klaviyo only.
+    // Homepage already fires GA add_to_cart/view_cart inline — skip it.
+    if (!addAlreadyTracked && typeof window.addToCart === 'function' && !window.addToCart.__ttTracked) {
+      var origAdd = window.addToCart;
+      var wrappedAdd = function (id) {
+        var result = origAdd.apply(this, arguments);
+        try {
+          var fly = flyById(id);
+          var qty = 1;
+          try {
+            if (typeof quantities !== 'undefined' && quantities && quantities[id]) qty = quantities[id];
+          } catch (e) {}
+          if (fly) {
+            track('add_to_cart', {
+              currency: 'USD',
+              value: fly.price * qty,
+              items: [{ item_id: String(id), item_name: fly.name, price: fly.price, quantity: qty }]
+            });
+          }
+        } catch (e) {}
+        return result;
+      };
+      wrappedAdd.__ttTracked = true;
+      window.addToCart = wrappedAdd;
+    }
+
+    if (!isHome && typeof window.openCart === 'function' && !window.openCart.__ttTracked) {
+      var origOpen = window.openCart;
+      var wrappedOpen = function () {
+        var result = origOpen.apply(this, arguments);
+        track('view_cart', { currency: 'USD', value: cartValue() });
+        return result;
+      };
+      wrappedOpen.__ttTracked = true;
+      window.openCart = wrappedOpen;
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
