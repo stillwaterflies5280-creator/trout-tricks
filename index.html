@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hand-Tied Colorado Stillwater Flies — Trout Tricks</title>
   <meta name="description" content="Hand-tied stillwater fly patterns from a Colorado fly tier. Chironomids and leeches that move fish on Spinney, 11 Mile, Delaney. 5-packs $21–$25.">
-  <meta name="keywords" content="chironomid flies Colorado, stillwater fly fishing Colorado, buy chironomids online, Colorado fly fishing guide, Spinney Mountain fly fishing, 11 Mile Reservoir trout, Delaney Buttes fly fishing, Lake John Colorado fly fishing, stillwater chironomid patterns, hand tied flies Colorado, fly fishing Fairmount CO, chironomid guide Colorado, rainbow trout flies, trophy trout Colorado, midge patterns Colorado, balanced chironomid, tungsten bead chironomid, indicator fly fishing Colorado, chironomids for sale, stillwater guide South Park Colorado">
   <meta name="author" content="Thomas Frank - Trout Tricks">
   <meta name="robots" content="index, follow">
   <meta name="geo.region" content="US-CO">
@@ -34,6 +33,21 @@
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://trouttricks.com/#organization",
+        "name": "Trout Tricks",
+        "url": "https://trouttricks.com/",
+        "logo": "https://trouttricks.com/og-image.jpg",
+        "founder": { "@type": "Person", "name": "Thomas Frank" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://trouttricks.com/#website",
+        "name": "Trout Tricks",
+        "url": "https://trouttricks.com/",
+        "publisher": { "@id": "https://trouttricks.com/#organization" }
+      },
       {
         "@type": "LocalBusiness",
         "@id": "https://trouttricks.com/#business",
@@ -3493,6 +3507,13 @@
     </div>
   </div>
 
+  <!-- GUIDED TRIPS -->
+  <section class="guided-trips" style="max-width:860px;margin:0 auto;padding:44px 20px 8px;text-align:center;">
+    <h2 class="section-title" style="padding-top:0;">Guided Fly Fishing Near Denver</h2>
+    <p style="font-size:1rem;color:#ccc;line-height:1.7;max-width:680px;margin:0 auto 14px;">Fish with Thomas Frank, a DORA-licensed Colorado outfitter and stillwater specialist. Small groups of 1&ndash;3 anglers, walk-wade and float tube, with education-first instruction on depth control, chironomids and balanced leeches. Choose Front Range stillwater at Chase Gulch Reservoir near Central City &mdash; about 45 minutes from Westminster &mdash; a private Colorado River ranch near Granby, or Wyoming stillwater near Laramie.</p>
+    <p style="font-size:1rem;line-height:1.7;margin:0 0 8px;"><a href="/trip.html" style="color:var(--gold);font-weight:700;">See guided fly fishing near Denver &mdash; trips, waters and booking &rarr;</a></p>
+  </section>
+
   <!-- THE FISH GALLERY -->
   <h2 class="section-title">THE FISH</h2>
   <div class="carousel-wrap">
@@ -3904,6 +3925,13 @@ let pickupFlags = {};
 // Carousel state
 const carousels = {};
 
+
+function catchPhotoAlt(src) {
+  var name = String(src || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ').trim();
+  if (!name || /^v2fish\d+$/i.test(name) || /^gfish\d+$/i.test(name)) return 'Colorado stillwater trout caught fly fishing';
+  return name.charAt(0).toUpperCase() + name.slice(1) + ' — Colorado stillwater fly fishing';
+}
+
 function buildCarousel(id, images, dotsId) {
   const track = document.getElementById(id);
   const dotsEl = document.getElementById(dotsId);
@@ -3915,7 +3943,7 @@ function buildCarousel(id, images, dotsId) {
   // Build slides
   track.innerHTML = keys.map((key, i) => `
     <div class="carousel-slide">
-      <img src="${images[key]}" alt="Colorado trout ${i+1}" loading="lazy"
+      <img src="${images[key]}" alt="${catchPhotoAlt(images[key])}" loading="lazy"
            onclick="openCarouselLightbox('${id}', ${i})">
     </div>
   `).join('');
@@ -4021,7 +4049,7 @@ function buildMosaic() {
     const keys = Object.keys(GALLERY_IMAGES);
     grid.innerHTML = keys.map((key, i) => `
       <div class="fish-masonry-item" onclick="openCarouselLightbox('fishMasonryLb', ${i})">
-        <img src="${GALLERY_IMAGES[key]}" alt="Colorado trout ${i+1}" loading="lazy">
+        <img src="${GALLERY_IMAGES[key]}" alt="${catchPhotoAlt(GALLERY_IMAGES[key])}" loading="lazy">
       </div>
     `).join('');
     // Store for lightbox
@@ -4376,7 +4404,7 @@ const blogIndex = [
   {
     title: "Balanced Leeches for Colorado Stillwater — The Shore Angler's Secret Weapon",
     url: "blog/balanced-leech-stillwater-colorado.html",
-    snippet: "Learn how to fish balanced leeches under an indicator for Colorado stillwater trout. Thomas Frank's go-to technique for Spinney, Antero and 11 Mile from shore.",
+    snippet: "Learn how to fish balanced leeches under an indicator for Colorado stillwater trout. Thomas Frank's go-to technique for Spinney, 11 Mile and Delaney Buttes from shore. (Antero is closed for 2026.)",
     tags: ["balanced leech","leech","indicator","shore fishing","stillwater","colorado","spinney","antero","11 mile"]
   },
   {
@@ -4400,7 +4428,7 @@ const blogIndex = [
   {
     title: "Chironomid Depth Control — The Single Most Important Stillwater Skill",
     url: "blog/chironomid-depth-control-stillwater.html",
-    snippet: "Master chironomid depth control for Colorado stillwater trout. Learn how to dial in the exact depth that triggers strikes on Spinney, Antero and 11 Mile.",
+    snippet: "Master chironomid depth control for Colorado stillwater trout. Learn how to dial in the exact depth that triggers strikes on Spinney, 11 Mile and Delaney Buttes.",
     tags: ["chironomid","depth","tactics","stillwater","spinney","antero","11 mile","presentation"]
   },
   {
@@ -4430,13 +4458,13 @@ const blogIndex = [
   {
     title: "How to Set Up an Indicator Rig for Colorado Lakes — Leader Length, Tippet and Fly Selection",
     url: "blog/indicator-fishing-setup-colorado-lakes.html",
-    snippet: "Complete guide to indicator fishing setup for Colorado stillwater trout. Leader length, tippet size, indicator selection and fly choice for Spinney, Antero and 11 Mile.",
+    snippet: "Complete guide to indicator fishing setup for Colorado stillwater trout. Leader length, tippet size, indicator selection and fly choice for Spinney, 11 Mile and Delaney Buttes.",
     tags: ["indicator","rigging","leader","tippet","stillwater","colorado","spinney","antero","11 mile"]
   },
   {
     title: "How to Catch Stillwater Trout from Shore — No Boat Required",
     url: "blog/shore-fishing-stillwater-trout-without-boat.html",
-    snippet: "Everything you need to know about shore-based stillwater fly fishing in Colorado. Tactics, rigs, and patterns that work without a boat on Spinney, Antero and 11 Mile.",
+    snippet: "Everything you need to know about shore-based stillwater fly fishing in Colorado. Tactics, rigs, and patterns that work without a boat on Spinney, 11 Mile and Delaney Buttes.",
     tags: ["shore fishing","no boat","stillwater","tactics","rigs","spinney","antero","11 mile","colorado"]
   },
   {

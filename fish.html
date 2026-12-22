@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trout Tricks | The Fish – Colorado Stillwater Trophy Trout Gallery</title>
   <meta name="description" content="Real fish. Real water. Real patterns. Photos from Spinney, 11 Mile, Delaney Buttes and Wyoming.">
-  <meta name="keywords" content="chironomid flies Colorado, stillwater fly fishing Colorado, buy chironomids online, Colorado fly fishing guide, Spinney Mountain fly fishing, 11 Mile Reservoir trout, Delaney Buttes fly fishing, Lake John Colorado fly fishing, stillwater chironomid patterns, hand tied flies Colorado, fly fishing Fairmount CO, chironomid guide Colorado, rainbow trout flies, trophy trout Colorado, midge patterns Colorado, balanced chironomid, tungsten bead chironomid, indicator fly fishing Colorado, chironomids for sale, stillwater guide South Park Colorado">
   <meta name="author" content="Thomas Frank - Trout Tricks">
   <meta name="robots" content="index, follow">
   <meta name="geo.region" content="US-CO">
@@ -2173,6 +2172,13 @@ let pickupFlags = {};
 // Carousel state
 const carousels = {};
 
+
+function catchPhotoAlt(src) {
+  var name = String(src || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ').trim();
+  if (!name || /^v2fish\d+$/i.test(name) || /^gfish\d+$/i.test(name)) return 'Colorado stillwater trout caught fly fishing';
+  return name.charAt(0).toUpperCase() + name.slice(1) + ' — Colorado stillwater fly fishing';
+}
+
 function buildCarousel(id, images, dotsId) {
   const track = document.getElementById(id);
   const dotsEl = document.getElementById(dotsId);
@@ -2184,7 +2190,7 @@ function buildCarousel(id, images, dotsId) {
   // Build slides
   track.innerHTML = keys.map((key, i) => `
     <div class="carousel-slide">
-      <img src="${images[key]}" alt="Colorado trout ${i+1}" loading="lazy"
+      <img src="${images[key]}" alt="${catchPhotoAlt(images[key])}" loading="lazy"
            onclick="openCarouselLightbox('${id}', ${i})">
     </div>
   `).join('');
