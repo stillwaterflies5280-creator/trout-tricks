@@ -1,6 +1,28 @@
 # Trout Tricks
 
-> Colorado stillwater fly fishing guides and hand-tied flies. Lake tactics, fly selection and depth control.
+> Trout Tricks is a Colorado stillwater fly fishing business run by Thomas Frank in Fairmount, Colorado. Hand-tied chironomids, balanced leeches, Mayer's Leeches, micro leeches and scuds sold in 5-packs ($21-$25), plus free lake guides, a depth-control calculator, the Stillwater Strike game, and the Trout Tricks: Stillwater School podcast. Lake tactics, fly selection and depth control for Spinney Mountain, Eleven Mile, Delaney Butte Lakes, Lake John, Carter Lake, Horsetooth and other Colorado stillwaters.
+
+## Shop and prices
+
+- [Trout Tricks homepage](https://trouttricks.com/): Hand-tied Colorado stillwater flies, lake guides and the Guide's Choice Box.
+- [Chironomids](https://trouttricks.com/flies/chironomids.html): Hand-tied chironomid 5-packs for Colorado stillwater.
+- [Leeches](https://trouttricks.com/flies/leeches.html): Balanced Leech, Mayer's Leech and Micro Leech patterns.
+- [Scuds](https://trouttricks.com/flies/scuds.html): Hand-tied scud patterns.
+- [Balanced Leech 5-pack](https://trouttricks.com/flies/balanced-leech.html): $25 for 5 hand-tied Balanced Leeches. The recommended starter pack, with a free sticker.
+- [Mayer's Leech 5-pack](https://trouttricks.com/flies/mayers-leech.html): $21 for 5 hand-tied Mayer's Leeches, size #14.
+- [Guide's Choice Box](https://trouttricks.com/#guides-choice): $95 for 25 hand-tied flies picked by Thomas Frank (4 packs of chironomids plus 1 pack of leeches).
+
+Shipping is $7 flat USPS tracked shipping, or free local pickup in Fairmount, Colorado (Golden/Denver area). Contact: thomas@trouttricks.com, 303-917-8278. Contact page: https://trouttricks.com/contact.html
+
+## Podcast
+
+- [Trout Tricks: Stillwater School podcast hub](https://trouttricks.com/podcast.html): Short Lessons (1-2 minutes) and Deep Dives (8-12 minutes) on stillwater depth, lanes, rigs and lake plans. Episodes use AI narration; Thomas Frank is not the speaking voice.
+- [Listen on Spotify](https://open.spotify.com/show/6gpC6DiNCYjOsqgfNR9vol)
+- [Podcast RSS feed](https://anchor.fm/s/11bb3d30c/podcast/rss)
+
+## Game
+
+- [Stillwater Strike game](https://trouttricks.com/the-game.html): Free browser game. Cast to a lane, set the fly depth, and hook stillwater trout on seven Colorado and Wyoming lakes.
 
 ## Lake and rig guides
 
@@ -14,12 +36,11 @@
 - [Spinney Mountain Reservoir fly fishing](https://trouttricks.com/blog/spinney-mountain-reservoir-guide.html)
 - [Eleven Mile Reservoir fly fishing](https://trouttricks.com/blog/11-mile-reservoir-fly-fishing.html)
 - [Antero Reservoir: closure and alternatives](https://trouttricks.com/blog/antero-replacement-playbook.html)
+- [Ice-Off Chironomids in Colorado](https://trouttricks.com/blog/ice-off-chironomids-colorado.html): Where to start at Spinney, Eleven Mile, Delaney and Lake John at ice-off, which patterns and sizes to throw, and how deep to fish them.
 - [Chironomid size and color chart](https://trouttricks.com/blog/chironomid-size-color-chart.html)
 - [Chironomid depth control and calculator](https://trouttricks.com/blog/chironomid-depth-control-stillwater.html#indicator-depth-calculator)
 
 ## Patterns and more articles
 
-- [Chironomids](https://trouttricks.com/flies/chironomids.html)
-- [Balanced Leech](https://trouttricks.com/flies/balanced-leech.html)
-- [Blog index](https://trouttricks.com/blog.html)
+- [Blog index](https://trouttricks.com/blog.html): All Trout Tricks stillwater articles.
 - [Contact Trout Tricks](https://trouttricks.com/contact.html)
