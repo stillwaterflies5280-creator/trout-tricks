@@ -263,6 +263,11 @@
     injectStyles();
     buildDrawer();
     injectHamburger();
+    if (/^\/blog\/[^/]+\.html$/.test(location.pathname) && !document.querySelector('script[src="/js/blog-social.js"]')) {
+      var blogSocial = document.createElement('script');
+      blogSocial.src = '/js/blog-social.js';
+      document.head.appendChild(blogSocial);
+    }
   }
 
   if (document.readyState === 'loading') {
