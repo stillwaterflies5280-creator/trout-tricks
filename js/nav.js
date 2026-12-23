@@ -8,7 +8,7 @@
 
   // Label convention: "The X" prefix for destination/collection items (e.g.
   // The Stickers, The Blog, The Community). Excluded from the prefix:
-  //   - All Flies, Free Sticker, About, Contact, Media Kit (per Thomas 2026-05-30)
+  //   - All Flies, About, Contact, Media Kit (per Thomas 2026-05-30)
   //   - Book a Trip (verb phrase; "The Book a Trip" is ungrammatical)
   var SECTIONS = [
     {
@@ -20,7 +20,7 @@
         { label: 'The Leeches',        href: '/flies/leeches.html' },
         { label: 'The Scuds',          href: '/flies/bling-scud.html' },
         { label: 'The Stickers',       href: '/stickers.html' },
-        { label: 'Free Sticker',       href: '/free-sticker.html' },
+
         { label: 'The Gear We Trust',  href: '/affiliates.html' }   // moved back from Trust per Thomas 2026-05-31
       ]
     },
