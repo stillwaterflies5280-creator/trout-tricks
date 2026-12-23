@@ -17,7 +17,7 @@ import glob
 
 PATTERN_A = [
     'about.html', 'community.html', 'contact.html', 'affiliates.html',
-    'blog.html', 'fish.html', 'free-sticker.html', 'the-drop.html',
+    'blog.html', 'fish.html', 'the-drop.html',
     'trip.html', 'permits.html', 'stickers.html', 'thank-you.html',
     'media-kit.html',
 ] + sorted(
