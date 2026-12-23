@@ -3046,11 +3046,7 @@
     .header-search-clear { display: inline-block; padding: 0 18px; font-size: 1.1rem; color: #aaa; }
   }
 
-  /* === Free sticker promo bar (top of page, above header) ===
-     Static in document flow — hidden by default, revealed via JS once the
-     stickerCount fetch returns. If campaign is full (available <= 0) the bar
-     stays hidden. If the fetch errors out we fail-open and show the bar
-     without the count number rather than dropping a conversion surface. */
+  /* Free sticker with a fly-pack purchase. This bar links to the shop. */
   .sticker-promo-bar {
     /* position:fixed (not sticky) because the parent overflow-x:hidden context
        breaks position:sticky silently in most browsers. Fixed stays pinned
